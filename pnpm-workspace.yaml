@@ -85,7 +85,7 @@ overrides:
   # protocol length headers (attacker-controlled frame length enables payload
   # injection/smuggling). Patch bump within 0.7.x, transitive (faye-websocket ->
   # sockjs-client). Fixed in 0.7.5.
-  websocket-driver: 0.7.5
+  websocket-driver: 0.8.2
   # GHSA-gv7w-rqvm-qjhr (HIGH): esbuild missing binary integrity verification
   # in Deno module enables RCE. Fixed in 0.28.1; force transitive 0.25.x/0.27.x
   # copies (the direct dep is bumped to 0.28.1 in package.json).
@@ -97,7 +97,7 @@ overrides:
   'form-data@^4': 4.0.6
   # CVE-2026-48779 (HIGH): ws memory-exhaustion DoS from tiny fragments. Patch
   # bump within 8.x, transitive (@module-federation/*, jsdom).
-  'ws@^8': 8.21.0
+  'ws@^8': 8.23.0
   # CVE-2026-54290 (HIGH): hono CORS middleware reflects any Origin with
   # credentials. Patch bump within 4.x, transitive (@anthropic-ai/claude-agent-sdk
   # -> @modelcontextprotocol/sdk).
@@ -116,8 +116,8 @@ overrides:
   'launch-editor@^2': 2.14.2 # GHSA-v6wh-96g9-6wx3 (MEDIUM): command injection; 2026-10-23 sweep HIGH fixed in 2.14.2
   'webpack-dev-server@^5': 5.2.6 # GHSA-mx8g-39q3-5c79 +2 (MEDIUM): source leak
   'webpack-dev-middleware@^7': 7.4.6 # CVE-2026-76844 (HIGH, 2026-11-10 sweep); transitive via webpack-dev-server
-  'http-proxy-middleware@^2': 2.0.10 # GHSA-64mm-vxmg-q3vj (MEDIUM): DoS
-  'http-proxy-middleware@^3': 3.0.7 # GHSA-gcq2-9pq2-cxqm (HIGH): SSRF
+  'http-proxy-middleware@^2': 2.0.12 # GHSA-64mm-vxmg-q3vj (MEDIUM): DoS
+  'http-proxy-middleware@^3': 3.0.11 # GHSA-gcq2-9pq2-cxqm (HIGH): SSRF
   '@babel/core@^7': 7.29.6 # GHSA-4x5r-pxfx-6jf8 (LOW): RegExp DoS
   '@babel/plugin-transform-modules-systemjs@^7': 7.29.4 # GHSA-fv7c-fp4j-7gwp (HIGH): var name injection
   # GHSA-5p4m-2wfm-xmqj + CVE-2026-84375 (2026-09-14 sweep); GHSA-h67p-54hq-rp68 (MEDIUM):
