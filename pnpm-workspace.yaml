@@ -85,7 +85,7 @@ overrides:
   # protocol length headers (attacker-controlled frame length enables payload
   # injection/smuggling). Patch bump within 0.7.x, transitive (faye-websocket ->
   # sockjs-client). Fixed in 0.7.5.
-  websocket-driver: 0.8.2
+  websocket-driver: 0.8.3 # + CVE-2026-144302 / -144303 (2026-12-06 sweep)
   # GHSA-gv7w-rqvm-qjhr (HIGH): esbuild missing binary integrity verification
   # in Deno module enables RCE. Fixed in 0.28.1; force transitive 0.25.x/0.27.x
   # copies (the direct dep is bumped to 0.28.1 in package.json).
