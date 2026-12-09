@@ -292,8 +292,8 @@ importers:
         specifier: 0.562.0
         version: 0.562.0(react@19.2.4)
       mongodb:
-        specifier: 6.17.0
-        version: 6.17.0(socks@2.8.7)
+        specifier: 6.22.0
+        version: 6.22.0(socks@2.8.7)
       mp4box:
         specifier: 0.5.4
         version: 0.5.4
@@ -8641,8 +8641,8 @@ packages:
     resolution: {integrity: sha512-FG4OVoXjBHC7f8Mdyj1TZ6JyTtMex+qniEzoY1Rsuo/FvHSOHYzGYVbuElamjHuam+HLxWTWEpc43fqke8WNGw==}
     engines: {node: '>=16.20.1'}
 
-  mongodb@6.17.0:
-    resolution: {integrity: sha512-neerUzg/8U26cgruLysKEjJvoNSXhyID3RvzvdcpsIi2COYM3FS3o9nlH7fxFtefTb942dX3W9i37oPfCVj4wA==}
+  mongodb@6.22.0:
+    resolution: {integrity: sha512-k9YPpPXZEVyT4kjglCen99LCDToxzM+R89x3cMp8kSWb1gnXDvrsEJQh3FQ4t4jS9+ZA4yBOojHNS1oAB5qwQg==}
     engines: {node: '>=16.20.1'}
     peerDependencies:
       '@aws-sdk/credential-providers': ^3.188.0
@@ -8650,7 +8650,7 @@ packages:
       gcp-metadata: ^5.2.0
       kerberos: ^2.0.1
       mongodb-client-encryption: '>=6.0.0 <7'
-      snappy: ^7.2.2
+      snappy: ^7.3.2
       socks: ^2.7.1
     peerDependenciesMeta:
       '@aws-sdk/credential-providers':
@@ -20738,7 +20738,7 @@ snapshots:
       find-cache-dir: 3.3.2
       follow-redirects: 1.16.2(debug@4.4.3(supports-color@7.2.0))
       https-proxy-agent: 7.0.6(supports-color@7.2.0)
-      mongodb: 6.17.0(socks@2.8.7)
+      mongodb: 6.22.0(socks@2.8.7)
       new-find-package-json: 2.0.0(supports-color@7.2.0)
       semver: 7.8.5
       tar-stream: 3.2.0
@@ -20774,7 +20774,7 @@ snapshots:
       - socks
       - supports-color
 
-  mongodb@6.17.0(socks@2.8.7):
+  mongodb@6.22.0(socks@2.8.7):
     dependencies:
       '@mongodb-js/saslprep': 1.4.6
       bson: 6.10.4
