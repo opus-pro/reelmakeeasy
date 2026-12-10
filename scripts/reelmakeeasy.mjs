@@ -1414,6 +1414,9 @@ async function startMongo(env) {
   if (await portInUse(port))
     throw new Error(`Port ${port} for the embedded MongoDB (saved in ${portFile}) is in use.`)
   embeddedMongo = await MongoMemoryReplSet.create({
+    // Keep the server on 7.0: data already in dbPath was written by 7.0, and a newer
+    // default (8.3 in mongodb-memory-server 12) cannot open it.
+    binary: { version: '7.0.14' },
     instanceOpts: [{ dbPath, port, storageEngine: 'wiredTiger' }],
     replSet: { count: 1, name: 'rs0' },
   })
