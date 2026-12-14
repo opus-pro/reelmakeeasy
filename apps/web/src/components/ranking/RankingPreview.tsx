@@ -1,13 +1,13 @@
 'use client'
 
-import { isMovingSticker, stickerPose } from '@reelmakeeasy/common/ranking/ranking-motion'
+import { isMovingSticker, stickerPose } from '@storytake/common/ranking/ranking-motion'
 import {
   drawRankingOverlay,
   drawRankingTransition,
   projectFonts,
   slideTextLayout,
   stickerBox,
-} from '@reelmakeeasy/common/ranking/ranking-overlay'
+} from '@storytake/common/ranking/ranking-overlay'
 import {
   clampSlideTextSize,
   RANKING_HEIGHT,
@@ -22,7 +22,7 @@ import {
   transitionOf,
   transitionText,
   withSlideText,
-} from '@reelmakeeasy/common/ranking/ranking-project'
+} from '@storytake/common/ranking/ranking-project'
 import type { RankingProject, RankingSticker, RankingTransition } from '@shared/types/api/ranking'
 import { type LibrarySound, soundPlayback } from '@shared/types/api/sound-library'
 import { cn } from '@shared/ui'

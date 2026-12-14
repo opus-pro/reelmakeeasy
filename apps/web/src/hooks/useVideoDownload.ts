@@ -3,7 +3,7 @@
 import {
   sanitizeFilename,
   triggerDownloadFromUrl,
-} from '@reelmakeeasy/common/utils/browser-download-utils'
+} from '@storytake/common/utils/browser-download-utils'
 import { useCallback, useState } from 'react'
 
 import { useApi } from './useApi'

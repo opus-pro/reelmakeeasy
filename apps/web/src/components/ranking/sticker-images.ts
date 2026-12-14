@@ -1,6 +1,6 @@
 'use client'
 
-import type { StickerImage } from '@reelmakeeasy/common/ranking/ranking-overlay'
+import type { StickerImage } from '@storytake/common/ranking/ranking-overlay'
 import type { RankingSticker } from '@shared/types/api/ranking'
 import { useEffect, useState } from 'react'
 

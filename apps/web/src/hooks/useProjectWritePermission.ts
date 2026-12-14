@@ -1,6 +1,6 @@
 'use client'
 
-import { LOCAL_USER_ID } from '@reelmakeeasy/common/auth/local-identity'
+import { LOCAL_USER_ID } from '@storytake/common/auth/local-identity'
 import { toast } from '@shared/ui'
 import { useAtomValue } from 'jotai'
 import { useCallback } from 'react'

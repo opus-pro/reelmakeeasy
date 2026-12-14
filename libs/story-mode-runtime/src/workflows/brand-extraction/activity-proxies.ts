@@ -20,7 +20,7 @@
  * user is blocking on this in the UIP loop, not a background batch job.
  */
 
-import { proxyActivitiesWrapper } from '@reelmakeeasy/common/workflow-runtime/workflow-tracer'
+import { proxyActivitiesWrapper } from '@storytake/common/workflow-runtime/workflow-tracer'
 
 import type * as activities from '../../activities/brand-extraction'
 

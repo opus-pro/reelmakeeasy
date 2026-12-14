@@ -26,8 +26,8 @@
  * the implementations.
  */
 
-import { MUSIC_ANALYSIS_BASE_TASK_QUEUE } from '@reelmakeeasy/common/long-take/music-analysis-routing-constants'
-import { proxyActivitiesWrapper } from '@reelmakeeasy/common/workflow-runtime/workflow-tracer'
+import { MUSIC_ANALYSIS_BASE_TASK_QUEUE } from '@storytake/common/long-take/music-analysis-routing-constants'
+import { proxyActivitiesWrapper } from '@storytake/common/workflow-runtime/workflow-tracer'
 
 import type { analyzeMusicBeatGrid as analyzeMusicBeatGridActivity } from '../../activities/long-take/music-beat-grid'
 import type { detectIfMusic as detectIfMusicActivity } from '../../activities/long-take/music-detection'

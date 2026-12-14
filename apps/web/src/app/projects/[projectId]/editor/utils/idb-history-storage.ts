@@ -1,4 +1,4 @@
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import { type IDBPDatabase, openDB } from 'idb'
 
 import type { EditorHistory } from '../stores/editor-history.store'

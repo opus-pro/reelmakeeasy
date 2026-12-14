@@ -1,4 +1,4 @@
-import { AspectRatio } from '@reelmakeeasy/common/media/types'
+import { AspectRatio } from '@storytake/common/media/types'
 import { Button, cn, Popover, Tooltip } from '@shared/ui'
 import React, { useState } from 'react'
 

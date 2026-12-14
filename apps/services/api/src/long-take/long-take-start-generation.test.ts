@@ -1,5 +1,5 @@
 const mockWorkflowStart = jest.fn(async () => undefined)
-jest.mock('@reelmakeeasy/common/workflow/client', () => ({
+jest.mock('@storytake/common/workflow/client', () => ({
   createClient: async () => ({ workflow: { start: mockWorkflowStart } }),
 }))
 
@@ -8,7 +8,7 @@ import {
   resetGenerationProviderForTesting,
   setGenerationProvider,
   setGenerationUnavailable,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 import { ConflictException } from '@nestjs/common'
 
 import { LongTakeService } from './long-take.service'

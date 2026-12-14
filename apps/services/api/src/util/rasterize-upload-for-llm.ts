@@ -17,8 +17,8 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import * as os from 'node:os'
 import * as path from 'node:path'
 
-import { logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import sharp from 'sharp'
 
 import { getFfmpeg } from './ffmpeg'

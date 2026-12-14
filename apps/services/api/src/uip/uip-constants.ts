@@ -1,6 +1,6 @@
-import { defineLiteralsFromKeyMap } from '@reelmakeeasy/common/utils/type-utils'
-import { USER_INACTIVITY_TIMEOUT_MS } from '@reelmakeeasy/common/workflow/uip-v2-deadline-policy'
-import type { PlannerPhase, SessionStatus } from '@reelmakeeasy/uip-planner-runtime'
+import { defineLiteralsFromKeyMap } from '@storytake/common/utils/type-utils'
+import { USER_INACTIVITY_TIMEOUT_MS } from '@storytake/common/workflow/uip-v2-deadline-policy'
+import type { PlannerPhase, SessionStatus } from '@storytake/uip-planner-runtime'
 
 export const terminalSessionStatus = defineLiteralsFromKeyMap<Exclude<SessionStatus, 'active'>>({
   cancelled: true,

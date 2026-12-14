@@ -14,7 +14,7 @@ jest.mock('./audio-transcript-recovery', () => ({
 jest.mock('@agent-lib/agents/story-loader/voice-tools/utils/transcript-fidelity.util', () => ({
   checkTranscriptFidelity: (...args: unknown[]) => mockFidelity(...args),
 }))
-jest.mock('@reelmakeeasy/common/utils/transcode-audio', () => ({
+jest.mock('@storytake/common/utils/transcode-audio', () => ({
   transcodeAudioToM4a: async () => true,
 }))
 jest.mock('./common', () => ({
@@ -34,7 +34,7 @@ jest.mock('./storage', () => ({
   }),
 }))
 
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
 
 import { generateLongTakeVoiceover } from './audio'
 

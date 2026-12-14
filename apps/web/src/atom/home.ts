@@ -1,5 +1,5 @@
-import { type CameraStyle, DEFAULT_CAMERA_STYLE } from '@reelmakeeasy/common/long-take/camera-craft'
-import { DEFAULT_MUSIC_CHOICE, type MusicRequest } from '@reelmakeeasy/common/long-take/music-craft'
+import { type CameraStyle, DEFAULT_CAMERA_STYLE } from '@storytake/common/long-take/camera-craft'
+import { DEFAULT_MUSIC_CHOICE, type MusicRequest } from '@storytake/common/long-take/music-craft'
 import type { AspectRatio, ProjectVoiceOverJson } from '@shared/types/api/project'
 import type { Attachment } from '@shared/types/assets/attachment'
 import type { QuickStartTemplate } from '@shared/types/assets/quick-start'

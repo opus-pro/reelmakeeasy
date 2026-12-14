@@ -1,12 +1,12 @@
-import { LONG_TAKE_STYLE_REFERENCE_PATH } from '@reelmakeeasy/common/long-take/style-reference'
+import { LONG_TAKE_STYLE_REFERENCE_PATH } from '@storytake/common/long-take/style-reference'
 
 const copyStoredFile = jest.fn(async () => undefined)
 const files = new Map<string, unknown>()
 
-jest.mock('@reelmakeeasy/common/storage/stored-files', () => ({
+jest.mock('@storytake/common/storage/stored-files', () => ({
   copyStoredFile: (...args: unknown[]) => copyStoredFile(...(args as [])),
 }))
-jest.mock('@reelmakeeasy/common/agent-v2/storage/project-store', () => ({
+jest.mock('@storytake/common/agent-v2/storage/project-store', () => ({
   ProjectStore: class {
     constructor(private readonly projectId: string) {}
     async deleteFile(path: string) {

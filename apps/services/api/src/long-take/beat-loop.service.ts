@@ -22,27 +22,27 @@ import {
   type BeatLoopLineCheck,
   checkBeatLoopLines,
 } from '@agent-lib/agents/story-loader/voice-tools/utils/beat-loop-lines.util'
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { KvStore } from '@reelmakeeasy/common/kv/store'
-import { Logger } from '@reelmakeeasy/common/logger'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { KvStore } from '@storytake/common/kv/store'
+import { Logger } from '@storytake/common/logger'
 import {
   type BeatLoopCost,
   beatLoopCost,
   beatLoopModelOrder,
   validateBeatLoopStoryboard,
-} from '@reelmakeeasy/common/long-take/beat-loop-craft'
-import { isMissingObjectError } from '@reelmakeeasy/common/storage/missing'
-import { defaultLoopVoiceId } from '@reelmakeeasy/common/tts/default-voice'
-import type { UserInfo } from '@reelmakeeasy/common/types/user'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { createClient } from '@reelmakeeasy/common/workflow/client'
-import { getWorkflowId } from '@reelmakeeasy/common/workflow/workflow-id'
+} from '@storytake/common/long-take/beat-loop-craft'
+import { isMissingObjectError } from '@storytake/common/storage/missing'
+import { defaultLoopVoiceId } from '@storytake/common/tts/default-voice'
+import type { UserInfo } from '@storytake/common/types/user'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { createClient } from '@storytake/common/workflow/client'
+import { getWorkflowId } from '@storytake/common/workflow/workflow-id'
 import {
   type GenerationProvider,
   modelRegistry,
   type ModelRegistryFile,
-} from '@reelmakeeasy/llm/registry'
-import { WorkflowNotFoundError } from '@reelmakeeasy/workflow-engine/common'
+} from '@storytake/llm/registry'
+import { WorkflowNotFoundError } from '@storytake/workflow-engine/common'
 import {
   BadRequestException,
   ConflictException,
@@ -289,7 +289,7 @@ export function beatLoopWorkflowId(projectId: string): string {
 @Injectable()
 export class BeatLoopService {
   private readonly logger = new Logger(BeatLoopService.name)
-  /** Projects a start or redo is setting up in this process (ReelMakeEasy runs as one process). */
+  /** Projects a start or redo is setting up in this process (Storytake runs as one process). */
   private readonly starting = new Set<string>()
 
   constructor(

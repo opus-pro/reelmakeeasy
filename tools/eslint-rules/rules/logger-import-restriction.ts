@@ -10,11 +10,11 @@ const rule = ESLintUtils.RuleCreator(() => __filename)({
   meta: {
     type: 'problem',
     docs: {
-      description: 'Restrict logger imports to only come from @reelmakeeasy/common/logger/index.ts',
+      description: 'Restrict logger imports to only come from @storytake/common/logger/index.ts',
     },
     messages: {
       [messageId]:
-        'Logger must be imported from "@reelmakeeasy/common/logger". Found import from: {{source}}',
+        'Logger must be imported from "@storytake/common/logger". Found import from: {{source}}',
     },
     schema: [],
   },
@@ -25,7 +25,7 @@ const rule = ESLintUtils.RuleCreator(() => __filename)({
 
     // Allowed logger import sources
     const allowedLoggerSources = [
-      '@reelmakeeasy/common/logger',
+      '@storytake/common/logger',
       './logger',
       '../logger',
       '../../logger',

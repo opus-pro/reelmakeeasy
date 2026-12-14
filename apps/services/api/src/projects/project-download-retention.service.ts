@@ -1,5 +1,5 @@
-import { Logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { Logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import { Injectable, type OnModuleInit } from '@nestjs/common'
 
 import { PrismaService } from '../prisma/prisma.service'

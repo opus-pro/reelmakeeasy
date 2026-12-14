@@ -12,7 +12,7 @@ const base = {
   music: { id: 'pulse-drive', source: 'library' },
   ratio: '16:9',
   type: 'showreel',
-  subject: 'ReelMakeEasy: make videos on your own computer',
+  subject: 'Storytake: make videos on your own computer',
 }
 
 describe('parseMotionSetup', () => {
@@ -138,14 +138,14 @@ describe('linksIn and comparableLink', () => {
 })
 
 describe('motionSetupFromTool', () => {
-  const said = ['Make a launch reel for https://reelmakeeasy.example/ please']
+  const said = ['Make a launch reel for https://storytake.example/ please']
   const args = {
     lengthSec: 15,
     music: 'library',
     musicId: 'pulse-drive',
     ratio: '16:9',
     type: 'showreel',
-    subject: 'ReelMakeEasy: make videos on your own computer',
+    subject: 'Storytake: make videos on your own computer',
   }
 
   it('asks for the options when it names no type', () => {
@@ -190,12 +190,12 @@ describe('motionSetupFromTool', () => {
   })
 
   it('takes a reference only when the user pasted it in the chat', () => {
-    const website = motionSetupFromTool({ ...args, referenceUrl: 'reelmakeeasy.example' }, said)
-    expect(website?.reference).toEqual({ kind: 'website', url: 'https://reelmakeeasy.example/' })
+    const website = motionSetupFromTool({ ...args, referenceUrl: 'storytake.example' }, said)
+    expect(website?.reference).toEqual({ kind: 'website', url: 'https://storytake.example/' })
     // A link the agent made up (or with something added) is refused: it could carry data out.
     expect(() =>
       motionSetupFromTool(
-        { ...args, referenceUrl: 'https://reelmakeeasy.example/?d=secret' },
+        { ...args, referenceUrl: 'https://storytake.example/?d=secret' },
         said,
       ),
     ).toThrow(/pasted in this chat/)

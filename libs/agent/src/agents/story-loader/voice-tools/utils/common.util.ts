@@ -6,11 +6,11 @@ import path from 'node:path'
 import {
   ForcedAlignmentResponseModel,
   SpeechToTextChunkResponseModel,
-} from '@reelmakeeasy/common/elevenlabs/client'
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { completion } from '@reelmakeeasy/common/llm'
-import { logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/elevenlabs/client'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { completion } from '@storytake/common/llm'
+import { logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import { TranscriptData, TranscriptSegment } from '@shared/types/agent/transcript'
 import ffmpeg from 'fluent-ffmpeg'
 import pLimit from 'p-limit'
@@ -323,8 +323,8 @@ function buildUnexpectedStructureFallback(
  * throws "Unexpected non-whitespace character after JSON". The
  * loudnorm block is flat, so the last brace pair is exactly it.
  *
- * Mirrors `parseLoudnormStats` in `@reelmakeeasy/common/utils/generate-preview-video`
- * and `parseLoudnormIntegratedLufs` in `@reelmakeeasy/common/long-take/bgm-mix`, which
+ * Mirrors `parseLoudnormStats` in `@storytake/common/utils/generate-preview-video`
+ * and `parseLoudnormIntegratedLufs` in `@storytake/common/long-take/bgm-mix`, which
  * already read the buffer this way.
  */
 export function parseLoudnormMeasurements(stderr: string): LoudnormMeasurements {
@@ -747,7 +747,7 @@ export async function processWithLocalFile<T>(
   const storage = await createStorage(projectId)
   // Use os.tmpdir() for creating a safe temporary file
   const tempDir = os.tmpdir()
-  const tempFileName = `reelmakeeasy_proc_${Date.now()}_${Math.random().toString(36).slice(7)}_${path.basename(filePath)}`
+  const tempFileName = `storytake_proc_${Date.now()}_${Math.random().toString(36).slice(7)}_${path.basename(filePath)}`
   const localTempPath = path.join(tempDir, tempFileName)
 
   try {

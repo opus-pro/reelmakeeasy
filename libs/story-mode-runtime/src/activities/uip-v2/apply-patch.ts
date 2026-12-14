@@ -12,8 +12,8 @@
 // what to do with the result (append a spec_patched event on ok, re-prompt /
 // surface the error otherwise) -- this activity never mutates the log.
 
-import type { PatchOp } from '@reelmakeeasy/uip-planner-runtime'
-import { applyPatch, getAllowedUploadedAssetIds } from '@reelmakeeasy/uip-planner-runtime'
+import type { PatchOp } from '@storytake/uip-planner-runtime'
+import { applyPatch, getAllowedUploadedAssetIds } from '@storytake/uip-planner-runtime'
 
 import type { AgentEvent, ArtifactSlot } from '../../workflows/uip-v2/types'
 

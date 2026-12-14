@@ -1,10 +1,10 @@
 const mockCompletion = jest.fn()
 const mockWriteJsonFile = jest.fn(async () => undefined)
 
-jest.mock('@reelmakeeasy/common/agent-v2/storage/storage', () => ({
+jest.mock('@storytake/common/agent-v2/storage/storage', () => ({
   createStorage: jest.fn(async () => ({ writeJsonFile: mockWriteJsonFile })),
 }))
-jest.mock('@reelmakeeasy/common/llm', () => ({
+jest.mock('@storytake/common/llm', () => ({
   completion: (...args: unknown[]) => mockCompletion(...args),
 }))
 

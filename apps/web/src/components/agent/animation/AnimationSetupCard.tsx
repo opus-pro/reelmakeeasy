@@ -1,10 +1,10 @@
 'use client'
 
-import type { TranscriptEntry } from '@reelmakeeasy/common/codex-agent/agent-transcript'
+import type { TranscriptEntry } from '@storytake/common/codex-agent/agent-transcript'
 import {
   VIDEO_DEFAULT_DETAIL,
   VIDEO_DETAIL_LABEL,
-} from '@reelmakeeasy/common/motion-reel/video-detail'
+} from '@storytake/common/motion-reel/video-detail'
 import type {
   AgentAnimationOptions,
   AgentAnimationSetup,
@@ -57,7 +57,7 @@ const SUBJECT_MAX = 600
  * A Claude Animation chat's first step: the style (2D, 3D or Pixel art) and whether the user's
  * avatar hosts it (Avatar explainer: every style switches to its version with the avatar, and the
  * avatar picker shows), what it's about (or Surprise me: Claude picks a fun fact), the music, the
- * length and the detail. Sending it locks the card while ReelMakeEasy readies the project; the
+ * length and the detail. Sending it locks the card while Storytake readies the project; the
  * chat then opens and the card shows what was chosen.
  */
 export function AnimationSetupCard({ entry, onSubmit, sessionId }: AnimationSetupCardProps) {

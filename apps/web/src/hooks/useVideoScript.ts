@@ -1,6 +1,6 @@
 'use client'
 
-import type { VideoScript } from '@reelmakeeasy/common/types/video-script'
+import type { VideoScript } from '@storytake/common/types/video-script'
 import { useQuery } from '@tanstack/react-query'
 
 import { useApi } from '@/hooks/useApi'

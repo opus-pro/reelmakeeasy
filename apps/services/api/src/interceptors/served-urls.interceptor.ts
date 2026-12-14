@@ -1,4 +1,4 @@
-import { serveStoredUrls } from '@reelmakeeasy/common/storage/address'
+import { serveStoredUrls } from '@storytake/common/storage/address'
 import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from '@nestjs/common'
 import { map, Observable } from 'rxjs'
 

@@ -1,12 +1,12 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 
-import { logger } from '@reelmakeeasy/common/logger'
-import { CODEGEN_LAYOUT_ID, remotionType } from '@reelmakeeasy/common/template/consts'
-import { LottieSeg, RenderPlan } from '@reelmakeeasy/common/types/render-plan-struct'
-import { isDev } from '@reelmakeeasy/common/utils/env'
-import { getProjectPath, getProjectRoot } from '@reelmakeeasy/common/utils/getProjectRoot'
-import { RenderVideoParams } from '@reelmakeeasy/common/workflow/workflow/render/types'
+import { logger } from '@storytake/common/logger'
+import { CODEGEN_LAYOUT_ID, remotionType } from '@storytake/common/template/consts'
+import { LottieSeg, RenderPlan } from '@storytake/common/types/render-plan-struct'
+import { isDev } from '@storytake/common/utils/env'
+import { getProjectPath, getProjectRoot } from '@storytake/common/utils/getProjectRoot'
+import { RenderVideoParams } from '@storytake/common/workflow/workflow/render/types'
 
 import { renderPlanFrameWithFfmpeg, renderPlanWithFfmpeg } from './render-plan-ffmpeg'
 import { logRenderPlan } from './render-plan-log'

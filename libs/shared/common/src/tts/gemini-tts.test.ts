@@ -1,12 +1,12 @@
 const mockGenerateContent = jest.fn()
 const mockAssertGenerationReady = jest.fn()
 
-jest.mock('@reelmakeeasy/llm', () => ({
+jest.mock('@storytake/llm', () => ({
   fal: { storage: { upload: jest.fn() }, subscribe: jest.fn() },
-  inlineParts: jest.requireActual('@reelmakeeasy/llm/google').inlineParts,
+  inlineParts: jest.requireActual('@storytake/llm/google').inlineParts,
   runGoogle: { generateContent: (...args: unknown[]) => mockGenerateContent(...args) },
 }))
-jest.mock('@reelmakeeasy/llm/registry', () => ({
+jest.mock('@storytake/llm/registry', () => ({
   assertGenerationReady: () => mockAssertGenerationReady(),
   resolveRole: (role: string) =>
     role === 'tts.gemini'

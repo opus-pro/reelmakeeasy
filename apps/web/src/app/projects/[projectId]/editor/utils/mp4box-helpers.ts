@@ -1,4 +1,4 @@
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import type { MP4ArrayBuffer, Track } from 'mp4box'
 
 import { ModuleName } from '../wasm/type'

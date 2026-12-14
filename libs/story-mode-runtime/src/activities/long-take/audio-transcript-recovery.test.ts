@@ -2,22 +2,22 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-import { runFfmpeg } from '@reelmakeeasy/common/utils/cmdline'
+import { runFfmpeg } from '@storytake/common/utils/cmdline'
 
 const mockGenerateASRTranscription = jest.fn()
 const mockGenerateForcedAlignment = jest.fn()
 const mockLocalForcedAlignment = jest.fn()
 const mockResolveAsrBackend = jest.fn()
 
-jest.mock('@reelmakeeasy/common/asr/elevenlabs', () => ({
+jest.mock('@storytake/common/asr/elevenlabs', () => ({
   generateASRTranscription: (...args: unknown[]) => mockGenerateASRTranscription(...args),
   generateForcedAlignment: (...args: unknown[]) => mockGenerateForcedAlignment(...args),
 }))
-jest.mock('@reelmakeeasy/common/asr/asr-backend', () => ({
+jest.mock('@storytake/common/asr/asr-backend', () => ({
   resolveAsrBackend: (...args: unknown[]) => mockResolveAsrBackend(...args),
 }))
-jest.mock('@reelmakeeasy/common/asr/local-asr', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/asr/local-asr'),
+jest.mock('@storytake/common/asr/local-asr', () => ({
+  ...jest.requireActual('@storytake/common/asr/local-asr'),
   localForcedAlignment: (...args: unknown[]) => mockLocalForcedAlignment(...args),
 }))
 

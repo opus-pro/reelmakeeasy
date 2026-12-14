@@ -2,13 +2,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import type { Options, SDKUserMessage } from '@anthropic-ai/claude-agent-sdk'
-import { dataDir } from '@reelmakeeasy/common/storage/file-store'
+import { dataDir } from '@storytake/common/storage/file-store'
 import {
   type ChatTransport,
   type ChatTransportRequest,
   type ChatTransportResponse,
   toDataUri,
-} from '@reelmakeeasy/llm'
+} from '@storytake/llm'
 import { Injectable, Optional } from '@nestjs/common'
 
 import { CODEX_LLM_RULES } from '../codex-llm/codex-chat-input'
@@ -194,7 +194,7 @@ async function toClaudeCall(
   request: ChatTransportRequest,
 ): Promise<{ blocks: ContentBlock[]; system: string }> {
   if (request.tools?.length)
-    throw new ClaudeUnsupportedInputError("Claude can't call ReelMakeEasy's function tools")
+    throw new ClaudeUnsupportedInputError("Claude can't call Storytake's function tools")
   const system: string[] = []
   const blocks: ContentBlock[] = []
   for (const message of request.messages as ChatMessage[]) {

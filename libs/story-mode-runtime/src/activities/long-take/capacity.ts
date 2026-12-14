@@ -1,8 +1,8 @@
-import { getKvStore } from '@reelmakeeasy/common/kv'
+import { getKvStore } from '@storytake/common/kv'
 import {
   DEFAULT_HAPPY_HORSE_CONCURRENCY_LIMIT,
   DEFAULT_SEEDANCE_CONCURRENCY_LIMIT,
-} from '@reelmakeeasy/common/model-config/story-mode-video-concurrency-config.zod'
+} from '@storytake/common/model-config/story-mode-video-concurrency-config.zod'
 
 // Must cover startToCloseTimeout (2h) x maximumAttempts (4) so a slot is never
 // pruned while its holder is still retrying. Slot leaks self-heal after this

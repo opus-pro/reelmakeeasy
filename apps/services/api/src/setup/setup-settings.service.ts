@@ -1,15 +1,15 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { Logger } from '@reelmakeeasy/common/logger'
-import { dataDir } from '@reelmakeeasy/common/storage/file-store'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { LLM_NOT_SET_UP_MESSAGE } from '@reelmakeeasy/llm'
+import { Logger } from '@storytake/common/logger'
+import { dataDir } from '@storytake/common/storage/file-store'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { LLM_NOT_SET_UP_MESSAGE } from '@storytake/llm'
 import {
   GENERATION_NOT_SET_UP_MESSAGE,
   setGenerationProvider as setLlmGenerationProvider,
   setGenerationUnavailable,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 import { Injectable, type OnModuleDestroy, type OnModuleInit, Optional } from '@nestjs/common'
 import type { AgentStatusResponse, HarnessStatus } from '@shared/types/api/agent'
 import type {

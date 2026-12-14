@@ -1,6 +1,6 @@
-import type { ActiveModalKind } from '@reelmakeeasy/common/uip/active-modal-kind'
-import type { Fetcher } from '@reelmakeeasy/common/utils/fetcher'
-import { createWeakMapFn } from '@reelmakeeasy/common/utils/memo-fn'
+import type { ActiveModalKind } from '@storytake/common/uip/active-modal-kind'
+import type { Fetcher } from '@storytake/common/utils/fetcher'
+import { createWeakMapFn } from '@storytake/common/utils/memo-fn'
 import type { AspectRatio } from '@shared/types/api/project'
 import { atomWithDefault } from 'jotai/utils'
 
@@ -271,7 +271,7 @@ export type ActiveModal =
 export type { ActiveModalKind }
 
 // Compile-time guard: keeps ActiveModal's kind union in sync with the shared
-// SOT (see @reelmakeeasy/common/uip/active-modal-kind's docblock) -- catches drift as
+// SOT (see @storytake/common/uip/active-modal-kind's docblock) -- catches drift as
 // a type error.
 const _assertModalKindsInSync: [NonNullable<ActiveModal>['kind']] extends [ActiveModalKind]
   ? [ActiveModalKind] extends [NonNullable<ActiveModal>['kind']]

@@ -2,9 +2,9 @@ import { randomBytes } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { AVATAR_STYLES } from '@reelmakeeasy/common/animation/looks'
-import { storeUri } from '@reelmakeeasy/common/storage/address'
-import { filePath } from '@reelmakeeasy/common/storage/file-store'
+import { AVATAR_STYLES } from '@storytake/common/animation/looks'
+import { storeUri } from '@storytake/common/storage/address'
+import { filePath } from '@storytake/common/storage/file-store'
 import type { AgentAvatar, AvatarStyle } from '@shared/types/api/agent'
 
 /**

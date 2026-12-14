@@ -12,7 +12,7 @@ describe('download from file://', () => {
   let target: string
 
   beforeEach(() => {
-    dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reelmakeeasy-download-'))
+    dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'storytake-download-'))
     process.env['DATA_DIR'] = dataDir
     target = path.join(dataDir, 'out', 'file.txt')
   })

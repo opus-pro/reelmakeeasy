@@ -147,7 +147,7 @@ export function compose(spec, sheet, opts = {}) {
     s.keyPc = s.keyless ? null : (pcOf(k) + (s.transpose ?? 0) + 120) % 12;
     const sc = s.scale ?? s.mode ?? spec.scale;
     if (!s.keyless && (sc == null || sc === '')) fail(`music.mjs sets key ${JSON.stringify(k)} but no mode/scale (section "${s.name}"). Choose one: node tools/score.mjs --help lists them.`);
-    s.modeName = typeof sc === 'string' && sc !== '' ? sc : null;   // ReelMakeEasy: the harmony check refuses some modes by name
+    s.modeName = typeof sc === 'string' && sc !== '' ? sc : null;   // Storytake: the harmony check refuses some modes by name
     s.scale = sc == null || sc === '' ? null : resolveScale(sc);
     s.chordBars = s.chordBars ?? spec.chordBars ?? 1;
     const prog = s.prog ?? s.progression ?? spec.progression ?? null;
@@ -201,7 +201,7 @@ export function compose(spec, sheet, opts = {}) {
 
   const events = [];      // {t, voice, inst, bus, vel, dur, note, notes, params, gain, pan, send, dsend, mono}
   const hitsLog = {};
-  const motifLog = [];   // ReelMakeEasy: every motif statement's notes [t, vel, voice] (build/music.json motif)
+  const motifLog = [];   // Storytake: every motif statement's notes [t, vel, voice] (build/music.json motif)
   const pushEv = ev => { if (ev.t < 0 && ev.t > -0.05) ev.t = 0; if (ev.t < -0.5 || ev.t >= DUR + tailSec) return; events.push(ev); if (!ev.voice.startsWith('inst:') && !ev.cue) (hitsLog[ev.voice] ??= []).push([+ev.t.toFixed(4), +(ev.vel ?? 1).toFixed(3)]); if (ev.src === 'motif' && !ev.cue) motifLog.push([+ev.t.toFixed(4), +(ev.vel ?? 1).toFixed(3), ev.voice]); };
 
   const swingFor = (vname, v, pat, s) => pat.swing ?? (typeof s.swing === 'object' && s.swing ? s.swing[vname] : s.swing) ?? v.swing ?? (typeof spec.swing === 'object' && spec.swing ? (spec.swing[vname] ?? spec.swing.default) : spec.swing) ?? 0.5;
@@ -529,7 +529,7 @@ export function compose(spec, sheet, opts = {}) {
     }
   }
 
-  // ------------------------------------------------------------ ReelMakeEasy: the harmony check (harmony.mjs) on every pitched note
+  // ------------------------------------------------------------ Storytake: the harmony check (harmony.mjs) on every pitched note
   const harmony = checkHarmony({
     beatsPerBar: meter.beatsPerBar, stepsPerBar: meter.stepsPerBar, beatSec, start, duration: DUR,
     sections: secs.map(s => ({ name: s.name, at: s.at, end: s.end, keyPc: s.keyPc, mode: s.modeName ?? s.scale, scale: s.scale })),
@@ -544,7 +544,7 @@ export function compose(spec, sheet, opts = {}) {
     }),
   });
 
-  // ------------------------------------------------------------ ReelMakeEasy: the kick check (kick.mjs): no elastic kick, no sliding 808 hit,
+  // ------------------------------------------------------------ Storytake: the kick check (kick.mjs): no elastic kick, no sliding 808 hit,
   // no sliding thump on a beat, no harmonics layer on a voice whose pitch moves. A voice the mix ducks on is the kick.
   const kick = checkKick({ events, voices, duckBy: spec.mix?.duck ? spec.mix.duck.by ?? ['kick'] : [] });
 

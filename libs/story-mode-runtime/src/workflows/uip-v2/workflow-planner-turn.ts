@@ -6,7 +6,7 @@
 // the proxied plannerStepActivity + executeDecision; this workflow file imports
 // only local pure modules (plus planner-runtime types).
 
-import type { PlannerOutput, UipSessionWorkflowParams } from '@reelmakeeasy/uip-planner-runtime'
+import type { PlannerOutput, UipSessionWorkflowParams } from '@storytake/uip-planner-runtime'
 
 import type { PlannerStepFn } from './activity-proxies'
 import { appendEvent } from './event-log'

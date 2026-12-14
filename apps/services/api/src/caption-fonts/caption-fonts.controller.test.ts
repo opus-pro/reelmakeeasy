@@ -5,7 +5,7 @@ import type { AddressInfo } from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
 
-import { presetPackVersion } from '@reelmakeeasy/common/storage/presets'
+import { presetPackVersion } from '@storytake/common/storage/presets'
 import express from 'express'
 import nock from 'nock'
 

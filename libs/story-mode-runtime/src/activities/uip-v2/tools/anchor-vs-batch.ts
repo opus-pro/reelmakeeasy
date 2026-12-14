@@ -38,7 +38,7 @@ import type {
   PromptRouteArtifact,
   SessionState,
   SharedArtifactBatchContext,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import {
   ANCHOR_ASSETS_TOOL_PARAMS_BATCH_KEY,
   buildAnchorPlanUpdateRequest,
@@ -48,10 +48,10 @@ import {
   runGenerateAnchorAssetsTool,
   runGenerateVisualScriptTool,
   setSharedArtifactBatchContext,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 // Deep import: ToolCallResult is not in the package barrel (same pattern as
 // runtime.ts). Type-only -- no runtime cost.
-import type { ToolCallResult } from '@reelmakeeasy/uip-planner-runtime/runtime/runtime.types'
+import type { ToolCallResult } from '@storytake/uip-planner-runtime/runtime/runtime.types'
 
 import { buildAnchorRemovalCleanupOps, normalizeToolParams, prepareToolRuntime } from './runtime'
 import type { ToolActivityInput, ToolActivityResult } from './types'

@@ -18,13 +18,13 @@
 // It reuses V1 buildPlannerStepPrompt / callPlanner / checkPlannerOutputContract
 // verbatim -- it does not reimplement the prompt or the schema.
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { EXPANDED_STORY_MODE_LIMITS } from '@reelmakeeasy/common/story-mode/user-limits'
+import { createSubLogger } from '@storytake/common/logger'
+import { EXPANDED_STORY_MODE_LIMITS } from '@storytake/common/story-mode/user-limits'
 import type {
   PlannerOutput,
   PlannerOutputLike,
   SessionState,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import {
   artifactsProducedBy,
   buildConsistencyContext,
@@ -35,22 +35,22 @@ import {
   normalizeSessionControlOutput,
   PLANNER_AGENT_MODEL_DEFAULT,
   resolvePlannerAgentModel,
-} from '@reelmakeeasy/uip-planner-runtime'
-import { getPinnedUserPrompt } from '@reelmakeeasy/uip-planner-runtime/context-builder'
+} from '@storytake/uip-planner-runtime'
+import { getPinnedUserPrompt } from '@storytake/uip-planner-runtime/context-builder'
 // Deep imports: buildPlannerStepPrompt + callPlanner are NOT in the barrel.
 import {
   buildPlannerStepPrompt,
   callPlanner,
-} from '@reelmakeeasy/uip-planner-runtime/runtime/call-planner'
+} from '@storytake/uip-planner-runtime/runtime/call-planner'
 import {
   type PastedScriptFit,
   resolvePastedScriptDuration,
-} from '@reelmakeeasy/uip-planner-runtime/runtime/pasted-script-duration'
+} from '@storytake/uip-planner-runtime/runtime/pasted-script-duration'
 // Deep import: the v1 contract-error auto-corrector is NOT in the barrel. It runs
 // in v1's planner LOOP (planner-loop.ts); v2's single-step activity must call it
 // explicitly so recoverable contract errors heal instead of dead-ending.
-import { maybeAutoCorrectPhaseDriftContractError } from '@reelmakeeasy/uip-planner-runtime/runtime/planner-loop-post-iteration'
-import { PlannerOutputSchema } from '@reelmakeeasy/uip-planner-runtime/runtime/planner-schema'
+import { maybeAutoCorrectPhaseDriftContractError } from '@storytake/uip-planner-runtime/runtime/planner-loop-post-iteration'
+import { PlannerOutputSchema } from '@storytake/uip-planner-runtime/runtime/planner-schema'
 // CheckClarifyScopeDeps is the deps shape checkPlannerOutputContract wants;
 // GuardUndescribedAssetsDeps is what the undescribed-assets guard wants. The
 // buildPlannerDeps facade satisfies both (declared `object`, so we cast).
@@ -58,8 +58,8 @@ import { PlannerOutputSchema } from '@reelmakeeasy/uip-planner-runtime/runtime/p
 import type {
   CheckClarifyScopeDeps,
   GuardUndescribedAssetsDeps,
-} from '@reelmakeeasy/uip-planner-runtime/runtime/runtime.types'
-import { extractPastedScript } from '@reelmakeeasy/uip-planner-runtime/tool-internals/extract-pasted-script'
+} from '@storytake/uip-planner-runtime/runtime/runtime.types'
+import { extractPastedScript } from '@storytake/uip-planner-runtime/tool-internals/extract-pasted-script'
 
 import type { AgentEvent, ArtifactSlot } from '../../workflows/uip-v2/types'
 

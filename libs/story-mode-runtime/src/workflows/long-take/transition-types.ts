@@ -1,4 +1,4 @@
-import type { AspectRatio, GenerationResolution } from '@reelmakeeasy/common/media/types'
+import type { AspectRatio, GenerationResolution } from '@storytake/common/media/types'
 
 export type LongTakeTextSeverity = 'minor' | 'moderate' | 'none' | 'severe'
 

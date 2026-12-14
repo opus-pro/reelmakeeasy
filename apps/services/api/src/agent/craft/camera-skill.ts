@@ -3,25 +3,25 @@ import {
   CAMERA_STYLE_OPTIONS,
   DYNAMIC_MOVEMENT_RULES,
   preferredShotRhythm,
-} from '@reelmakeeasy/common/long-take/camera-craft'
+} from '@storytake/common/long-take/camera-craft'
 
-export const CAMERA_SKILL_NAME = 'reelmakeeasy-camera'
+export const CAMERA_SKILL_NAME = 'storytake-camera'
 
 /**
- * The `reelmakeeasy-camera` Codex skill: the same camera rules the pipeline's Dynamic clip
- * prompts use, as a reference for planning and chat. ReelMakeEasy writes it into agent mode's
- * Codex home at every session start; `skills/reelmakeeasy-camera/SKILL.md` is the checked-in copy.
+ * The `storytake-camera` Codex skill: the same camera rules the pipeline's Dynamic clip
+ * prompts use, as a reference for planning and chat. Storytake writes it into agent mode's
+ * Codex home at every session start; `skills/storytake-camera/SKILL.md` is the checked-in copy.
  */
 export function renderCameraSkill(): string {
   return [
     '---',
     `name: ${CAMERA_SKILL_NAME}`,
-    'description: Camera movement rules for ReelMakeEasy videos. Use when planning shots, storyboards, transitions or camera moves, or when the user asks for a more dynamic or calmer video.',
+    'description: Camera movement rules for Storytake videos. Use when planning shots, storyboards, transitions or camera moves, or when the user asks for a more dynamic or calmer video.',
     '---',
     '',
-    '# ReelMakeEasy camera rules',
+    '# Storytake camera rules',
     '',
-    'ReelMakeEasy videos are made of keyframes joined by short generated clips. Each clip goes from one keyframe to the next, and its prompt decides how the camera and everything in the frame move.',
+    'Storytake videos are made of keyframes joined by short generated clips. Each clip goes from one keyframe to the next, and its prompt decides how the camera and everything in the frame move.',
     '',
     '## The two camera styles',
     '',

@@ -1,4 +1,4 @@
-import { generationNotReadyMessage, generationProviderReady } from '@reelmakeeasy/llm/registry'
+import { generationNotReadyMessage, generationProviderReady } from '@storytake/llm/registry'
 import { type CanActivate, ConflictException, Injectable } from '@nestjs/common'
 
 /**

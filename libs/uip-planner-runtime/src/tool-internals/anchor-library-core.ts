@@ -14,8 +14,8 @@
 
 import { createHash } from 'node:crypto'
 
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import { createSubLogger } from '@storytake/common/logger'
 
 // Type-only + node:crypto module (no heavy graph), so the deep-import contract
 // above holds. It owns the `brand_<bucket>_<hash8>` id shape, which is why the

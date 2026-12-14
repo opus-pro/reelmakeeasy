@@ -2,8 +2,8 @@ import { spawn } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { STICKER_IN_SEC, STICKER_OUT_SEC } from '@reelmakeeasy/common/ranking/ranking-motion'
-import { RANKING_FPS, RANKING_HEIGHT, RANKING_WIDTH } from '@reelmakeeasy/common/ranking/ranking-project'
+import { STICKER_IN_SEC, STICKER_OUT_SEC } from '@storytake/common/ranking/ranking-motion'
+import { RANKING_FPS, RANKING_HEIGHT, RANKING_WIDTH } from '@storytake/common/ranking/ranking-project'
 
 /** Loudness the finished short is delivered at (streaming level, with headroom). */
 export const RANKING_LOUDNESS = 'loudnorm=I=-14:TP=-1.5:LRA=11'

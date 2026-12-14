@@ -18,17 +18,17 @@ describe('ensureClaudePlugin', () => {
     const manifest = JSON.parse(
       fs.readFileSync(path.join(dir, '.claude-plugin/plugin.json'), 'utf8'),
     ) as { name: string }
-    expect(manifest.name).toBe('reelmakeeasy')
+    expect(manifest.name).toBe('storytake')
     expect(fs.readFileSync(path.join(dir, 'skills', CAMERA_SKILL_NAME, 'SKILL.md'), 'utf8')).toBe(
       renderCameraSkill(),
     )
   })
 
-  it('removes reelmakeeasy skills it no longer ships and keeps anything else', () => {
-    fs.mkdirSync(path.join(dir, 'skills/reelmakeeasy-old'), { recursive: true })
+  it('removes storytake skills it no longer ships and keeps anything else', () => {
+    fs.mkdirSync(path.join(dir, 'skills/storytake-old'), { recursive: true })
     fs.mkdirSync(path.join(dir, 'skills/other'), { recursive: true })
     ensureClaudePlugin(dir)
-    expect(fs.existsSync(path.join(dir, 'skills/reelmakeeasy-old'))).toBe(false)
+    expect(fs.existsSync(path.join(dir, 'skills/storytake-old'))).toBe(false)
     expect(fs.existsSync(path.join(dir, 'skills/other'))).toBe(true)
   })
 })

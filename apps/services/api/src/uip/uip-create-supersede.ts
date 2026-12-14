@@ -21,7 +21,7 @@
  * Reuses the existing mid-session flip end to end -- no workflow-code
  * change.
  */
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 
 import type { PrismaService } from '../prisma/prisma.service'
 

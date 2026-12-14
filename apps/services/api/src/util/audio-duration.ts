@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { downloadStoredFile } from '@reelmakeeasy/common/storage/stored-files'
+import { downloadStoredFile } from '@storytake/common/storage/stored-files'
 import ffmpeg from 'fluent-ffmpeg'
 
 /**

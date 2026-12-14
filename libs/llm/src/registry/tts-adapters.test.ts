@@ -4,7 +4,7 @@ import { rawDefaults, readRootJson } from './test-helpers'
 
 describe('fal TTS adapters', () => {
   it('accepts the Kokoro and Qwen3-TTS entries in both model files', () => {
-    for (const file of ['reelmakeeasy.models.json', 'reelmakeeasy.models.example.json']) {
+    for (const file of ['storytake.models.json', 'storytake.models.example.json']) {
       const registry = parseModelRegistry(readRootJson(file))
       expect(registry.roles['tts.kokoro']).toBe('kokoro-en')
       expect(registry.roles['tts.qwen3']).toBe('qwen3-tts-1.7b')

@@ -5,8 +5,8 @@ import type {
   RenderVideoParams,
   RenderVideoResult,
   RenderVideoWorkflowDef,
-} from '@reelmakeeasy/common/workflow/workflow/render/types'
-import { executeChild, uuid4 } from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/common/workflow/workflow/render/types'
+import { executeChild, uuid4 } from '@storytake/workflow-engine/workflow'
 import { VideoRenderService } from '@shared/render-services/render'
 
 // ============================================================================

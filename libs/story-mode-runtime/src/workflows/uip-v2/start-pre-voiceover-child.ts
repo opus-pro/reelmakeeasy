@@ -1,5 +1,5 @@
-import type { UipSessionWorkflowParams } from '@reelmakeeasy/uip-planner-runtime'
-import { ParentClosePolicy, startChild, workflowInfo } from '@reelmakeeasy/workflow-engine/workflow'
+import type { UipSessionWorkflowParams } from '@storytake/uip-planner-runtime'
+import { ParentClosePolicy, startChild, workflowInfo } from '@storytake/workflow-engine/workflow'
 
 import { PreVoiceoverWorkflow } from '../pre-voiceover/workflow'
 

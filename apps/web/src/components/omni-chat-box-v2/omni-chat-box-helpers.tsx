@@ -1,12 +1,12 @@
 import {
   ABSOLUTE_MAX_SCRIPT_WORDS,
   MAX_SCRIPT_CHARS,
-} from '@reelmakeeasy/common/utils/script-limits-core'
+} from '@storytake/common/utils/script-limits-core'
 import {
   STORY_MODE_MAX_AUDIO_DURATION_LABEL as STORY_MODE_MAX_AUDIO_DURATION_LABEL_SHARED,
   STORY_MODE_MAX_AUDIO_DURATION_MINUTES as STORY_MODE_MAX_AUDIO_DURATION_MINUTES_SHARED,
   STORY_MODE_MAX_AUDIO_DURATION_SECONDS as STORY_MODE_MAX_AUDIO_DURATION_SECONDS_SHARED,
-} from '@reelmakeeasy/common/utils/story-mode-audio-limits'
+} from '@storytake/common/utils/story-mode-audio-limits'
 import type { Attachment } from '@shared/types/assets/attachment'
 import { cn } from '@shared/ui'
 import React from 'react'

@@ -1,4 +1,4 @@
-import { PRESET_VOICES, type PresetVoice } from '@reelmakeeasy/common/tts/preset-voices'
+import { PRESET_VOICES, type PresetVoice } from '@storytake/common/tts/preset-voices'
 
 /**
  * The voices Claude picks from for a new avatar's fixed voice: the free English presets that

@@ -1,4 +1,4 @@
-import { validateImageModelId } from '@reelmakeeasy/common/llm/image-model-selection'
+import { validateImageModelId } from '@storytake/common/llm/image-model-selection'
 
 // Structural prisma client (mirrors dominant-image-model.util.ts) so this util
 // is testable without the generated client and does not couple to its types.

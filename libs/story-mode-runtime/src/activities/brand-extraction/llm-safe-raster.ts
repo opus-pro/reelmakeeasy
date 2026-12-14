@@ -32,8 +32,8 @@
  * silently disappearing from the bank.
  */
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { createSubLogger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import sharp from 'sharp'
 
 const logger = createSubLogger('brand-extraction:crawl')

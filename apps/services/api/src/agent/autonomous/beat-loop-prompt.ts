@@ -4,7 +4,7 @@ import {
   HIT_CAMERAS,
   NARRATION_WORDS,
   narrationWordCount,
-} from '@reelmakeeasy/common/long-take/beat-loop-craft'
+} from '@storytake/common/long-take/beat-loop-craft'
 import type { BeatLoopLength } from '@shared/types/api/agent'
 
 import { beatLoopSkillBody } from '../craft/beat-loop-skill'
@@ -87,7 +87,7 @@ export function beatLoopWriterPrompt(input: {
     input.brief,
     ...(hook ? ['', openingRule(hook, input.openingTooLong === true)] : []),
     '',
-    `Rules: exactly ${clips} clips and ${clips + 1} keyframes, the last one {"id": "f${clips}", "prompt": null, "same_as": "f0"} (every other keyframe has a prompt and "same_as": null). Each clip's hit_camera is one of ${HIT_CAMERAS.join(', ')}; its cut_camera one of ${CUT_CAMERAS.join(', ')}. Narration lines are ${NARRATION_WORDS.bestMin}-${NARRATION_WORDS.bestMax} short, easy words, numbers written as spoken words, and no quotes, colons or dashes. Leave out style and voice: the user picks the look and ReelMakeEasy the voice. caption and stamp are null when there is nothing to show; sources says where the facts come from.`,
+    `Rules: exactly ${clips} clips and ${clips + 1} keyframes, the last one {"id": "f${clips}", "prompt": null, "same_as": "f0"} (every other keyframe has a prompt and "same_as": null). Each clip's hit_camera is one of ${HIT_CAMERAS.join(', ')}; its cut_camera one of ${CUT_CAMERAS.join(', ')}. Narration lines are ${NARRATION_WORDS.bestMin}-${NARRATION_WORDS.bestMax} short, easy words, numbers written as spoken words, and no quotes, colons or dashes. Leave out style and voice: the user picks the look and Storytake the voice. caption and stamp are null when there is nothing to show; sources says where the facts come from.`,
     'Fact-check every claim with web search before you write it, and keep only what reputable sources confirm.',
     ...fix,
     '',
@@ -110,7 +110,7 @@ function openingRule(hook: string, tooLong: boolean): string {
 const nullableText = { type: ['string', 'null'] }
 
 /** The writer's `outputSchema` (strict: every object closed, every property required). The
- *  length, style and voice are ReelMakeEasy's, so they are not asked for. */
+ *  length, style and voice are Storytake's, so they are not asked for. */
 export const BEAT_LOOP_STORYBOARD_SCHEMA: Record<string, unknown> = {
   additionalProperties: false,
   properties: {

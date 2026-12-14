@@ -1,19 +1,19 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import type { SharedJobContext } from '@reelmakeeasy/common/job-context/type'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { dataDir } from '@reelmakeeasy/common/storage/file-store'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { JobContext } from '@storytake/common/job-context'
+import type { SharedJobContext } from '@storytake/common/job-context/type'
+import { Logger } from '@storytake/common/logger'
+import { dataDir } from '@storytake/common/storage/file-store'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   type ChatEndpointPreference,
   type ChatTransport,
   type ChatTransportResolver,
   LlmNotSetUpError,
   type LlmProviderName,
-} from '@reelmakeeasy/llm'
-import { activityStorage, workflowStorage } from '@reelmakeeasy/workflow-engine/engine'
+} from '@storytake/llm'
+import { activityStorage, workflowStorage } from '@storytake/workflow-engine/engine'
 import type { AgentHarnessName } from '@shared/types/api/agent'
 import type { LlmProvider } from '@shared/types/api/setup'
 

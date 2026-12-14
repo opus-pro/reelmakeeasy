@@ -30,15 +30,15 @@
  *
  */
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import type { BrandBank } from '@reelmakeeasy/uip-planner-runtime'
+import { createSubLogger } from '@storytake/common/logger'
+import type { BrandBank } from '@storytake/uip-planner-runtime'
 import {
   BRAND_VIDEO_TYPE_VALUES,
   BrandBankSchema,
   describeMode,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import { z } from 'zod'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 
 const logger = createSubLogger('uip-remix-context-summarizer')
 

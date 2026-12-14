@@ -1,4 +1,4 @@
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 import type { VoiceProfileGender } from '@shared/types/api/voice-profile'
 
 import { loadPlannerJsonArtifact } from '../persistence'

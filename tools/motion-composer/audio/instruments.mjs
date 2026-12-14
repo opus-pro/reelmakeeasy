@@ -41,7 +41,7 @@ const notesOf = p => (p.notes && p.notes.length ? p.notes : [p.note ?? 60]);
 const fOf = (p, dflt = 60) => (p.f ?? mtof(p.note ?? dflt));
 
 // =============================================================== DRUMS AND PERCUSSION
-// ReelMakeEasy: the defaults are the one kick the owner approved (audio/kick.mjs); the kick check fails pitchTau > .012,
+// Storytake: the defaults are the one kick the owner approved (audio/kick.mjs); the kick check fails pitchTau > .012,
 // decay > .15 or a harmonics layer on a kick (the elastic "rubber band" kick it rejected).
 def('kick', 'drum', 0, 'f0 200 (Hz, pitch start) · f1 55 (Hz, end) · pitchTau .008 (s; the kick check fails > .012) · decay .1 (s; fails > .15) · click .65 · drive 1.3 (the approved kick; no harmonics layer on a kick)', (o, t, p) => {
   const K = KICK_DEFAULTS, w = W(o, p, 0), s0 = S(t), f0 = p.f0 ?? K.f0, f1 = p.f1 ?? K.f1, pt = p.pitchTau ?? K.pitchTau, dec = p.decay ?? K.decay, ck = p.click ?? K.click, dr = p.drive ?? K.drive, nz = noiseOf(o), h = hp1(1200);

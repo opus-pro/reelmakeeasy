@@ -1,14 +1,14 @@
 import path from 'node:path'
 import { pipeline } from 'node:stream/promises'
 
-import { isStoreKey } from '@reelmakeeasy/common/storage/address'
+import { isStoreKey } from '@storytake/common/storage/address'
 import {
   contentTypeFor,
   filePath,
   filesRoot,
   fileStore,
   verifyUploadSignature,
-} from '@reelmakeeasy/common/storage/file-store'
+} from '@storytake/common/storage/file-store'
 import {
   BadRequestException,
   Controller,
@@ -58,7 +58,7 @@ export class FilesController {
       throw new NotFoundException('Not found')
     }
     // Relative to the files folder: sendFile hides any path with a dot segment, and
-    // the data dir itself is `.reelmakeeasy`.
+    // the data dir itself is `.storytake`.
     // Stored files are replaced in place (a re-render writes the same
     // final_video.mp4), so browsers keep them but revalidate every use: a cheap
     // 304 locally, and never a stale video or thumbnail.

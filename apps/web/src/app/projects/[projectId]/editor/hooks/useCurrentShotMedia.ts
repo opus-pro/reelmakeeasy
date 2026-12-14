@@ -1,6 +1,6 @@
-import { getTemplateAssetSegId } from '@reelmakeeasy/common/adapters/template-adapter'
-import { CODEGEN_LAYOUT_ID, remotionType } from '@reelmakeeasy/common/template/consts'
-import { storeUriToUrl } from '@reelmakeeasy/common/storage/address'
+import { getTemplateAssetSegId } from '@storytake/common/adapters/template-adapter'
+import { CODEGEN_LAYOUT_ID, remotionType } from '@storytake/common/template/consts'
+import { storeUriToUrl } from '@storytake/common/storage/address'
 import { useAtomValue } from 'jotai'
 import { useEffect, useMemo, useState } from 'react'
 

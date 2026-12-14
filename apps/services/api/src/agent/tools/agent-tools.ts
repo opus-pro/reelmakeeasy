@@ -93,7 +93,7 @@ export const AGENT_TOOLS: Record<AgentToolName, DynamicToolSpec> = {
         title: { description: 'A short title for the loop.', type: 'string' },
         voice: {
           description:
-            "Optional: a voice by name or id. Default: a free voice on this computer when one is installed (Kokoro Heart), else ReelMakeEasy's default voice.",
+            "Optional: a voice by name or id. Default: a free voice on this computer when one is installed (Kokoro Heart), else Storytake's default voice.",
           type: 'string',
         },
       },
@@ -104,7 +104,7 @@ export const AGENT_TOOLS: Record<AgentToolName, DynamicToolSpec> = {
   },
   make_video: {
     description:
-      "Start making the video from the script the user approved. Shows the user ReelMakeEasy's style picker; the video starts when they pick a style (about $2 per 30 s of narration). Call it once, after the user says to go ahead. Never call it to try something.",
+      "Start making the video from the script the user approved. Shows the user Storytake's style picker; the video starts when they pick a style (about $2 per 30 s of narration). Call it once, after the user says to go ahead. Never call it to try something.",
     inputSchema: {
       additionalProperties: false,
       properties: {
@@ -132,7 +132,7 @@ export const AGENT_TOOLS: Record<AgentToolName, DynamicToolSpec> = {
   },
   animation_music: {
     description:
-      'Put the animation\'s music under the voice, made the way the user picked: engine "composer" (free) takes the score you composed in animation/music/ (the reelmakeeasy-music-composer skill; run the composer first, no prompt needed), "eleven-music" (ElevenLabs Music, $0.60 a minute) or "ace-step" (about $0.01) make a track from your prompt. ReelMakeEasy fits it to the length (public/music.wav; the kit lowers it while anyone speaks). Use it only when the user chose to have you make the music, or asks for different music: a music model is a paid generation each time.',
+      'Put the animation\'s music under the voice, made the way the user picked: engine "composer" (free) takes the score you composed in animation/music/ (the storytake-music-composer skill; run the composer first, no prompt needed), "eleven-music" (ElevenLabs Music, $0.60 a minute) or "ace-step" (about $0.01) make a track from your prompt. Storytake fits it to the length (public/music.wav; the kit lowers it while anyone speaks). Use it only when the user chose to have you make the music, or asks for different music: a music model is a paid generation each time.',
     inputSchema: {
       additionalProperties: false,
       properties: {
@@ -349,7 +349,7 @@ export const AGENT_TOOLS: Record<AgentToolName, DynamicToolSpec> = {
   },
   motion_music: {
     description:
-      'Put the Motion Reel\'s own music under it, made the way the user picked (engine). "composer" (free, recommended): music you composed note by note with the reelmakeeasy-music-composer skill; first write reel/music/music.mjs and set bpm in reel/music/reel.config.mjs, run `cd reel/music && node tools/score.mjs --no-cues` in your shell and fix its QC, then call this with engine "composer" and no prompt: ReelMakeEasy takes audio/score.wav with its exact grid and events from build/music.json. "eleven-music" (ElevenLabs Music, $0.60 a minute) or "ace-step" (about $0.01): a music model composes it from your prompt, about a minute; ReelMakeEasy measures its beat and keeps the most energetic whole bars. Either way reel/public/music.wav and reel/public/reel.json are rewritten, so scenes timed with beat() and bar() follow the new music. Use it when the user asks for different or original music, or chose to have you make it. The reply gives the new length, tempo and strongest hits.',
+      'Put the Motion Reel\'s own music under it, made the way the user picked (engine). "composer" (free, recommended): music you composed note by note with the storytake-music-composer skill; first write reel/music/music.mjs and set bpm in reel/music/reel.config.mjs, run `cd reel/music && node tools/score.mjs --no-cues` in your shell and fix its QC, then call this with engine "composer" and no prompt: Storytake takes audio/score.wav with its exact grid and events from build/music.json. "eleven-music" (ElevenLabs Music, $0.60 a minute) or "ace-step" (about $0.01): a music model composes it from your prompt, about a minute; Storytake measures its beat and keeps the most energetic whole bars. Either way reel/public/music.wav and reel/public/reel.json are rewritten, so scenes timed with beat() and bar() follow the new music. Use it when the user asks for different or original music, or chose to have you make it. The reply gives the new length, tempo and strongest hits.',
     inputSchema: {
       additionalProperties: false,
       properties: {
@@ -432,7 +432,7 @@ export const AGENT_TOOLS: Record<AgentToolName, DynamicToolSpec> = {
         },
         musicEngine: {
           description:
-            'With music "agent": how you make it, as the user picked: composer (you compose it note by note with the reelmakeeasy-music-composer skill; free, recommended), eleven-music (ElevenLabs Music, $0.60 a minute) or ace-step (about $0.01).',
+            'With music "agent": how you make it, as the user picked: composer (you compose it note by note with the storytake-music-composer skill; free, recommended), eleven-music (ElevenLabs Music, $0.60 a minute) or ace-step (about $0.01).',
           enum: ['composer', 'eleven-music', 'ace-step'],
           type: 'string',
         },
@@ -607,7 +607,7 @@ export const AGENT_TOOLS: Record<AgentToolName, DynamicToolSpec> = {
   },
   ranking_style_save: {
     description:
-      'Save a ranking style (new), or change one (with id: whole fields to replace). style is a JSON object; the reelmakeeasy-ranking skill lists its fields. Sounds are { description, soundId }: soundId from the library, or null for one the user still has to download.',
+      'Save a ranking style (new), or change one (with id: whole fields to replace). style is a JSON object; the storytake-ranking skill lists its fields. Sounds are { description, soundId }: soundId from the library, or null for one the user still has to download.',
     inputSchema: {
       additionalProperties: false,
       properties: {
@@ -657,7 +657,7 @@ export const AGENT_TOOLS: Record<AgentToolName, DynamicToolSpec> = {
   },
   ranking_generate_clips: {
     description:
-      "Make AI video clips for a ranking short from text, one per rank, and put each under its rank (paid; all made at once, about 2-3 minutes). Each prompt is one short continuous scene with one clear funny action and its payoff (who, where, what happens, how it ends). Avoid water and fast motion (splashes, pouring, spins, sprints): AI smears them; prefer slow, readable actions and a still camera. ReelMakeEasy adds the vertical phone-video look. Before calling it, show the user the prompts and ask which resolution (each with its cost; 1080p recommended). Called without a resolution it makes nothing and answers the choices with their prices. The reply gives each clip's contact sheet to look at.",
+      "Make AI video clips for a ranking short from text, one per rank, and put each under its rank (paid; all made at once, about 2-3 minutes). Each prompt is one short continuous scene with one clear funny action and its payoff (who, where, what happens, how it ends). Avoid water and fast motion (splashes, pouring, spins, sprints): AI smears them; prefer slow, readable actions and a still camera. Storytake adds the vertical phone-video look. Before calling it, show the user the prompts and ask which resolution (each with its cost; 1080p recommended). Called without a resolution it makes nothing and answers the choices with their prices. The reply gives each clip's contact sheet to look at.",
     inputSchema: {
       additionalProperties: false,
       properties: {
@@ -704,7 +704,7 @@ export const AGENT_TOOLS: Record<AgentToolName, DynamicToolSpec> = {
   },
   ranking_update: {
     description:
-      'Change a ranking short: patch is a JSON object with any of title, items, reveal, sounds, stickers, transition, style, name (whole fields, as ranking_get shows them). The reelmakeeasy-ranking skill explains each field. ranks changes how many ranks it has (empty ones added at the bottom, or the last ones dropped with their clips).',
+      'Change a ranking short: patch is a JSON object with any of title, items, reveal, sounds, stickers, transition, style, name (whole fields, as ranking_get shows them). The storytake-ranking skill explains each field. ranks changes how many ranks it has (empty ones added at the bottom, or the last ones dropped with their clips).',
     inputSchema: {
       additionalProperties: false,
       properties: {

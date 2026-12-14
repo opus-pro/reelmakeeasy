@@ -1,5 +1,5 @@
 /**
- * @reelmakeeasy/uip-planner-runtime
+ * @storytake/uip-planner-runtime
  *
  * Core logic for the User Intent Planner (UIP) -- planner loop, tools, prompts, and types.
  * Shared between the prototype (playground) and production (workflow activities).
@@ -11,7 +11,7 @@ export {
   CURRENT_WORKFLOW_PROTOCOL_VERSION,
   supportsWorkflowProtocolFeature,
   WORKFLOW_PROTOCOL_V1_API_INBOX,
-} from '@reelmakeeasy/common/uip/protocol-version'
+} from '@storytake/common/uip/protocol-version'
 //
 export type { ExecutionGuardrails, UnifiedContextPayload } from './context-builder'
 export type { ModeRecipe, ModeRecipeStage, RecipeStageId } from './recipe'

@@ -2,13 +2,13 @@ import {
   deriveTransitionSlots,
   getMaxRecoverableSlotSeconds,
   MAX_TRANSITION_PAD_FRACTION,
-} from '@reelmakeeasy/common/long-take/transition-slot-feasibility'
+} from '@storytake/common/long-take/transition-slot-feasibility'
 // ApplicationFailure is sourced from the engine's /common entry, not /workflow or
 // /activity: this module is imported from BOTH contexts (stages/visual-sequence.ts
 // on the workflow side, activities/long-take/transitions.ts and
 // transition-refinement.ts on the activity side). All three re-export the same
 // class, so `instanceof ApplicationFailure` holds on either side.
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/common'
+import { ApplicationFailure } from '@storytake/workflow-engine/common'
 
 import {
   buildLongTakeRoutedPromptTemplate,

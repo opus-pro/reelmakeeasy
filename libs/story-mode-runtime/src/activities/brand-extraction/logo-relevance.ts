@@ -18,9 +18,9 @@
  * degrades to "keep all logos". Default-keep on a missing/ambiguous verdict so
  * the real logo is never dropped over an LLM hiccup.
  */
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { PLANNER_TOOL_MODELS_LIGHT, type StagedAssetRef } from '@reelmakeeasy/uip-planner-runtime'
+import { completion } from '@storytake/common/llm/completion'
+import { createSubLogger } from '@storytake/common/logger'
+import { PLANNER_TOOL_MODELS_LIGHT, type StagedAssetRef } from '@storytake/uip-planner-runtime'
 import { z } from 'zod'
 
 const logger = createSubLogger('brand-logo-relevance')

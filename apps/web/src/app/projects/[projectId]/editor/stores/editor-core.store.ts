@@ -1,11 +1,11 @@
-import { RenderTemplate } from '@reelmakeeasy/common/template/type'
-import { RenderPlan } from '@reelmakeeasy/common/types/render-plan-struct'
+import { RenderTemplate } from '@storytake/common/template/type'
+import { RenderPlan } from '@storytake/common/types/render-plan-struct'
 import {
   AudioTrack,
   CaptionTrack,
   MediaTrack,
   VideoScript,
-} from '@reelmakeeasy/common/types/video-script'
+} from '@storytake/common/types/video-script'
 import { Shot } from '@shared/types/api'
 import { atom } from 'jotai'
 import { selectAtom } from 'jotai/utils'

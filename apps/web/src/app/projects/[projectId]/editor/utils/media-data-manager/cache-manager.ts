@@ -1,4 +1,4 @@
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import { type IDBPDatabase, openDB } from 'idb'
 import { debounce, omit, sumBy } from 'lodash-es'
 

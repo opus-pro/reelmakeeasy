@@ -1,5 +1,5 @@
-import { contentTypeFor } from '@reelmakeeasy/common/storage/file-store'
-import { resolvePresetKey } from '@reelmakeeasy/common/storage/presets'
+import { contentTypeFor } from '@storytake/common/storage/file-store'
+import { resolvePresetKey } from '@storytake/common/storage/presets'
 import { BadRequestException, Controller, Get, Param, Res } from '@nestjs/common'
 import type { Response } from 'express'
 

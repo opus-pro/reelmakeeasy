@@ -82,7 +82,7 @@ export default [
   // Active strict rules for all source files
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx', '**/*.mjs', '**/*.cjs'],
-    name: 'reelmakeeasy/strict-quality-gates',
+    name: 'storytake/strict-quality-gates',
     rules: {
       ...activeBestPracticeRules,
       ...activeSonarjsRules,
@@ -93,7 +93,7 @@ export default [
   // Keep strict rules, but do not enforce max-lines for test/spec files.
   {
     files: ['**/*.test.*', '**/*.spec.*'],
-    name: 'reelmakeeasy/strict-quality-gates-tests',
+    name: 'storytake/strict-quality-gates-tests',
     rules: {
       'max-lines': 'off',
     },
@@ -103,7 +103,7 @@ export default [
   // sub-hooks; already over the cap on main, tracked for a follow-up split.
   {
     files: ['apps/web/src/components/omni-chat-box-v2/use-omni-chat-box-state.ts'],
-    name: 'reelmakeeasy/strict-quality-gates-omni-chat-box-state',
+    name: 'storytake/strict-quality-gates-omni-chat-box-state',
     rules: {
       'max-lines': 'off',
     },
@@ -114,7 +114,7 @@ export default [
   // SSE-event handling out of this file is tracked as a follow-up.
   {
     files: ['apps/web/src/components/ongoing-projects/OngoingProjectsNotificationState.ts'],
-    name: 'reelmakeeasy/strict-quality-gates-ongoing-projects-notification-state',
+    name: 'storytake/strict-quality-gates-ongoing-projects-notification-state',
     rules: {
       'max-lines': 'off',
     },
@@ -126,7 +126,7 @@ export default [
   // and the candidate loop out of this file is tracked for a follow-up.
   {
     files: ['libs/story-mode-runtime/src/activities/long-take/keyframes.ts'],
-    name: 'reelmakeeasy/strict-quality-gates-long-take-keyframes',
+    name: 'storytake/strict-quality-gates-long-take-keyframes',
     rules: {
       'max-lines': 'off',
     },
@@ -137,7 +137,7 @@ export default [
   // telemetry fields. Tracked for a follow-up split.
   {
     files: ['libs/story-mode-runtime/src/workflows/long-take/workflow.ts'],
-    name: 'reelmakeeasy/strict-quality-gates-long-take-workflow',
+    name: 'storytake/strict-quality-gates-long-take-workflow',
     rules: {
       'max-lines': 'off',
     },
@@ -149,7 +149,7 @@ export default [
   // as a follow-up.
   {
     files: ['libs/story-mode-runtime/src/workflows/long-take/types.ts'],
-    name: 'reelmakeeasy/strict-quality-gates-long-take-types',
+    name: 'storytake/strict-quality-gates-long-take-types',
     rules: {
       'max-lines': 'off',
     },
@@ -161,7 +161,7 @@ export default [
   // a further split is tracked as a follow-up.
   {
     files: ['apps/services/api/src/uip/uip.service.ts'],
-    name: 'reelmakeeasy/strict-quality-gates-uip-service',
+    name: 'storytake/strict-quality-gates-uip-service',
     rules: {
       'max-lines': 'off',
     },
@@ -171,7 +171,7 @@ export default [
   // thumbnail / analysis-sidecar paths out of it is tracked for a follow-up.
   {
     files: ['apps/services/api/src/media/media.service.ts'],
-    name: 'reelmakeeasy/strict-quality-gates-media-service',
+    name: 'storytake/strict-quality-gates-media-service',
     rules: {
       'max-lines': 'off',
     },
@@ -181,7 +181,7 @@ export default [
   // split.
   {
     files: ['apps/services/api/src/long-take/long-take.service.ts'],
-    name: 'reelmakeeasy/strict-quality-gates-long-take-service',
+    name: 'storytake/strict-quality-gates-long-take-service',
     rules: {
       'max-lines': 'off',
     },
@@ -193,7 +193,7 @@ export default [
   // of scope for the bugfix slice. Tracked for a follow-up split.
   {
     files: ['apps/web/src/app/story-mode/components/LongTakeViewer/StoryEditorStage.tsx'],
-    name: 'reelmakeeasy/strict-quality-gates-story-editor-stage',
+    name: 'storytake/strict-quality-gates-story-editor-stage',
     rules: {
       'max-lines': 'off',
     },
@@ -204,7 +204,7 @@ export default [
   // tips it to 804. Splitting the viewer shell out is tracked as a follow-up.
   {
     files: ['apps/web/src/app/story-mode/components/LongTakeViewer.tsx'],
-    name: 'reelmakeeasy/strict-quality-gates-long-take-viewer',
+    name: 'storytake/strict-quality-gates-long-take-viewer',
     rules: {
       'max-lines': 'off',
     },
@@ -214,7 +214,7 @@ export default [
   // deep-link wiring out of this one component is tracked as a follow-up.
   {
     files: ['apps/web/src/app/dashboard-v2/DashboardV2.tsx'],
-    name: 'reelmakeeasy/strict-quality-gates-dashboard-v2',
+    name: 'storytake/strict-quality-gates-dashboard-v2',
     rules: {
       'max-lines': 'off',
     },
@@ -226,7 +226,7 @@ export default [
   // is out of scope for the BGM slice. Tracked for a follow-up split.
   {
     files: ['apps/web/src/components/omni-chat-box-v2/use-omni-chat-box-submission.ts'],
-    name: 'reelmakeeasy/strict-quality-gates-omni-chat-box-submission',
+    name: 'storytake/strict-quality-gates-omni-chat-box-submission',
     rules: {
       'max-lines': 'off',
     },
@@ -236,7 +236,7 @@ export default [
   // service is tracked for a follow-up.
   {
     files: ['apps/services/api/src/projects/projects.service.ts'],
-    name: 'reelmakeeasy/strict-quality-gates-projects-service',
+    name: 'storytake/strict-quality-gates-projects-service',
     rules: {
       'max-lines': 'off',
     },
@@ -244,7 +244,7 @@ export default [
 
   // TODO: Enable type-aware rules once parserOptions.project is enabled.
   // These require type information and are blocked by the commented-out
-  // reelmakeeasy/typescript-type-aware section in eslint.config.mjs.
+  // storytake/typescript-type-aware section in eslint.config.mjs.
   //
   // Rules to enable in a follow-up PR:
   //   @typescript-eslint/explicit-function-return-type

@@ -1,11 +1,11 @@
 // The loop workflow on the real in-process engine, with every paid activity faked: the
 // voiceover, the keyframes and the clips. The QA record is the real one (in memory), so the
 // re-roll policy and the resume read the same file the clip activity writes.
-import type { BeatLoopClipQa, BeatLoopQaCheck } from '@reelmakeeasy/common/long-take/beat-loop-qa'
-import { STORY_MODE_ADMISSION_START_SIGNAL } from '@reelmakeeasy/common/long-take/story-mode-routing-constants'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
-import { Client } from '@reelmakeeasy/workflow-engine/client'
-import { configureEngine, registerWorker } from '@reelmakeeasy/workflow-engine/worker'
+import type { BeatLoopClipQa, BeatLoopQaCheck } from '@storytake/common/long-take/beat-loop-qa'
+import { STORY_MODE_ADMISSION_START_SIGNAL } from '@storytake/common/long-take/story-mode-routing-constants'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
+import { Client } from '@storytake/workflow-engine/client'
+import { configureEngine, registerWorker } from '@storytake/workflow-engine/worker'
 import type { BeatLoopLength, BeatLoopStoryboard } from '@shared/types/api/agent'
 
 // An in-memory project folder.

@@ -34,9 +34,9 @@ import * as path from 'node:path'
 
 import { generateWithSelectedModel } from '@agent-lib/agents/storyboard/utils/generate-with-selected-model'
 import { nanoBananaTool } from '@agent-lib/agents/storyboard/utils/nano-banana'
-import type { Content } from '@reelmakeeasy/common/llm'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import type { AspectRatio, ImageSizeTier } from '@reelmakeeasy/common/media/types'
+import type { Content } from '@storytake/common/llm'
+import { createSubLogger } from '@storytake/common/logger'
+import type { AspectRatio, ImageSizeTier } from '@storytake/common/media/types'
 
 import { resolveAnchorImageGenerationModel } from '../model-config'
 import type { createPlannerStorage } from '../persistence'
@@ -96,7 +96,7 @@ type LocalImageGenerationParams = {
  * - `styled`: 1:1 for the 2x2 four-view grid.
  * - `photoreal`: 2:3 for the 2x3 six-view grid (story-mode parity).
  *
- * `AspectRatio` in `@reelmakeeasy/common/media/types` is declared as
+ * `AspectRatio` in `@storytake/common/media/types` is declared as
  * `'1:1' | '9:16' | '16:9'` but the underlying image models accept
  * '2:3' -- story-mode `generateLongTakeSingleRawAnchorAsset` uses the
  * same `'2:3' as AspectRatio` cast. We follow that precedent rather

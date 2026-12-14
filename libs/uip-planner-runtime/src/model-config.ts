@@ -6,14 +6,14 @@
  * model is tried first; on failure the SDK falls back to the next one.
  */
 
-import type { ModelChain } from '@reelmakeeasy/common/llm/completion'
-import { imageModelForRole } from '@reelmakeeasy/common/llm/image-model-selection'
-import type { Model } from '@reelmakeeasy/common/llm/models'
+import type { ModelChain } from '@storytake/common/llm/completion'
+import { imageModelForRole } from '@storytake/common/llm/image-model-selection'
+import type { Model } from '@storytake/common/llm/models'
 import {
   isUipPlannerModelArm,
   UIP_PLANNER_MODEL_DEFAULT,
-} from '@reelmakeeasy/common/model-config/uip-planner-model-config.zod'
-import type { ImageRole } from '@reelmakeeasy/llm/registry'
+} from '@storytake/common/model-config/uip-planner-model-config.zod'
+import type { ImageRole } from '@storytake/llm/registry'
 
 /**
  * Model for the planner agent loop itself (`callPlanner`) -- the calls that ARE

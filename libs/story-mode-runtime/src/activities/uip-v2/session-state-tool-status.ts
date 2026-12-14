@@ -3,7 +3,7 @@
 // Tool-call-state fold helper, split out of session-state.ts to keep it under the
 // strict max-lines cap. Activity-side (uip-planner-runtime SessionState).
 
-import type { SessionState } from '@reelmakeeasy/uip-planner-runtime'
+import type { SessionState } from '@storytake/uip-planner-runtime'
 
 /**
  * Update an existing tool_call_states entry (matched by id) to a terminal status,

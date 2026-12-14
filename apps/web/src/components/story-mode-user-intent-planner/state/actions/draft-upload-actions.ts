@@ -1,4 +1,4 @@
-import { Fetcher } from '@reelmakeeasy/common/utils/fetcher'
+import { Fetcher } from '@storytake/common/utils/fetcher'
 
 import { mapDraftFileType } from '../../utils/draft-file-utils'
 import {

@@ -2,8 +2,8 @@ import {
   currentGenerationProvider,
   type GenerationProvider,
   setGenerationProviderPin,
-} from '@reelmakeeasy/llm/registry'
-import { configureEngine, type ContextPropagator } from '@reelmakeeasy/workflow-engine/worker'
+} from '@storytake/llm/registry'
+import { configureEngine, type ContextPropagator } from '@storytake/workflow-engine/worker'
 import type { ReqContext } from '@shared/types/api/req-ctx'
 
 import { logger } from '../logger'

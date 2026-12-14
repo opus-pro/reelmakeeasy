@@ -38,14 +38,14 @@
  * and that's wasted, but harmless -- storage is idempotent).
  */
 
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-context'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-context'
 import {
   ApplicationFailure,
   getExternalWorkflowHandle,
   log as workflowLog,
   ParentClosePolicy,
   startChild,
-} from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/workflow-engine/workflow'
 
 import {
   analyzeLongTakeVoiceCharacter,

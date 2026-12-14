@@ -4,7 +4,7 @@ import {
   CancelledFailure,
   TerminatedFailure,
   WorkflowFailedError,
-} from '@reelmakeeasy/workflow-engine/common'
+} from '@storytake/workflow-engine/common'
 
 import { failureReason, wasStopped } from './workflow-outcome'
 

@@ -1,4 +1,4 @@
-import { createWeakMapFn } from '@reelmakeeasy/common/utils/memo-fn'
+import { createWeakMapFn } from '@storytake/common/utils/memo-fn'
 
 import type { MarkdownEditorHandle } from '@/components/markdown-editor/EditorContainer'
 import type { PlannerState } from '@/components/story-mode-user-intent-planner/state/planner-state'

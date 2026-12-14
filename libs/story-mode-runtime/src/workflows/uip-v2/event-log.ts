@@ -8,7 +8,7 @@
  *
  * Runs in workflow code, kept light:
  *   - No workflow-engine import: time comes from the GLOBAL `Date.now()`.
- *   - No `@reelmakeeasy/uip-planner-runtime` import (not even `import type`); only the
+ *   - No `@storytake/uip-planner-runtime` import (not even `import type`); only the
  *     local `./types` module is referenced.
  */
 

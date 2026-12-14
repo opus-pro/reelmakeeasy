@@ -7,8 +7,8 @@ import {
   pickedMusic,
   pickedOpening,
   scriptLines,
-} from '@reelmakeeasy/common/codex-agent/agent-storyboard'
-import type { Transcript, TranscriptEntry } from '@reelmakeeasy/common/codex-agent/agent-transcript'
+} from '@storytake/common/codex-agent/agent-storyboard'
+import type { Transcript, TranscriptEntry } from '@storytake/common/codex-agent/agent-transcript'
 import type { AgentMode } from '@shared/types/api/agent'
 import type { LongTakeStatusStage } from '@shared/types/api/long-take'
 import { type ReactNode, useMemo } from 'react'

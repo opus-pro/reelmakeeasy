@@ -5,7 +5,7 @@ import { AGENT_TOOLS } from '../tools/agent-tools'
 import { jsonSchemaToZodShape } from './json-schema-zod'
 
 describe('jsonSchemaToZodShape', () => {
-  it('converts every ReelMakeEasy tool schema', () => {
+  it('converts every Storytake tool schema', () => {
     for (const t of Object.values(AGENT_TOOLS))
       expect(() => jsonSchemaToZodShape(t.inputSchema)).not.toThrow()
   })

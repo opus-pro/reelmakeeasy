@@ -1,7 +1,7 @@
-import type { PipelineContextEntry } from '@reelmakeeasy/common/job-context'
-import type { CameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
-import type { LongTakeAdmissionTier } from '@reelmakeeasy/common/long-take/types'
-import type { AspectRatio, GenerationResolution } from '@reelmakeeasy/common/media/types'
+import type { PipelineContextEntry } from '@storytake/common/job-context'
+import type { CameraStyle } from '@storytake/common/long-take/camera-craft'
+import type { LongTakeAdmissionTier } from '@storytake/common/long-take/types'
+import type { AspectRatio, GenerationResolution } from '@storytake/common/media/types'
 import type { ModelSelectorAnalyticsTier } from '@shared/types/model-selector-analytics-tier'
 import { DebugSettings } from '@shared/types/project/debug-settings'
 

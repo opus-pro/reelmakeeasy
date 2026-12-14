@@ -1,4 +1,4 @@
-import type { ChatTransportRequest } from '@reelmakeeasy/llm'
+import type { ChatTransportRequest } from '@storytake/llm'
 
 import { CODEX_LLM_RULES, CodexUnsupportedInputError, toCodexTurnInput } from './codex-chat-input'
 

@@ -1,5 +1,5 @@
 const start = jest.fn(async () => undefined)
-jest.mock('@reelmakeeasy/common/workflow/client', () => ({
+jest.mock('@storytake/common/workflow/client', () => ({
   createClient: async () => ({ workflow: { start } }),
 }))
 
@@ -7,7 +7,7 @@ import { BadRequestException, UnauthorizedException } from '@nestjs/common'
 
 import { LongTakeService } from './long-take.service'
 
-const USER = { email: 'you@reelmakeeasy.local', orgId: 'o', sub: 'u', userId: 'u' }
+const USER = { email: 'you@storytake.local', orgId: 'o', sub: 'u', userId: 'u' }
 const STATUS_CACHE_KEY = 'long-take:status-cache:p1'
 
 function makeService(project: null | Record<string, unknown>, { canVisit = true } = {}) {

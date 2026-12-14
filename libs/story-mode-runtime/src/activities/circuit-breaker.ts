@@ -5,11 +5,11 @@
  * The instance is injected into API-layer routers
  * (generateVideo, generateImage) via their optional `breaker` parameter.
  */
-import type { CircuitBreakerInstance } from '@reelmakeeasy/common/circuit-breaker'
-import { createCircuitBreaker } from '@reelmakeeasy/common/circuit-breaker'
-import { resolveBreakerScope as resolveBaseBreakerScope } from '@reelmakeeasy/common/circuit-breaker'
-import { getProviderCode, isProviderHealthFailure } from '@reelmakeeasy/common/utils/provider-error'
-import { Context } from '@reelmakeeasy/workflow-engine/activity'
+import type { CircuitBreakerInstance } from '@storytake/common/circuit-breaker'
+import { createCircuitBreaker } from '@storytake/common/circuit-breaker'
+import { resolveBreakerScope as resolveBaseBreakerScope } from '@storytake/common/circuit-breaker'
+import { getProviderCode, isProviderHealthFailure } from '@storytake/common/utils/provider-error'
+import { Context } from '@storytake/workflow-engine/activity'
 
 import { resolveProviderPolicy } from './circuit-breaker-policy'
 

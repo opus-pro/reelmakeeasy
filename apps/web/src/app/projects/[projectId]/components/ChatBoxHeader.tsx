@@ -78,7 +78,7 @@ const ChatBoxHeader: React.FC<ChatBoxHeaderProps> = ({ projectId, shareMode }) =
               className="bg-overlay animate-dropdown-slide-down text-primary rounded-md border-none px-2.5 py-2 backdrop-blur-xl"
               content={
                 <div className="text-primary w-[280px] font-medium">
-                  Information assets are from the Internet, not provided by ReelMakeEasy.
+                  Information assets are from the Internet, not provided by Storytake.
                 </div>
               }
               onOpenChange={(open) => setActivePopover(open ? 'info' : null)}

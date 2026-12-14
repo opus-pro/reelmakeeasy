@@ -1,4 +1,4 @@
-import { CoalescingQueue } from '@reelmakeeasy/common/utils/coalescing-queue'
+import { CoalescingQueue } from '@storytake/common/utils/coalescing-queue'
 import type { ProjectVoiceOverJson } from '@shared/types/api/project'
 import { toast } from '@shared/ui'
 

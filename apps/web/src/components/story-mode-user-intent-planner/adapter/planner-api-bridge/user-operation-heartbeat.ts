@@ -1,4 +1,4 @@
-import { CoalescingQueue } from '@reelmakeeasy/common/utils/coalescing-queue'
+import { CoalescingQueue } from '@storytake/common/utils/coalescing-queue'
 
 import { getRenderStateAtom } from '../../state/atoms/planner'
 import type { PlannerState } from '../../state/planner-state'

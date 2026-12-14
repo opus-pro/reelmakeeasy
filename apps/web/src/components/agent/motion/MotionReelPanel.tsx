@@ -1,6 +1,6 @@
 'use client'
 
-import type { Transcript, TranscriptEntry } from '@reelmakeeasy/common/codex-agent/agent-transcript'
+import type { Transcript, TranscriptEntry } from '@storytake/common/codex-agent/agent-transcript'
 import { useState } from 'react'
 
 import { AgentVideoPlayer } from '../AgentVideoPlayer'

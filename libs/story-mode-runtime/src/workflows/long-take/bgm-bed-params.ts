@@ -1,4 +1,4 @@
-import type { CameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
+import type { CameraStyle } from '@storytake/common/long-take/camera-craft'
 
 import type {
   BgmTrackArg,

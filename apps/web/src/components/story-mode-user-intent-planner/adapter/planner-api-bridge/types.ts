@@ -1,5 +1,5 @@
-import type { Events } from '@reelmakeeasy/common/events'
-import { CoalescingQueue } from '@reelmakeeasy/common/utils/coalescing-queue'
+import type { Events } from '@storytake/common/events'
+import { CoalescingQueue } from '@storytake/common/utils/coalescing-queue'
 
 import type { PlannerState } from '../../state/planner-state'
 import type { UipApiAdapter } from '../api-adapter'

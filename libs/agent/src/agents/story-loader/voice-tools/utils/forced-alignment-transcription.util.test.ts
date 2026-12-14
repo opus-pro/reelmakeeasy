@@ -2,9 +2,9 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-import type { TimedWord } from '@reelmakeeasy/common/asr/align-text'
-import { logger } from '@reelmakeeasy/common/logger'
-import { runFfmpeg } from '@reelmakeeasy/common/utils/cmdline'
+import type { TimedWord } from '@storytake/common/asr/align-text'
+import { logger } from '@storytake/common/logger'
+import { runFfmpeg } from '@storytake/common/utils/cmdline'
 
 const mockGenerateForcedAlignment = jest.fn()
 const mockResolveAsrBackend = jest.fn()
@@ -13,19 +13,19 @@ const mockLocalSpeechToText = jest.fn()
 const mockLocalSttSupports = jest.fn()
 const mockGenerateTranscriptionStep = jest.fn()
 
-jest.mock('@reelmakeeasy/common/asr/elevenlabs', () => ({
+jest.mock('@storytake/common/asr/elevenlabs', () => ({
   generateForcedAlignment: (...args: unknown[]) => mockGenerateForcedAlignment(...args),
 }))
-jest.mock('@reelmakeeasy/common/asr/asr-backend', () => ({
+jest.mock('@storytake/common/asr/asr-backend', () => ({
   resolveAsrBackend: (...args: unknown[]) => mockResolveAsrBackend(...args),
 }))
-jest.mock('@reelmakeeasy/common/asr/local-asr', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/asr/local-asr'),
+jest.mock('@storytake/common/asr/local-asr', () => ({
+  ...jest.requireActual('@storytake/common/asr/local-asr'),
   localForcedAlignment: (...args: unknown[]) => mockLocalForcedAlignment(...args),
   localSpeechToText: (...args: unknown[]) => mockLocalSpeechToText(...args),
 }))
-jest.mock('@reelmakeeasy/common/tts/local-tts', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/tts/local-tts'),
+jest.mock('@storytake/common/tts/local-tts', () => ({
+  ...jest.requireActual('@storytake/common/tts/local-tts'),
   localSttSupports: (...args: unknown[]) => mockLocalSttSupports(...args),
 }))
 // Storage paths are local files here.

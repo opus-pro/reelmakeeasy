@@ -1,8 +1,8 @@
 import { copyFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
-import { LLM } from '@reelmakeeasy/llm'
-import { capabilitiesFor } from '@reelmakeeasy/llm/registry'
+import { LLM } from '@storytake/llm'
+import { capabilitiesFor } from '@storytake/llm/registry'
 
 import { formatLogFields, getVideoDurationSeconds, logger } from '../common'
 

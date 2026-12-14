@@ -1,6 +1,6 @@
 'use client'
 
-import { sessionRowMenu } from '@reelmakeeasy/common/codex-agent/agent-sessions'
+import { sessionRowMenu } from '@storytake/common/codex-agent/agent-sessions'
 import type { AgentSessionListItem } from '@shared/types/api/agent'
 import { toast } from '@shared/ui'
 import { useQueryClient } from '@tanstack/react-query'

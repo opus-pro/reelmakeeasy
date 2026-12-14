@@ -1,5 +1,5 @@
-import type { LongVideoAttemptSource } from '@reelmakeeasy/common/story-mode/long-video-attribution'
-import type { FailureClass } from '@reelmakeeasy/common/utils/failure-class'
+import type { LongVideoAttemptSource } from '@storytake/common/story-mode/long-video-attribution'
+import type { FailureClass } from '@storytake/common/utils/failure-class'
 
 import { ideateVisualTreatment } from './activity-proxies'
 import type {

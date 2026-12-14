@@ -1,4 +1,4 @@
-import type { ReimagineModelSelectorTier } from '@reelmakeeasy/common/model-config/reimagine-model-tier'
+import type { ReimagineModelSelectorTier } from '@storytake/common/model-config/reimagine-model-tier'
 import { BadRequestException } from '@nestjs/common'
 import type { DebugSettings } from '@shared/types/project/debug-settings'
 

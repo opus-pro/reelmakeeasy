@@ -1,5 +1,5 @@
-import { isStoreUri, storeUriToUrl } from '@reelmakeeasy/common/storage/address'
-import { countWords } from '@reelmakeeasy/common/utils/text'
+import { isStoreUri, storeUriToUrl } from '@storytake/common/storage/address'
+import { countWords } from '@storytake/common/utils/text'
 
 import type {
   AnchorAssetListBlock,

@@ -1,4 +1,4 @@
-import { UserInfo } from '@reelmakeeasy/common/types/user'
+import { UserInfo } from '@storytake/common/types/user'
 import { ForbiddenException, UnauthorizedException } from '@nestjs/common'
 import { AccessLevel } from '@shared/types/api/shared'
 

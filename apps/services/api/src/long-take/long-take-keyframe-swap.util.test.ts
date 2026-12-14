@@ -1,4 +1,4 @@
-import { resetGenerationProviderForTesting, setGenerationProvider } from '@reelmakeeasy/llm/registry'
+import { resetGenerationProviderForTesting, setGenerationProvider } from '@storytake/llm/registry'
 import type { LongTakeTransition } from '@shared/types/api/long-take'
 import sharp from 'sharp'
 

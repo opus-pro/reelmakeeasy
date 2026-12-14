@@ -3,16 +3,16 @@
 // Seedance 2.5 (merged-transition clips up to 30s) must keep regenerating on 2.5 so the
 // edit follows the model that produced the footage instead of silently downgrading.
 
-import { INPAINT_FAMILY_SUPPORTS_V2V_REF } from '@reelmakeeasy/common/inpaint/call-type'
-import type { EditPlanCase } from '@reelmakeeasy/common/inpaint/edit-plan-case'
-import type { InpaintModelFamily } from '@reelmakeeasy/common/inpaint/types'
+import { INPAINT_FAMILY_SUPPORTS_V2V_REF } from '@storytake/common/inpaint/call-type'
+import type { EditPlanCase } from '@storytake/common/inpaint/edit-plan-case'
+import type { InpaintModelFamily } from '@storytake/common/inpaint/types'
 import {
   isSeedance2Model,
   isSeedance25Model,
   SEEDANCE_2_TRANSITION_VIDEO_MODEL,
-} from '@reelmakeeasy/common/veo3/model'
-import { getVideoModelFallbackChain } from '@reelmakeeasy/common/veo3/video-model-selection'
-import { DEFAULT_INPAINT_MODEL_FAMILY } from '@reelmakeeasy/common/video-models/inpaint'
+} from '@storytake/common/veo3/model'
+import { getVideoModelFallbackChain } from '@storytake/common/veo3/video-model-selection'
+import { DEFAULT_INPAINT_MODEL_FAMILY } from '@storytake/common/video-models/inpaint'
 import type { DebugSettings } from '@shared/types/project/debug-settings'
 
 const SEEDANCE_1_5_MODEL_ID = 'seedance-1-5-pro-251215'

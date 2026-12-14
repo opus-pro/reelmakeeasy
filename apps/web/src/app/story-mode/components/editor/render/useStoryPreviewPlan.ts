@@ -1,6 +1,6 @@
 'use client'
 
-import type { RenderPlan } from '@reelmakeeasy/common/types/render-plan-struct'
+import type { RenderPlan } from '@storytake/common/types/render-plan-struct'
 import { useMemo } from 'react'
 
 import type { StorySegment } from '@/app/story-mode/long-take.types'

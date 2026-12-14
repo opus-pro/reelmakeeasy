@@ -1,10 +1,10 @@
 'use client'
 
-import type { TranscriptEntry } from '@reelmakeeasy/common/codex-agent/agent-transcript'
+import type { TranscriptEntry } from '@storytake/common/codex-agent/agent-transcript'
 import {
   VIDEO_DEFAULT_DETAIL,
   VIDEO_DETAIL_LABEL,
-} from '@reelmakeeasy/common/motion-reel/video-detail'
+} from '@storytake/common/motion-reel/video-detail'
 import type {
   AgentMotionOptions,
   AgentMotionSetup,
@@ -59,9 +59,9 @@ const EXAMPLES: { label: string; lengthSec?: number; text: string; type?: ReelTy
     type: 'showreel',
   },
   {
-    label: 'A ReelMakeEasy launch',
+    label: 'A Storytake launch',
     lengthSec: 30,
-    text: 'A 30-second product launch for ReelMakeEasy: make shorts on your own computer',
+    text: 'A 30-second product launch for Storytake: make shorts on your own computer',
     type: 'launch',
   },
   {
@@ -80,7 +80,7 @@ const RATIO_LABEL: Record<Ratio, string> = {
  * A Motion Reel chat's first step: the kind of reel (a product launch or a motion reel; the agent
  * decides the look), what the reel is about, an optional
  * reference (a YouTube video or a website to take the look from), the length, the frame and the
- * music. Sending it locks the card while ReelMakeEasy readies the project; the chat then opens
+ * music. Sending it locks the card while Storytake readies the project; the chat then opens
  * and the card shows what was chosen.
  */
 export function MotionReelSetupCard({ entry, onSubmit, sessionId }: MotionReelSetupCardProps) {

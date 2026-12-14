@@ -2,7 +2,7 @@ import {
   type RankingTimelinePart,
   soundsOf,
   transitionOf,
-} from '@reelmakeeasy/common/ranking/ranking-project'
+} from '@storytake/common/ranking/ranking-project'
 import type { RankingProject } from '@shared/types/api/ranking'
 
 /**

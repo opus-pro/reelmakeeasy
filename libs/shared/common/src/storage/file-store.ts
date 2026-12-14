@@ -21,11 +21,16 @@ import {
  * `<data dir>/files` at `/api/files/<key>`.
  */
 
-/** `DATA_DIR`; `.reelmakeeasy` by default. */
+/**
+ * `DATA_DIR`; `.storytake` by default. An install from before the rename keeps its
+ * `.reelmakeeasy` folder (projects, models, voices) while no `.storytake` exists.
+ */
 export function dataDir(): string {
-  return path.resolve(
-    process.env['DATA_DIR'] || '.reelmakeeasy',
-  )
+  const set = process.env['DATA_DIR']
+  if (set) return path.resolve(set)
+  const current = path.resolve('.storytake')
+  const legacy = path.resolve('.reelmakeeasy')
+  return !fs.existsSync(current) && fs.existsSync(legacy) ? legacy : current
 }
 
 /** The folder of stored files; the only folder the files route serves. */

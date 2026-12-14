@@ -3,7 +3,7 @@ import {
   newRankingProject,
   transitionOf,
   withSlideText,
-} from '@reelmakeeasy/common/ranking/ranking-project'
+} from '@storytake/common/ranking/ranking-project'
 import type { RankingClip, RankingProject } from '@shared/types/api/ranking'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'

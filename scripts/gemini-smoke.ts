@@ -6,7 +6,7 @@
  * to the next at any length from 3 to 10 s. Veo takes a last frame only on 8 s
  * clips, so it is offered in the clip menu and as the fallback. Needs
  * GEMINI_API_KEY (read from .env) and ffmpeg. About $1.25 for all six. Files
- * land in .reelmakeeasy/gemini-smoke/; a failed step prints the API's
+ * land in .storytake/gemini-smoke/; a failed step prints the API's
  * plain-words error and the script exits non-zero.
  *
  *   pnpm exec tsx --tsconfig tsconfig.base.json scripts/gemini-smoke.ts [image] [veo] [omni] [music] [tts] [transcribe]
@@ -20,7 +20,7 @@ import { geminiTranscribe } from '../libs/shared/common/src/asr/gemini-transcrib
 import { geminiTextToSpeech } from '../libs/shared/common/src/tts/gemini-tts'
 import { GEMINI_DEFAULT_VOICE_ID } from '../libs/shared/common/src/tts/gemini-voices'
 
-const OUT = path.resolve(__dirname, '../.reelmakeeasy/gemini-smoke')
+const OUT = path.resolve(__dirname, '../.storytake/gemini-smoke')
 const STEPS = ['image', 'veo', 'omni', 'music', 'tts', 'transcribe'] as const
 const LINE = 'Did you know honey never goes bad?'
 

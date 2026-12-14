@@ -1,9 +1,9 @@
 import { spawn } from 'node:child_process'
 import path from 'node:path'
 
-import { videoModelForRole } from '@reelmakeeasy/common/veo3/video-model-selection'
-import { videoModelCapabilities } from '@reelmakeeasy/common/video-models/registry'
-import { LLM, type VideoResolution } from '@reelmakeeasy/llm'
+import { videoModelForRole } from '@storytake/common/veo3/video-model-selection'
+import { videoModelCapabilities } from '@storytake/common/video-models/registry'
+import { LLM, type VideoResolution } from '@storytake/llm'
 
 /** A ranking clip's length when none is asked: one action, start to payoff. */
 export const AI_CLIP_DEFAULT_SEC = 5

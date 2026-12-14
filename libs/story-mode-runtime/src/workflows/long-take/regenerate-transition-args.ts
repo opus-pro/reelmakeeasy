@@ -1,7 +1,7 @@
 import {
   regenerateOutputName,
   transitionVideoPath,
-} from '@reelmakeeasy/common/long-take/regenerate-output'
+} from '@storytake/common/long-take/regenerate-output'
 
 import type {
   GenerateLongTakeTransitionVideoActivityParams,

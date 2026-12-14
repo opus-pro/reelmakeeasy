@@ -1,5 +1,5 @@
-import { Images, ImagesAndTexts, TemplateRatio } from '@reelmakeeasy/common/template/type'
-import { Area } from '@reelmakeeasy/common/types/video-script'
+import { Images, ImagesAndTexts, TemplateRatio } from '@storytake/common/template/type'
+import { Area } from '@storytake/common/types/video-script'
 import { TranscriptWord } from '@shared/types/agent/transcript'
 import z from 'zod'
 

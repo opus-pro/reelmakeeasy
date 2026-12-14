@@ -1,25 +1,25 @@
-import { RANKING_FONT_IDS } from '@reelmakeeasy/common/ranking/ranking-type'
+import { RANKING_FONT_IDS } from '@storytake/common/ranking/ranking-type'
 import {
   RANKING_CUES_MAX,
   RANKING_DEFAULT_CLIP_SEC,
   RANKING_RANK_TARGET_SEC,
   RANKING_STICKERS_MAX,
   RANKING_TITLE_COLORS,
-} from '@reelmakeeasy/common/ranking/ranking-project'
+} from '@storytake/common/ranking/ranking-project'
 
-export const RANKING_SKILL_NAME = 'reelmakeeasy-ranking'
+export const RANKING_SKILL_NAME = 'storytake-ranking'
 
 /**
- * The `reelmakeeasy-ranking` skill: how an agent-mode chat builds a ranking short with the
+ * The `storytake-ranking` skill: how an agent-mode chat builds a ranking short with the
  * `ranking_*` tools. Written into the agent's skills at every session start;
- * `skills/reelmakeeasy-ranking/SKILL.md` is the checked-in copy.
+ * `skills/storytake-ranking/SKILL.md` is the checked-in copy.
  */
 export function renderRankingSkill(): string {
   const { max, min } = RANKING_RANK_TARGET_SEC
   return [
     '---',
     `name: ${RANKING_SKILL_NAME}`,
-    'description: How to build a ranking short (a Ranking the funniest ... reel) in ReelMakeEasy with the ranking_* tools. Use whenever the user wants a ranking video, a top-5 of clips, or to change, add sound to or export one.',
+    'description: How to build a ranking short (a Ranking the funniest ... reel) in Storytake with the ranking_* tools. Use whenever the user wants a ranking video, a top-5 of clips, or to change, add sound to or export one.',
     '---',
     '',
     '# Ranking shorts',

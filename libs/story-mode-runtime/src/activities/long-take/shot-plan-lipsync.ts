@@ -1,4 +1,4 @@
-import type { LongTakeHumanPresence } from '@reelmakeeasy/common/long-take/types'
+import type { LongTakeHumanPresence } from '@storytake/common/long-take/types'
 
 const CANONICAL_SINGER_ASSET_ID = 'char_singer'
 const STRONG_LIP_SYNC_PERFORMANCE_CUE_PATTERNS = [

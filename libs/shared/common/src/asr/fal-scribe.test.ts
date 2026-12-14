@@ -2,13 +2,13 @@ const FAL_URL = 'https://fal.media/files/voice.wav'
 const mockSubscribe = jest.fn()
 const mockUpload = jest.fn(async (_file: Blob) => FAL_URL)
 
-jest.mock('@reelmakeeasy/llm', () => ({
+jest.mock('@storytake/llm', () => ({
   fal: {
     storage: { upload: (file: Blob) => mockUpload(file) },
     subscribe: (...args: unknown[]) => mockSubscribe(...args),
   },
 }))
-jest.mock('@reelmakeeasy/llm/registry', () => ({
+jest.mock('@storytake/llm/registry', () => ({
   resolveRole: (role: string) => ({
     endpoint:
       role === 'speech.transcribe'

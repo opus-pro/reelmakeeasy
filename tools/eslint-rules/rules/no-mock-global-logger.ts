@@ -11,11 +11,11 @@ const rule = ESLintUtils.RuleCreator(() => __filename)({
     type: 'problem',
     docs: {
       description:
-        'Prevent mocking @reelmakeeasy/common/logger in test files. Logger is globally mocked in jest.setup.mjs. Use ENABLE_TEST_LOGGER=true to enable real logger if needed.',
+        'Prevent mocking @storytake/common/logger in test files. Logger is globally mocked in jest.setup.mjs. Use ENABLE_TEST_LOGGER=true to enable real logger if needed.',
     },
     messages: {
       [messageId]:
-        'Do not mock @reelmakeeasy/common/logger locally. The logger is globally mocked in jest.setup.mjs. To enable the real logger in tests, set ENABLE_TEST_LOGGER=true environment variable.',
+        'Do not mock @storytake/common/logger locally. The logger is globally mocked in jest.setup.mjs. To enable the real logger in tests, set ENABLE_TEST_LOGGER=true environment variable.',
     },
     schema: [],
   },
@@ -34,9 +34,9 @@ const rule = ESLintUtils.RuleCreator(() => __filename)({
           callee.property.name === 'mock' &&
           args.length > 0
         ) {
-          // Check if the first argument is '@reelmakeeasy/common/logger'
+          // Check if the first argument is '@storytake/common/logger'
           const firstArg = args[0]
-          if (firstArg.type === 'Literal' && firstArg.value === '@reelmakeeasy/common/logger') {
+          if (firstArg.type === 'Literal' && firstArg.value === '@storytake/common/logger') {
             context.report({
               node,
               messageId,

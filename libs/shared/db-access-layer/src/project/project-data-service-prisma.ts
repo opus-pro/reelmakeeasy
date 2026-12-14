@@ -1,6 +1,6 @@
-import type { PrismaClient } from '@reelmakeeasy/api-db'
-import { zodGetKeys } from '@reelmakeeasy/common/zod-helpers/get-keys'
-import { zodToSelect } from '@reelmakeeasy/common/zod-helpers/to-select'
+import type { PrismaClient } from '@storytake/api-db'
+import { zodGetKeys } from '@storytake/common/zod-helpers/get-keys'
+import { zodToSelect } from '@storytake/common/zod-helpers/to-select'
 import type {
   ProjectAttachmentItemDto,
   ProjectCreateData,

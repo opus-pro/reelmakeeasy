@@ -127,46 +127,46 @@ export function resolveJestConfig(config = {}, configFileUri) {
 
     /**
      * What: Custom module name mappings for Jest.
-     * Why: Normalize ESM/CJS differences and support our TS path-style imports (e.g. @reelmakeeasy/common, @agent-lib) inside tests.
+     * Why: Normalize ESM/CJS differences and support our TS path-style imports (e.g. @storytake/common, @agent-lib) inside tests.
      */
     moduleNameMapper: {
       [`^${lodashEs}$`]: lodashCjs,
       '^axios$': require.resolve('axios'),
-      '^@reelmakeeasy/common/(.*)$': `<rootDir>/${resolveToRootDir('libs/shared/common/src/$1')}`,
+      '^@storytake/common/(.*)$': `<rootDir>/${resolveToRootDir('libs/shared/common/src/$1')}`,
       '^@shared/prompt-system/(.*)$': `<rootDir>/${resolveToRootDir('libs/shared/prompt-system/src/$1')}`,
       '^@shared/db-access-layer$': `<rootDir>/${resolveToRootDir('libs/shared/db-access-layer/src/index.ts')}`,
-      '^@reelmakeeasy/api-db$': `<rootDir>/${resolveToRootDir('libs/api/db/src/index.ts')}`,
+      '^@storytake/api-db$': `<rootDir>/${resolveToRootDir('libs/api/db/src/index.ts')}`,
       '^@shared/db-access-layer/(.*)$': `<rootDir>/${resolveToRootDir('libs/shared/db-access-layer/src/$1')}`,
       '^@shared/render-services/(.*)$': `<rootDir>/${resolveToRootDir('libs/shared/render-services/src/$1')}`,
       '^@shared/types/(.*)$': `<rootDir>/${resolveToRootDir('libs/shared/types/src/$1')}`,
       '^@agent-lib/(.*)$': `<rootDir>/${resolveToRootDir('libs/agent/src/$1')}`,
-      '^@reelmakeeasy/llm$': `<rootDir>/${resolveToRootDir('libs/llm/src/index.ts')}`,
-      '^@reelmakeeasy/llm/(.*)$': `<rootDir>/${resolveToRootDir('libs/llm/src/$1')}`,
-      '^@reelmakeeasy/workflow-engine/(.*)$': `<rootDir>/${resolveToRootDir(
+      '^@storytake/llm$': `<rootDir>/${resolveToRootDir('libs/llm/src/index.ts')}`,
+      '^@storytake/llm/(.*)$': `<rootDir>/${resolveToRootDir('libs/llm/src/$1')}`,
+      '^@storytake/workflow-engine/(.*)$': `<rootDir>/${resolveToRootDir(
         'libs/workflow-engine/src/$1',
       )}`,
-      '^@reelmakeeasy/story-mode-workers$': `<rootDir>/${resolveToRootDir(
+      '^@storytake/story-mode-workers$': `<rootDir>/${resolveToRootDir(
         'apps/services/story-mode/src/register.ts',
       )}`,
-      '^@reelmakeeasy/render-worker$': `<rootDir>/${resolveToRootDir(
+      '^@storytake/render-worker$': `<rootDir>/${resolveToRootDir(
         'apps/services/render/src/register.ts',
       )}`,
-      '^@reelmakeeasy/story-mode-runtime$': `<rootDir>/${resolveToRootDir(
+      '^@storytake/story-mode-runtime$': `<rootDir>/${resolveToRootDir(
         'libs/story-mode-runtime/src/index.ts',
       )}`,
-      '^@reelmakeeasy/story-mode-runtime/(.*)$': `<rootDir>/${resolveToRootDir(
+      '^@storytake/story-mode-runtime/(.*)$': `<rootDir>/${resolveToRootDir(
         'libs/story-mode-runtime/src/$1',
       )}`,
-      '^@reelmakeeasy/uip-planner-runtime$': `<rootDir>/${resolveToRootDir(
+      '^@storytake/uip-planner-runtime$': `<rootDir>/${resolveToRootDir(
         'libs/uip-planner-runtime/src/index.ts',
       )}`,
-      '^@reelmakeeasy/uip-planner-runtime/(.*)$': `<rootDir>/${resolveToRootDir(
+      '^@storytake/uip-planner-runtime/(.*)$': `<rootDir>/${resolveToRootDir(
         'libs/uip-planner-runtime/src/$1',
       )}`,
-      '^@reelmakeeasy/story-mode-judges$': `<rootDir>/${resolveToRootDir(
+      '^@storytake/story-mode-judges$': `<rootDir>/${resolveToRootDir(
         'libs/story-mode-judges/src/index.ts',
       )}`,
-      '^@reelmakeeasy/story-mode-judges/(.*)$': `<rootDir>/${resolveToRootDir(
+      '^@storytake/story-mode-judges/(.*)$': `<rootDir>/${resolveToRootDir(
         'libs/story-mode-judges/src/$1',
       )}`,
       ...moduleNameMapper,

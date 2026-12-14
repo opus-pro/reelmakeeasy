@@ -1,4 +1,4 @@
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
+import type { AspectRatio } from '@storytake/common/media/types'
 
 export type { SourceFilterSettings } from '../../source-filter/SourceFilterDialog'
 import type { SourceFilterSettings } from '../../source-filter/SourceFilterDialog'

@@ -16,7 +16,7 @@ describe('pickCloneEngine', () => {
 
 describe('qwen3CloneDisabledReason', () => {
   it("is the API's reason when Qwen3 can't clone, and nothing while loading or when it can", () => {
-    const reason = 'Needs the free local voices: run pnpm reelmakeeasy setup'
+    const reason = 'Needs the free local voices: run pnpm storytake setup'
     expect(qwen3CloneDisabledReason({ qwen3Clone: { available: false, reason } })).toBe(reason)
     expect(qwen3CloneDisabledReason({ qwen3Clone: { available: true } })).toBeUndefined()
     expect(qwen3CloneDisabledReason(undefined)).toBeUndefined()

@@ -1,6 +1,6 @@
 'use client'
 
-import { describeBgmVolume } from '@reelmakeeasy/common/long-take/bgm-volume'
+import { describeBgmVolume } from '@storytake/common/long-take/bgm-volume'
 import * as SliderPrimitive from '@radix-ui/react-slider'
 import { cn } from '@shared/ui'
 

@@ -1,5 +1,5 @@
-import type { PrismaClient } from '@reelmakeeasy/api-db'
-import { logger } from '@reelmakeeasy/common/logger'
+import type { PrismaClient } from '@storytake/api-db'
+import { logger } from '@storytake/common/logger'
 import type { DatabaseDumpDataService } from '@shared/types/api/domain-services/database-dump-data-service'
 
 import { getDefaultPrisma } from '../get-prisma'

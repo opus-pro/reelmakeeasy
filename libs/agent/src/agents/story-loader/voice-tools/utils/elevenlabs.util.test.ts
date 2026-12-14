@@ -2,8 +2,8 @@ const mockFetch = jest.fn(
   async (_input: RequestInfo | URL, _init?: RequestInit) => new Response(new Uint8Array([1])),
 )
 
-jest.mock('@reelmakeeasy/common/agent-v2/storage/storage', () => ({ createStorage: jest.fn() }))
-jest.mock('@reelmakeeasy/common/llm', () => ({ completion: jest.fn() }))
+jest.mock('@storytake/common/agent-v2/storage/storage', () => ({ createStorage: jest.fn() }))
+jest.mock('@storytake/common/llm', () => ({ completion: jest.fn() }))
 
 import { isolateVoiceFromAudio } from './elevenlabs.util'
 

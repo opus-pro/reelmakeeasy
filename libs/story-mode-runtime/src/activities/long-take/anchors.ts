@@ -2,12 +2,12 @@ import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
 
-import type { Content } from '@reelmakeeasy/common/llm'
+import type { Content } from '@storytake/common/llm'
 import {
   buildStyleReferenceContents,
   readLongTakeStyleReferenceUris,
-} from '@reelmakeeasy/common/long-take/style-reference'
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
+} from '@storytake/common/long-take/style-reference'
+import type { AspectRatio } from '@storytake/common/media/types'
 import { z } from 'zod'
 
 import type {

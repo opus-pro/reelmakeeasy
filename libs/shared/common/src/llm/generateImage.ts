@@ -1,4 +1,4 @@
-import { LLM } from '@reelmakeeasy/llm'
+import { LLM } from '@storytake/llm'
 
 import type { CircuitBreakerInstance } from '../circuit-breaker'
 import { getLogger } from '../logger'
@@ -22,7 +22,7 @@ export type GenerateImageOptions = Omit<ClientImageGenerationOptions, 'model'> &
   history?: ImageConversationTurn[]
   /**
    * Registry keys, fal endpoint ids or legacy ids; libs/llm resolves the first
-   * against reelmakeeasy.models.json. Loop at the call site for fallbacks.
+   * against storytake.models.json. Loop at the call site for fallbacks.
    */
   models: ModelTier | string[]
   responseValidator?: (response: ClientImageGenerationResult) => boolean

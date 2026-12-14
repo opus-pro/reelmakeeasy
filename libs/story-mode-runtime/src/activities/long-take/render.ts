@@ -3,15 +3,15 @@ import { generateWatermarkSegments } from '@agent-lib/agents/video-script/utils/
 import {
   type CaptionLook,
   resolveCaptionLook,
-} from '@reelmakeeasy/common/adapters/caption/caption-look'
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { readBeatLoopRenderSpec } from '@reelmakeeasy/common/long-take/beat-loop-delivery'
-import { renderBeatLoopFinal } from '@reelmakeeasy/common/long-take/beat-loop-render'
-import { BGM_DEFAULT_VOLUME } from '@reelmakeeasy/common/long-take/bgm-volume'
-import { renderFinal, type RenderFinalResult } from '@reelmakeeasy/common/long-take/render-final'
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
-import type { MediaTrack, VideoScript } from '@reelmakeeasy/common/types/video-script'
-import { getMediaDurationMs } from '@reelmakeeasy/common/utils/media'
+} from '@storytake/common/adapters/caption/caption-look'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import { readBeatLoopRenderSpec } from '@storytake/common/long-take/beat-loop-delivery'
+import { renderBeatLoopFinal } from '@storytake/common/long-take/beat-loop-render'
+import { BGM_DEFAULT_VOLUME } from '@storytake/common/long-take/bgm-volume'
+import { renderFinal, type RenderFinalResult } from '@storytake/common/long-take/render-final'
+import type { AspectRatio } from '@storytake/common/media/types'
+import type { MediaTrack, VideoScript } from '@storytake/common/types/video-script'
+import { getMediaDurationMs } from '@storytake/common/utils/media'
 import { getProjectDataService } from '@shared/db-access-layer'
 
 import type {

@@ -1,6 +1,6 @@
 'use client'
 
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import { useEffect, useRef, useState } from 'react'
 
 import { useRefCallback } from './use-ref-callback'

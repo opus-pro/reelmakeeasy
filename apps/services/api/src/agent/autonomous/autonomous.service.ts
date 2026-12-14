@@ -4,27 +4,27 @@ import {
   LENGTH_HEADER,
   MUSIC_HEADER,
   splitRecommended,
-} from '@reelmakeeasy/common/codex-agent/agent-storyboard'
+} from '@storytake/common/codex-agent/agent-storyboard'
 import {
   initialTranscript,
   reduceTranscript,
   type TranscriptEntry,
   VIDEO_STARTED_MESSAGE,
-} from '@reelmakeeasy/common/codex-agent/agent-transcript'
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import { Logger } from '@reelmakeeasy/common/logger'
+} from '@storytake/common/codex-agent/agent-transcript'
+import { JobContext } from '@storytake/common/job-context'
+import { Logger } from '@storytake/common/logger'
 import {
   BEAT_CLIP_SECONDS,
   BEAT_LOOP_STYLE_PRESETS,
   lineTooLongIssue,
   narrationTarget,
   validateBeatLoopStoryboard,
-} from '@reelmakeeasy/common/long-take/beat-loop-craft'
+} from '@storytake/common/long-take/beat-loop-craft'
 import {
   CAMERA_STYLE_INFO,
   CAMERA_STYLE_OPTIONS,
   type CameraStyle,
-} from '@reelmakeeasy/common/long-take/camera-craft'
+} from '@storytake/common/long-take/camera-craft'
 import {
   MUSIC_CHOICE_OPTIONS,
   MUSIC_CHOICES,
@@ -35,12 +35,12 @@ import {
   type MusicRequest,
   musicRequestFromText,
   resolveMusicRequest,
-} from '@reelmakeeasy/common/long-take/music-craft'
-import { CAMERA_SAMPLES, type CameraSampleId } from '@reelmakeeasy/common/storage/camera-samples'
-import { presetPackUri } from '@reelmakeeasy/common/storage/presets'
-import { getStoryModeUserLimits } from '@reelmakeeasy/common/story-mode/user-limits'
-import type { UserInfo } from '@reelmakeeasy/common/types/user'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/long-take/music-craft'
+import { CAMERA_SAMPLES, type CameraSampleId } from '@storytake/common/storage/camera-samples'
+import { presetPackUri } from '@storytake/common/storage/presets'
+import { getStoryModeUserLimits } from '@storytake/common/story-mode/user-limits'
+import type { UserInfo } from '@storytake/common/types/user'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   type AgentAnswers,
   type AgentAutonomousBrief,
@@ -262,7 +262,7 @@ export const RESUME_MESSAGE = 'Picking up where you left off.'
  *  agent left to guess says "click Confirm", and there is no such button). */
 const LOOP_CARD_NEXT = `A card in the chat now shows the user the length and the cost, with two buttons: "${MAKE_LOOP_LABEL}" and "${KEEP_LOOP_LABEL}". Nothing is made or spent until the user clicks "${MAKE_LOOP_LABEL}" there (typing "${MAKE_LOOP_LABEL}" in the chat does the same). Tell them that, in those words; the card has no other button.`
 const LOOP_STYLE_NEXT =
-  "ReelMakeEasy's style picker is open in the chat: the loop starts as soon as the user picks a look there, with no other card."
+  "Storytake's style picker is open in the chat: the loop starts as soon as the user picks a look there, with no other card."
 const LOOP_CARD_UPDATED = 'The storyboard was updated; the card is still open.'
 /** Easy's notice (after "Couldn't write the loop: ") when the voice can't say the lines. */
 const EASY_LINES_UNSAID =
@@ -275,7 +275,7 @@ const agentDebugSettings = (harness: AgentHarnessName): DebugSettings =>
   ({ llm: { chatProvider: harness } }) as unknown as DebugSettings
 
 /**
- * Autonomous mode: ReelMakeEasy, not Codex, drives the steps.
+ * Autonomous mode: Storytake, not Codex, drives the steps.
  * 1. ideas (a quiet web-search turn) -> 2. the user picks one (a server question card) ->
  * 3. a polished brief (a quiet turn) -> 4. `style_request`; the flow then waits for
  * 5. `chooseStyle` (`POST /api/agent/sessions/:id/style`), which starts the long-take video on
@@ -1594,7 +1594,7 @@ export class AutonomousService implements AutonomousRunner {
 
   /**
    * Easy's loop short: the writer (a quiet turn) turns the brief into a storyboard of the
-   * picked length (`seconds`) with the hook as its first line; ReelMakeEasy checks it and says
+   * picked length (`seconds`) with the hook as its first line; Storytake checks it and says
    * every line in the loop's voice (a free local one when installed). Every problem, a line
    * too long for its clip included,
    * goes back to the writer, up to `LOOP_WRITE_ROUNDS` times; then the step fails with a
@@ -1785,14 +1785,14 @@ export function loopBriefEvent(
 }
 
 /**
- * The note a chat's agent gets when its loop short's run failed (`watchLoop`): ReelMakeEasy's
+ * The note a chat's agent gets when its loop short's run failed (`watchLoop`): Storytake's
  * reason word for word (for lines too long: which ones, and by how much), and how this chat
  * fixes it. The user sees only the agent's answer.
  */
 export function loopFailedNote(title: string, reason: string, clipUsd: null | number): string {
   const price = clipUsd === null ? '' : ` (about $${clipUsd.toFixed(2)} for each clip it makes)`
   return [
-    `ReelMakeEasy note, not shown to the user: the loop short "${title}" stopped before it was finished, so there is no video yet. ReelMakeEasy's reason: ${reason}`,
+    `Storytake note, not shown to the user: the loop short "${title}" stopped before it was finished, so there is no video yet. Storytake's reason: ${reason}`,
     'Tell the user in one or two plain sentences what went wrong (no file paths, tool names or notes to yourself) and offer a fix. For a line that is too long, offer a shorter rewrite of just that line with the same facts: fewer and shorter words, and no quotes, colons or dashes (they add pauses). Ask before making anything.',
     `When the user agrees, call regenerate_clip on each clip to fix, one after another, with changes such as {"narration": "..."}; changing only its narration, caption or stamp keeps every clip already made. make_beat_loop can't start this loop again. Each call runs the loop again from where it stopped and makes the clips still missing${price}. While another line is still too long, the run stops again at the voice-over, before any clip is paid for.`,
   ].join('\n\n')

@@ -1,4 +1,4 @@
-import { isVoiceCloneExpiredByDate } from '@reelmakeeasy/common/voice/voice-clone-expiration'
+import { isVoiceCloneExpiredByDate } from '@storytake/common/voice/voice-clone-expiration'
 
 /**
  * Whether a saved voice clone can still be used.

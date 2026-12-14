@@ -1,4 +1,4 @@
-import type { ModelSelectorAnalyticsTier } from '@reelmakeeasy/common/model-config/model-selector-analytics-tier'
+import type { ModelSelectorAnalyticsTier } from '@storytake/common/model-config/model-selector-analytics-tier'
 import type { ProjectVoiceOverJson } from '@shared/types/api/project'
 
 import type { ActiveModalKind } from '../state/atoms/planner'

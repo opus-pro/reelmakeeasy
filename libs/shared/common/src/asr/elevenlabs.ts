@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 
-import { resolveRole } from '@reelmakeeasy/llm/registry'
+import { resolveRole } from '@storytake/llm/registry'
 
 import { ElevenLabsClient, type SpeechToTextRequest } from '../elevenlabs/client'
 import { ForcedAlignmentResponseModel, SpeechToTextChunkResponseModel } from '../elevenlabs/client'
@@ -36,7 +36,7 @@ export function elevenLabsTtsModelId(): string {
   const model = resolveRole('tts')
   if (model?.provider !== 'elevenlabs' || !model.model) {
     throw new Error(
-      'roles.tts in reelmakeeasy.models.json must point at an ElevenLabs model with a `model` id',
+      'roles.tts in storytake.models.json must point at an ElevenLabs model with a `model` id',
     )
   }
   return model.model

@@ -3,25 +3,25 @@ import * as fs from 'node:fs'
 import * as path from 'node:path'
 import { promisify } from 'node:util'
 
-import type { SharedJobContext } from '@reelmakeeasy/common/job-context'
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import type { Content } from '@reelmakeeasy/common/llm'
-import { imageModelForRole } from '@reelmakeeasy/common/llm/image-model-selection'
-import { Logger } from '@reelmakeeasy/common/logger'
-import type { CameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
-import { download } from '@reelmakeeasy/common/utils/download'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { downloadStoredFile, isStoreUri } from '@reelmakeeasy/common/storage/stored-files'
-import { getNodeLocalScratchRoot } from '@reelmakeeasy/common/utils/path.util'
-import { asProviderErrorShape, ProviderError } from '@reelmakeeasy/common/utils/provider-error'
+import type { SharedJobContext } from '@storytake/common/job-context'
+import { JobContext } from '@storytake/common/job-context'
+import type { Content } from '@storytake/common/llm'
+import { imageModelForRole } from '@storytake/common/llm/image-model-selection'
+import { Logger } from '@storytake/common/logger'
+import type { CameraStyle } from '@storytake/common/long-take/camera-craft'
+import type { AspectRatio } from '@storytake/common/media/types'
+import { download } from '@storytake/common/utils/download'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { downloadStoredFile, isStoreUri } from '@storytake/common/storage/stored-files'
+import { getNodeLocalScratchRoot } from '@storytake/common/utils/path.util'
+import { asProviderErrorShape, ProviderError } from '@storytake/common/utils/provider-error'
 import {
   isMinimaxModel,
   isSeedance2xModel as isSharedSeedance2xModel,
   isSeedance25Model,
-} from '@reelmakeeasy/common/veo3/model'
-import { videoPromptMaxChars } from '@reelmakeeasy/common/video-models/registry'
-import { Context } from '@reelmakeeasy/workflow-engine/activity'
+} from '@storytake/common/veo3/model'
+import { videoPromptMaxChars } from '@storytake/common/video-models/registry'
+import { Context } from '@storytake/workflow-engine/activity'
 import { v4 as uuidV4 } from 'uuid'
 import { z } from 'zod'
 
@@ -56,7 +56,7 @@ const PROJECT_NAME_MIN_SENTENCE_LENGTH = 30
 // Re-exported from shared/common so client, API, and runtime all agree on
 // the cap. Keeping the local name for backwards-compatibility with callers
 // that already import it from this module.
-export { STORY_MODE_MAX_AUDIO_DURATION_SECONDS } from '@reelmakeeasy/common/utils/story-mode-audio-limits'
+export { STORY_MODE_MAX_AUDIO_DURATION_SECONDS } from '@storytake/common/utils/story-mode-audio-limits'
 export const DEFAULT_ASPECT_RATIO: AspectRatio = '9:16'
 export const DEFAULT_IMAGE_CONCURRENCY = 20
 export const DEFAULT_VIDEO_CONCURRENCY = 10
@@ -179,7 +179,7 @@ export function getImageConcurrency(fallback: number): number {
 }
 
 // Re-exported from shared lib for backward compatibility
-export { getFirstLongTakeKeyframeThumbnailUrl } from '@reelmakeeasy/common/long-take/render-final'
+export { getFirstLongTakeKeyframeThumbnailUrl } from '@storytake/common/long-take/render-final'
 
 export function getLongTakeVisualScriptConfig(): LongTakeVisualScriptConfig {
   return { baseline: { ...LONG_TAKE_VISUAL_SCRIPT_CONFIG.baseline } }
@@ -218,7 +218,7 @@ export async function getVideoDurationSeconds(videoPath: string): Promise<number
   }
 }
 
-export { getVideoFrameRate } from '@reelmakeeasy/common/utils/media'
+export { getVideoFrameRate } from '@storytake/common/utils/media'
 
 // Black H.264 frames compress to ~50-100 bytes vs 10k+ for real content.
 export async function buildSeedance2PromptRewriteContents(params: {

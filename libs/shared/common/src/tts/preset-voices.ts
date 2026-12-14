@@ -28,7 +28,7 @@ export interface PresetVoice {
   provider?: PresetVoiceProvider
   tone: string
   /**
-   * False hides the voice from pickers; saved choices still resolve. ReelMakeEasy
+   * False hides the voice from pickers; saved choices still resolve. Storytake
    * is English-only for now (caption fonts cover English only), so non-English
    * speakers are hidden until other languages land.
    */
@@ -330,7 +330,7 @@ export const PRESET_VOICES: readonly PresetVoice[] = [
     tone: 'Professional',
   },
   // Qwen3-TTS preset speakers (local, else fal). Only the native English speakers
-  // are shown while ReelMakeEasy is English-only; the rest stay for later.
+  // are shown while Storytake is English-only; the rest stay for later.
   {
     description: 'Bright, lively young voice. Speaks 10 languages.',
     id: 'qwen3-vivian',

@@ -1,5 +1,5 @@
-import { createEventKey, Events } from '@reelmakeeasy/common/events'
-import { createWeakMapFn } from '@reelmakeeasy/common/utils/memo-fn'
+import { createEventKey, Events } from '@storytake/common/events'
+import { createWeakMapFn } from '@storytake/common/utils/memo-fn'
 
 import type { AssetRef, StoryboardShot } from '../../state-types'
 

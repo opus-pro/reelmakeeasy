@@ -1,10 +1,10 @@
-import { type CameraStyle, sanitizeCameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
+import { type CameraStyle, sanitizeCameraStyle } from '@storytake/common/long-take/camera-craft'
 import {
   resolveMusicRequest,
   sanitizeMusicRequest,
-} from '@reelmakeeasy/common/long-take/music-craft'
-import { AspectRatio } from '@reelmakeeasy/common/media/types'
-import { countWords } from '@reelmakeeasy/common/utils/text'
+} from '@storytake/common/long-take/music-craft'
+import { AspectRatio } from '@storytake/common/media/types'
+import { countWords } from '@storytake/common/utils/text'
 import {
   LongTakeScriptGeneratorPath,
   LongTakeScriptPreviewResponse,

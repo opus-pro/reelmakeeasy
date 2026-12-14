@@ -16,10 +16,10 @@
  * the failure and the card falls back to the preset.
  */
 
-import { generateImage } from '@reelmakeeasy/common/llm'
-import type { Content } from '@reelmakeeasy/common/llm/clients/client'
-import { imageModelForRole } from '@reelmakeeasy/common/llm/image-model-selection'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { generateImage } from '@storytake/common/llm'
+import type { Content } from '@storytake/common/llm/clients/client'
+import { imageModelForRole } from '@storytake/common/llm/image-model-selection'
+import { createSubLogger } from '@storytake/common/logger'
 
 const logger = createSubLogger('uip-planner-runtime:generate-brand-style-preview')
 

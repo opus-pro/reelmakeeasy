@@ -77,7 +77,7 @@ if (process.env['DEBUG_MUTE_TEST_LOG'] === 'true') {
 /**
  * Global Logger Mock
  *
- * Mocks @reelmakeeasy/common/logger for all tests by default to prevent verbose logging
+ * Mocks @storytake/common/logger for all tests by default to prevent verbose logging
  * and eliminate the need for per-test logger mocking.
  *
  * To enable the real logger in specific tests, set the environment variable:
@@ -85,7 +85,7 @@ if (process.env['DEBUG_MUTE_TEST_LOG'] === 'true') {
  *
  * @example
  * // In a specific test file, you can still access the mock:
- * const { createSubLogger } = jest.requireMock('@reelmakeeasy/common/logger')
+ * const { createSubLogger } = jest.requireMock('@storytake/common/logger')
  * expect(createSubLogger).toHaveBeenCalled()
  */
 if (process.env['ENABLE_TEST_LOGGER'] !== 'true') {
@@ -104,7 +104,7 @@ if (process.env['ENABLE_TEST_LOGGER'] !== 'true') {
     warn = jest.fn()
   }
 
-  jest.mock('@reelmakeeasy/common/logger', () => ({
+  jest.mock('@storytake/common/logger', () => ({
     Logger: MockLogger,
     logger: new MockLogger(),
     agentLogger: {

@@ -11,9 +11,9 @@
  * Timeline writers should call this helper directly.
  */
 
-import type { UipSession } from '@reelmakeeasy/api-db'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { SSEFactory } from '@reelmakeeasy/common/sse/factory'
+import type { UipSession } from '@storytake/api-db'
+import { createSubLogger } from '@storytake/common/logger'
+import { SSEFactory } from '@storytake/common/sse/factory'
 
 import type { PrismaService } from '../prisma/prisma.service'
 

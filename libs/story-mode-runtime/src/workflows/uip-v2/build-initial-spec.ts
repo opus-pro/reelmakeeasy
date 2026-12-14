@@ -1,9 +1,9 @@
-import type { SessionState, UipSessionWorkflowParams } from '@reelmakeeasy/uip-planner-runtime'
+import type { SessionState, UipSessionWorkflowParams } from '@storytake/uip-planner-runtime'
 
 /**
  * Build the initial spec (mirrors V1 buildEmptySpec + session-init overrides).
  * Constructed as a literal rather than via buildEmptySpec because that is a
- * VALUE export of @reelmakeeasy/uip-planner-runtime, which workflow code does not
+ * VALUE export of @storytake/uip-planner-runtime, which workflow code does not
  * value-import. Extracted from workflow.ts to keep that file under the max-lines cap.
  */
 export function buildInitialSpec(params: UipSessionWorkflowParams): SessionState['spec'] {

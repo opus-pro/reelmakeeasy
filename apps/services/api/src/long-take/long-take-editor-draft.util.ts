@@ -1,6 +1,6 @@
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { serveStoredUrls, toSavedAddresses } from '@reelmakeeasy/common/storage/address'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { createSubLogger } from '@storytake/common/logger'
+import { serveStoredUrls, toSavedAddresses } from '@storytake/common/storage/address'
 import { BadRequestException, ConflictException, UnauthorizedException } from '@nestjs/common'
 import type {
   LongTakeEditorDraft,

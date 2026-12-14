@@ -1,6 +1,6 @@
 'use client'
 
-import type { MusicRequest } from '@reelmakeeasy/common/long-take/music-craft'
+import type { MusicRequest } from '@storytake/common/long-take/music-craft'
 import { cn, Popover } from '@shared/ui'
 import { useState } from 'react'
 

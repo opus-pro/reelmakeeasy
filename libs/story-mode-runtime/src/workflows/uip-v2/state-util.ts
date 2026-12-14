@@ -4,7 +4,7 @@
  * without a circular import.
  *
  * Pure: reads the projected terminal flags only. No workflow-engine or
- * `@reelmakeeasy/uip-planner-runtime` import.
+ * `@storytake/uip-planner-runtime` import.
  */
 
 import type { WorkflowState } from './types'

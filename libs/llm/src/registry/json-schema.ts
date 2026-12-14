@@ -1,12 +1,12 @@
 /**
- * Generates `schemas/reelmakeeasy.models.schema.json` from the zod schema.
+ * Generates `schemas/storytake.models.schema.json` from the zod schema.
  * Regenerate with `pnpm exec nx run llm:generate-models-schema`.
  */
 import zodToJsonSchema from 'zod-to-json-schema'
 
 import { modelRegistrySchema } from './schema'
 
-export const MODELS_SCHEMA_PATH = 'schemas/reelmakeeasy.models.schema.json'
+export const MODELS_SCHEMA_PATH = 'schemas/storytake.models.schema.json'
 
 type JsonNode = { [key: string]: unknown }
 
@@ -25,7 +25,7 @@ export function modelRegistryJsonSchema(): Record<string, unknown> {
     $schema,
     $comment:
       'Generated from libs/llm/src/registry/schema.ts. Do not edit; run `pnpm exec nx run llm:generate-models-schema`.',
-    title: 'ReelMakeEasy model registry',
+    title: 'Storytake model registry',
     ...rest,
   }
 }

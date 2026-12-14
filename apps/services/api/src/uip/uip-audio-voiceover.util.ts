@@ -1,7 +1,7 @@
 import { posix } from 'node:path'
 
 import type { ProjectVoiceOverJson } from '@shared/types/api/project'
-import { storeKeyOf } from '@reelmakeeasy/common/storage/stored-files'
+import { storeKeyOf } from '@storytake/common/storage/stored-files'
 
 /**
  * Build a `voice-over-attachment` voiceOverJson for a UIP audio-mode project.

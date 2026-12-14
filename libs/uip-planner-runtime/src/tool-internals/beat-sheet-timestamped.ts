@@ -22,10 +22,10 @@
  * DEFAULT_WPM-based timing in that case.
  */
 
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import { completion } from '@storytake/common/llm/completion'
+import { createSubLogger } from '@storytake/common/logger'
 import type { TranscriptData, TranscriptWord } from '@shared/types/agent/transcript'
 import type { ModelSelectorAnalyticsTier } from '@shared/types/model-selector-analytics-tier'
 

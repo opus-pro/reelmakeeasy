@@ -1,4 +1,4 @@
-ReelMakeEasy
+Storytake
 Copyright (c) 2026 Opus Pro, Inc.
 
 This program is free software: you can redistribute it and/or modify it under
@@ -42,7 +42,7 @@ text is at the end of this file.
   Vercel, in collaboration with basement.studio. Licensed under the SIL Open
   Font License 1.1; the license text is in `apps/web/public/fonts/OFL.txt`.
 - Background music (`presets/music/*.mp3`): instrumental tracks made for
-  ReelMakeEasy with ElevenLabs Music v2.5 (via fal) and picked by ear; each
+  Storytake with ElevenLabs Music v2.5 (via fal) and picked by ear; each
   track's prompt is in `presets/LICENSES/music.md`.
 - Kokoro and Qwen3-TTS preset-voice preview clips
   (`presets/voice-over/previews/preview-<voiceId>.mp3`): short lines spoken
@@ -71,10 +71,10 @@ text is at the end of this file.
   camera style; Opus Pro, Inc.'s own media, licensed with the rest of this
   repo.
 
-## Installed on your machine, not distributed with ReelMakeEasy
+## Installed on your machine, not distributed with Storytake
 
 - Kokoro and Qwen3-TTS voice models: downloaded from Hugging Face by
-  `pnpm reelmakeeasy setup`, distributed there under Apache-2.0. See
+  `pnpm storytake setup`, distributed there under Apache-2.0. See
   `tools/local-tts/README.md`.
 - Caption timing models, downloaded the same way: Whisper large-v3-turbo and
   small.en (MIT, in their MLX and CTranslate2 conversions), the Qwen3 forced
@@ -83,20 +83,20 @@ text is at the end of this file.
   are installed from PyPI under their own licenses, among them GPL-3.0
   (phonemizer-fork, and eSpeak NG inside espeakng-loader) and LGPL
   (num2words).
-- MongoDB: without a DATABASE_URL, `pnpm reelmakeeasy start` downloads MongoDB
+- MongoDB: without a DATABASE_URL, `pnpm storytake start` downloads MongoDB
   Community Server (SSPL-1.0) through mongodb-memory-server;
   `docker-compose.yml` uses the official mongo image.
 
-## Installed on your machine, not distributed with ReelMakeEasy
+## Installed on your machine, not distributed with Storytake
 
 - Kokoro and Qwen3-TTS voice models: downloaded from Hugging Face by
-  `pnpm reelmakeeasy setup`, distributed there under Apache-2.0. See
+  `pnpm storytake setup`, distributed there under Apache-2.0. See
   `tools/local-tts/README.md`.
 - The local voice server's Python packages (`tools/local-tts/requirements-*.txt`)
   are installed from PyPI under their own licenses, among them GPL-3.0
   (phonemizer-fork, and eSpeak NG inside espeakng-loader) and LGPL
   (num2words).
-- MongoDB: without a DATABASE_URL, `pnpm reelmakeeasy start` downloads MongoDB
+- MongoDB: without a DATABASE_URL, `pnpm storytake start` downloads MongoDB
   Community Server (SSPL-1.0) through mongodb-memory-server;
   `docker-compose.yml` uses the official mongo image.
 

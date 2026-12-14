@@ -2,10 +2,10 @@
  * @jest-environment node
  */
 // The builder is pure; under jsdom, nanoid (the caption ids) resolves to its ESM browser build.
-import { transcriptToEditingScriptTextTrack } from '@reelmakeeasy/common/adapters/caption/caption-to-editing-script-text-track'
-import { getDefaultCaptionRenderPref } from '@reelmakeeasy/common/adapters/caption/default-caption-render-pref'
-import type { CaptionSeg, RenderPlan } from '@reelmakeeasy/common/types/render-plan-struct'
-import type { VideoScript } from '@reelmakeeasy/common/types/video-script'
+import { transcriptToEditingScriptTextTrack } from '@storytake/common/adapters/caption/caption-to-editing-script-text-track'
+import { getDefaultCaptionRenderPref } from '@storytake/common/adapters/caption/default-caption-render-pref'
+import type { CaptionSeg, RenderPlan } from '@storytake/common/types/render-plan-struct'
+import type { VideoScript } from '@storytake/common/types/video-script'
 import type { TranscriptData } from '@shared/types/agent/transcript'
 import type { CaptionStyleSettings } from '@shared/types/api/caption-style'
 

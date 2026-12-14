@@ -1,4 +1,4 @@
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import { Attachment } from '@shared/types/assets/attachment'
 import { toast } from '@shared/ui'
 import { useCallback } from 'react'

@@ -5,7 +5,7 @@ import path from 'node:path'
  * In-process key-value store: strings, hashes, lists, sets and sorted sets with
  * per-key TTLs.
  *
- * ReelMakeEasy runs as one Node process, so shared state (locks, quotas, status
+ * Storytake runs as one Node process, so shared state (locks, quotas, status
  * blobs, semaphores) lives here instead of in an external server. Every method is
  * synchronous: a sequence of calls with no `await` between them cannot interleave
  * with other work, so compound operations (compare-and-delete, check-then-write)

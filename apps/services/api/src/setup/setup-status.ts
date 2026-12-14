@@ -1,6 +1,6 @@
-import { hasElevenLabsKey } from '@reelmakeeasy/common/elevenlabs/key'
-import { LLM_NOT_SET_UP_MESSAGE } from '@reelmakeeasy/llm'
-import type { GenerationProvider as LlmGenerationProvider } from '@reelmakeeasy/llm/registry'
+import { hasElevenLabsKey } from '@storytake/common/elevenlabs/key'
+import { LLM_NOT_SET_UP_MESSAGE } from '@storytake/llm'
+import type { GenerationProvider as LlmGenerationProvider } from '@storytake/llm/registry'
 import {
   type AgentHarnessName,
   type AgentStatusResponse,

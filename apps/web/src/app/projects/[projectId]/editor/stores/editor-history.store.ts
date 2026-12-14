@@ -3,9 +3,9 @@ import type {
   MediaTrack,
   TemplateAssetTrack,
   VideoScript,
-} from '@reelmakeeasy/common/types/video-script'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+} from '@storytake/common/types/video-script'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { Logger } from '@storytake/common/utils/logger'
 import { atom } from 'jotai'
 import { atomWithStorage } from 'jotai/utils'
 import { isEqual } from 'lodash-es'

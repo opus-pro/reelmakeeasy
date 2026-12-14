@@ -1,4 +1,4 @@
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 
 export type AnchorAssetDragPayload = {
   mime: string
@@ -87,12 +87,12 @@ const parseMetaTagNodeDragPayload = (raw: string): MetaTagNodeDragPayload | null
 
 export const DRAG_PROTOCOLS = {
   anchorAsset: {
-    mime: 'application/x-reelmakeeasy-anchor-asset',
+    mime: 'application/x-storytake-anchor-asset',
     parse: parseAnchorAssetDragPayload,
     serialize: (payload: AnchorAssetDragPayload): string => serializeDragPayload(payload),
   },
   metaTagNode: {
-    mime: 'application/x-reelmakeeasy-meta-tag-node',
+    mime: 'application/x-storytake-meta-tag-node',
     parse: parseMetaTagNodeDragPayload,
     serialize: (payload: MetaTagNodeDragPayload): string => serializeDragPayload(payload),
   },

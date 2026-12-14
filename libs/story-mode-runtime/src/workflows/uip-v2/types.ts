@@ -20,7 +20,7 @@
  * kept as written, but `at` is always present on top.
  */
 
-import type { CancellableToolName } from '@reelmakeeasy/common/workflow/uip-v2-signal-names'
+import type { CancellableToolName } from '@storytake/common/workflow/uip-v2-signal-names'
 import type {
   ActiveModalKind,
   BrandBriefSubmitSignalPayload,
@@ -33,7 +33,7 @@ import type {
   SessionState,
   UipSessionWorkflowParams,
   UploadedAsset,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 // Type-only: the activity result shape carried on
 // article_extraction_completed events.
@@ -53,7 +53,7 @@ import type {
  * Minimal Phase-1 shape; the precise per-artifact-kind slot structure is
  * finalized in Phase 2 when foldSession/mappers consume it.
  *
- * `ArtifactSlot` is not exported from `@reelmakeeasy/uip-planner-runtime` and is a
+ * `ArtifactSlot` is not exported from `@storytake/uip-planner-runtime` and is a
  * V2-only concept (per-kind current artifact plus optional history), so it is
  * defined locally here.
  */

@@ -1,6 +1,6 @@
 const completion = jest.fn()
-jest.mock('@reelmakeeasy/common/llm', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/llm'),
+jest.mock('@storytake/common/llm', () => ({
+  ...jest.requireActual('@storytake/common/llm'),
   completion: (options: unknown) => completion(options),
 }))
 

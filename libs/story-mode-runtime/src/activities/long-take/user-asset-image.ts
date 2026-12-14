@@ -2,8 +2,8 @@ import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
 
-import type { Content } from '@reelmakeeasy/common/llm'
-import { downscaleToLongEdge, flattenAlphaToContrastingPng } from '@reelmakeeasy/uip-planner-runtime'
+import type { Content } from '@storytake/common/llm'
+import { downscaleToLongEdge, flattenAlphaToContrastingPng } from '@storytake/uip-planner-runtime'
 
 import { downloadAssetToLocal, formatError, formatLogFields, logger } from './common'
 
@@ -20,7 +20,7 @@ export const USER_ASSET_UNDERSTANDING_MAX_LONG_EDGE = 1536
  * Downloads the asset and applies the SAME normalization UIP's
  * `describe_uploaded_images` uses -- flatten alpha onto white, then downscale to
  * {@link USER_ASSET_UNDERSTANDING_MAX_LONG_EDGE} -- via the shared
- * `@reelmakeeasy/uip-planner-runtime` helpers, then inlines it as a base64 data URL.
+ * `@storytake/uip-planner-runtime` helpers, then inlines it as a base64 data URL.
  * Best-effort: any failure (download, decode, resize) logs a warning and falls
  * back to the original `storageUri` -- the exact legacy behavior -- so a
  * single bad asset never breaks the call.

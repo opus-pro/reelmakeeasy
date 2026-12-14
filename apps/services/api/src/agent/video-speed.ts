@@ -2,19 +2,19 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { VIDEO_SPEED } from '@reelmakeeasy/common/motion-reel/video-speed'
+import { VIDEO_SPEED } from '@storytake/common/motion-reel/video-speed'
 import {
   isStoreUri,
   storeKeyOf,
   type StoreUri,
   storeUri,
-} from '@reelmakeeasy/common/storage/address'
+} from '@storytake/common/storage/address'
 import {
   filePath,
   storedFileExists,
   uploadToStore,
-} from '@reelmakeeasy/common/storage/stored-files'
-import { runCommand, runFfmpeg } from '@reelmakeeasy/common/utils/cmdline'
+} from '@storytake/common/storage/stored-files'
+import { runCommand, runFfmpeg } from '@storytake/common/utils/cmdline'
 import type { AgentUiEvent } from '@shared/types/api/agent'
 
 /**

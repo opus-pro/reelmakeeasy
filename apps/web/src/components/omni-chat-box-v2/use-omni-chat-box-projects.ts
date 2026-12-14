@@ -1,5 +1,5 @@
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import type { AspectRatio } from '@storytake/common/media/types'
+import { Logger } from '@storytake/common/utils/logger'
 import { Attachment } from '@shared/types/assets/attachment'
 import { toast } from '@shared/ui'
 import { useCallback } from 'react'
@@ -17,7 +17,7 @@ import { resetCreationSessionId } from '@/lib/creation-session-id'
 import { getErrorMessage } from '@/util/error-message'
 
 import { resolveStoryModeShortname } from './omni-chat-box-helpers'
-import { isStoreUri } from '@reelmakeeasy/common/storage/address'
+import { isStoreUri } from '@storytake/common/storage/address'
 
 const nsLogger = Logger.get('omni-chat-box')
 

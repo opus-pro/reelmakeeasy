@@ -1,4 +1,4 @@
-import type { SpeechToTextChunkResponseModel } from '@reelmakeeasy/common/elevenlabs/client'
+import type { SpeechToTextChunkResponseModel } from '@storytake/common/elevenlabs/client'
 
 const mockLocalCaptionTranscription = jest.fn()
 const mockResolveBestEffortTranscription = jest.fn()
@@ -15,7 +15,7 @@ jest.mock('./forced-alignment-transcription.util', () => ({
   resolveBestEffortTranscription: (...args: unknown[]) =>
     mockResolveBestEffortTranscription(...args),
 }))
-jest.mock('@reelmakeeasy/common/agent-v2/storage/storage', () => ({
+jest.mock('@storytake/common/agent-v2/storage/storage', () => ({
   createStorage: async () => ({
     readFile: async (file: string) => files.get(file) ?? Buffer.alloc(0),
     writeFile: async (file: string, data: Buffer | string) => {
@@ -24,7 +24,7 @@ jest.mock('@reelmakeeasy/common/agent-v2/storage/storage', () => ({
     writeJsonFile: async () => undefined,
   }),
 }))
-jest.mock('@reelmakeeasy/common/tts/minimax-text', () => ({
+jest.mock('@storytake/common/tts/minimax-text', () => ({
   optimizeScriptForSpeech: async (text: string) => text,
 }))
 jest.mock('./provider-tts.util', () => ({

@@ -81,7 +81,7 @@ const logDir = process.env['LOG_DIR'] || path.join(process.cwd(), 'logs')
 const baseConfig = {
   base: {
     env: process.env['NODE_ENV'] || 'development',
-    service: 'reelmakeeasy',
+    service: 'storytake',
   },
   mixin() {
     // Automatically inject context from AsyncLocalStorage

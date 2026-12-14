@@ -1,4 +1,4 @@
-import { createWeakMapFn } from '@reelmakeeasy/common/utils/memo-fn'
+import { createWeakMapFn } from '@storytake/common/utils/memo-fn'
 import { toast } from '@shared/ui'
 
 import { getAdapterSessionAtom } from '../../adapter/adapter-atoms'

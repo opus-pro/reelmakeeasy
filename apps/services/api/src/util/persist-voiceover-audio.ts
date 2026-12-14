@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from 'node:fs/promises'
 import os from 'node:os'
 
-import { downloadStoredFile, uploadToStore } from '@reelmakeeasy/common/storage/stored-files'
+import { downloadStoredFile, uploadToStore } from '@storytake/common/storage/stored-files'
 
 import { deriveSafeSourceExtension, extractAudioTrackToMp3 } from './extract-audio-from-video'
 

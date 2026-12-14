@@ -119,7 +119,7 @@ export function canonicalizeGlobalConstraintValue(
 }
 
 /**
- * The only script (voice-over) language ReelMakeEasy produces for now. The caption
+ * The only script (voice-over) language Storytake produces for now. The caption
  * render fonts in the preset pack cover English only, so a non-English script
  * would render captions with missing glyphs. Multi-language support comes later;
  * until then every spec is pinned here, whatever the planner or the user wrote

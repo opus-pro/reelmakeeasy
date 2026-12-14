@@ -6,7 +6,7 @@ import {
   resetGenerationProviderForTesting,
   setGenerationProvider,
   setGenerationUnavailable,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 
 import { asrBackend, resolveAsrBackend } from './asr-backend'
 import { generateASRTranscription, generateForcedAlignment, speechToText } from './elevenlabs'

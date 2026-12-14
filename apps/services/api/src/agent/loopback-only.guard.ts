@@ -75,6 +75,6 @@ export class LoopbackOnlyGuard implements CanActivate {
       socket?: { remoteAddress?: string }
     }>()
     if (isLoopbackRequest(req.socket?.remoteAddress, req.headers?.host, req.headers)) return true
-    throw new ForbiddenException('ReelMakeEasy only accepts this request from this computer')
+    throw new ForbiddenException('Storytake only accepts this request from this computer')
   }
 }

@@ -14,7 +14,7 @@ export function Composer({
   attachments,
   disabled = false,
   hint = 'Ask the agent to help you with anything',
-  placeholder = 'Send messages to ReelMakeEasy...',
+  placeholder = 'Send messages to Storytake...',
   value,
   onChange,
   onAttachment,

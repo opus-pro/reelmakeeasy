@@ -1,14 +1,14 @@
 'use client'
 
-import { rankingCoverShot } from '@reelmakeeasy/common/ranking/ranking-cover'
-import { isMovingSticker } from '@reelmakeeasy/common/ranking/ranking-motion'
+import { rankingCoverShot } from '@storytake/common/ranking/ranking-cover'
+import { isMovingSticker } from '@storytake/common/ranking/ranking-motion'
 import {
   drawRankingOverlay,
   drawRankingTransition,
   drawSticker,
   projectFonts,
   type StickerImage,
-} from '@reelmakeeasy/common/ranking/ranking-overlay'
+} from '@storytake/common/ranking/ranking-overlay'
 import {
   RANKING_HEIGHT,
   RANKING_WIDTH,
@@ -17,8 +17,8 @@ import {
   rankingTimeline,
   transitionOf,
   withSlideText,
-} from '@reelmakeeasy/common/ranking/ranking-project'
-import { applyRankingTemplate } from '@reelmakeeasy/common/ranking/ranking-template'
+} from '@storytake/common/ranking/ranking-project'
+import { applyRankingTemplate } from '@storytake/common/ranking/ranking-template'
 import type {
   RankingProject,
   RankingRenderStatus,

@@ -7,7 +7,7 @@
  * with the planner-prompt Reply Style section.
  */
 
-import { MODE_CONFIRMED_FOLLOWUP_MESSAGE } from '@reelmakeeasy/common/uip-runtime-messages'
+import { MODE_CONFIRMED_FOLLOWUP_MESSAGE } from '@storytake/common/uip-runtime-messages'
 
 import type { PatchOp, SessionState } from '../types'
 

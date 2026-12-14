@@ -1,7 +1,7 @@
 import { rename } from 'node:fs/promises'
 import path from 'node:path'
 
-import { runFfmpeg } from '@reelmakeeasy/common/utils/cmdline'
+import { runFfmpeg } from '@storytake/common/utils/cmdline'
 
 import { getVideoDurationSeconds, logger } from '../common'
 

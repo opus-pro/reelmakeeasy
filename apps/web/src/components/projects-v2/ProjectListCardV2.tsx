@@ -1,5 +1,5 @@
 'use client'
-import { PROJECT_CREATED_VIA_AGENT } from '@reelmakeeasy/common/codex-agent/agent-sessions'
+import { PROJECT_CREATED_VIA_AGENT } from '@storytake/common/codex-agent/agent-sessions'
 import { Project } from '@shared/types/api/project'
 import { isStaleInProgressProject, PROJECT_STAGE } from '@shared/types/enums/project'
 import { Button, cn, Popover, toast } from '@shared/ui'

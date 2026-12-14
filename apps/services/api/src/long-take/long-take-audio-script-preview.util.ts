@@ -2,10 +2,10 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import os from 'node:os'
 
 import { BadRequestException } from '@nestjs/common'
-import type { Logger } from '@reelmakeeasy/common/logger'
-import { getStoryModeUserLimits } from '@reelmakeeasy/common/story-mode/user-limits'
-import { UserInfo } from '@reelmakeeasy/common/types/user'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import type { Logger } from '@storytake/common/logger'
+import { getStoryModeUserLimits } from '@storytake/common/story-mode/user-limits'
+import { UserInfo } from '@storytake/common/types/user'
+import { ensureError } from '@storytake/common/utils/error-handler'
 
 import { validateUserTmpAudioPath } from './voiceover-audio-script.util'
 import {

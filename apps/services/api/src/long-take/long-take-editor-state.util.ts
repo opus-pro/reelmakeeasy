@@ -1,6 +1,6 @@
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import type { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { storeUriToUrl } from '@reelmakeeasy/common/storage/address'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import type { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { storeUriToUrl } from '@storytake/common/storage/address'
 import type { TranscriptData } from '@shared/types/agent/transcript'
 import type { LongTakeEditorState, LongTakeTransition } from '@shared/types/api/long-take'
 

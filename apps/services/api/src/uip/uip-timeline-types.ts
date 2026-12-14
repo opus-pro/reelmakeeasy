@@ -14,7 +14,7 @@ import type {
   PlannerToolCall,
   SessionStatus,
   ToolErrorCode,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import type { DistributiveOmit } from '@shared/types/api/common/type-util'
 
 // ---------------------------------------------------------------------------

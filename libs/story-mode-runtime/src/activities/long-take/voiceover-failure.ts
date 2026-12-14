@@ -1,10 +1,10 @@
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   ActivityFailure,
   ApplicationFailure,
   CancelledFailure,
   TimeoutFailure,
-} from '@reelmakeeasy/workflow-engine/common'
+} from '@storytake/workflow-engine/common'
 
 // Cancellation/timeout are workflow-engine control-flow signals, not provider faults.
 // Match the failure classes rather than error-message substrings -- a provider

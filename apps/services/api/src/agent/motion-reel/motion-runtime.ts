@@ -2,14 +2,14 @@ import { spawn } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { Logger } from '@reelmakeeasy/common/logger'
-import { encodeWav, SFX_NAMES, synthesiseSfx } from '@reelmakeeasy/common/motion-reel/sfx'
-import { dataDir } from '@reelmakeeasy/common/storage/file-store'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { Logger } from '@storytake/common/logger'
+import { encodeWav, SFX_NAMES, synthesiseSfx } from '@storytake/common/motion-reel/sfx'
+import { dataDir } from '@storytake/common/storage/file-store'
+import { ensureError } from '@storytake/common/utils/error-handler'
 
 /**
  * Motion Reel's shared runtime on this computer, installed on first use and kept in the data folder:
- * Remotion and its packages (never a dependency of ReelMakeEasy itself: Remotion has its own licence,
+ * Remotion and its packages (never a dependency of Storytake itself: Remotion has its own licence,
  * free for individuals and companies of up to 3 people), its headless browser, Remotion's agent skills,
  * and the synthesised sound pack. Every reel's project links to it, so a new reel installs nothing.
  */
@@ -53,7 +53,7 @@ export function runtimePackageJson(): string {
     {
       dependencies,
       devDependencies: { '@types/react': '19.2.2', '@types/three': '0.186.0', typescript: '5.9.3' },
-      name: 'reelmakeeasy-motion-reel-runtime',
+      name: 'storytake-motion-reel-runtime',
       private: true,
       version: '1.0.0',
     },

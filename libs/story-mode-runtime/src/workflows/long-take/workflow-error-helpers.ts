@@ -1,10 +1,10 @@
-import type { LongTakeAdmissionTier } from '@reelmakeeasy/common/long-take/types'
-import { findLlmNotSetUp } from '@reelmakeeasy/common/utils/llm-not-set-up'
+import type { LongTakeAdmissionTier } from '@storytake/common/long-take/types'
+import { findLlmNotSetUp } from '@storytake/common/utils/llm-not-set-up'
 import {
   ActivityFailure,
   ApplicationFailure,
   workflowInfo,
-} from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/workflow-engine/workflow'
 
 import { isPolicyBlockedError, isViduModerationBlockError } from './policy-block'
 import type { LongTakeWorkflowLogFn, LongTakeWorkflowRuntime } from './workflow-runtime'

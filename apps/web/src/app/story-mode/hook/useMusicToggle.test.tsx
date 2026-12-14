@@ -1,4 +1,4 @@
-import { BGM_DEFAULT_VOLUME } from '@reelmakeeasy/common/long-take/bgm-volume'
+import { BGM_DEFAULT_VOLUME } from '@storytake/common/long-take/bgm-volume'
 import { act, renderHook } from '@testing-library/react'
 
 const mockFetchApiDomain = jest.fn()

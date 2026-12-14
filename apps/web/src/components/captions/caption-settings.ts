@@ -3,11 +3,11 @@ import {
   captionLookChanged,
   effectiveCaptionStyle,
   type RenderedCaptionStyle,
-} from '@reelmakeeasy/common/adapters/caption/caption-look'
+} from '@storytake/common/adapters/caption/caption-look'
 import {
   DEFAULT_CAPTION_ACCENT,
   resolveCaptionRenderPref,
-} from '@reelmakeeasy/common/adapters/caption/caption-style'
+} from '@storytake/common/adapters/caption/caption-style'
 import type { CaptionPresetId, CaptionStyleSettings } from '@shared/types/api/caption-style'
 
 /** Which default caption look a video gets when nobody chose one (the status's `captionKind`). */

@@ -1,4 +1,4 @@
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import { BadRequestException, NotFoundException, UnauthorizedException } from '@nestjs/common'
 
 import type { ProjectService } from '../projects/projects.service'

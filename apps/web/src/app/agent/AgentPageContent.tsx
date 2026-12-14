@@ -1,10 +1,10 @@
 'use client'
 
-import { sessionRowStatus } from '@reelmakeeasy/common/codex-agent/agent-sessions'
+import { sessionRowStatus } from '@storytake/common/codex-agent/agent-sessions'
 import {
   FLOW_CANCELLED_NOTICE,
   type TranscriptEntry,
-} from '@reelmakeeasy/common/codex-agent/agent-transcript'
+} from '@storytake/common/codex-agent/agent-transcript'
 import {
   type AgentMode,
   type AgentTool,

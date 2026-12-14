@@ -30,9 +30,9 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 
-import { fal, type FalClient } from '@reelmakeeasy/llm'
-import { minimaxSpeechEndpoint } from '@reelmakeeasy/llm/adapters'
-import { type ResolvedModel, resolveRole } from '@reelmakeeasy/llm/registry'
+import { fal, type FalClient } from '@storytake/llm'
+import { minimaxSpeechEndpoint } from '@storytake/llm/adapters'
+import { type ResolvedModel, resolveRole } from '@storytake/llm/registry'
 
 import { logger } from '../logger'
 import { ensureError } from '../utils/error-handler'
@@ -57,7 +57,7 @@ import {
 export function resolveFalMinimaxSpeechModel(): ResolvedModel {
   const model = resolveRole('tts.minimax')
   if (!model) {
-    throw new Error('No model is configured for role tts.minimax in reelmakeeasy.models.json')
+    throw new Error('No model is configured for role tts.minimax in storytake.models.json')
   }
   if (model.provider !== 'fal') {
     throw new Error(`roles["tts.minimax"] must be a fal model, got provider "${model.provider}"`)
@@ -224,7 +224,7 @@ export async function textToSpeech(options: TTSOptions): Promise<TTSResult> {
       )
     }
 
-    // Registry `input` merges last so reelmakeeasy.models.json can override any field.
+    // Registry `input` merges last so storytake.models.json can override any field.
     const input = { ...buildFalTtsInput(processedText, options), ...speechModel.input }
 
     const result = await client.subscribe(endpoint, {

@@ -1,4 +1,4 @@
-import { logger } from '@reelmakeeasy/common/logger'
+import { logger } from '@storytake/common/logger'
 import { Injectable } from '@nestjs/common'
 import type { ProjectForBackend } from '@shared/types/api/project'
 

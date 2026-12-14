@@ -7,7 +7,7 @@ jest.mock('./uip-input-inbox', () => ({
     appendInputMessage(prisma, input),
 }))
 
-import { CURRENT_WORKFLOW_PROTOCOL_VERSION } from '@reelmakeeasy/common/uip/protocol-version'
+import { CURRENT_WORKFLOW_PROTOCOL_VERSION } from '@storytake/common/uip/protocol-version'
 
 import { sendMessageFn } from './uip-send-message'
 

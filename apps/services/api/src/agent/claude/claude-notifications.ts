@@ -14,7 +14,8 @@ type Block = Record<string, unknown> & { type?: unknown }
 type ItemKind = 'command' | 'dynamic' | 'image' | 'web'
 type OpenItem = { item: Record<string, unknown>; kind: ItemKind }
 
-const REELMAKEEASY_TOOL = /^mcp__reelmakeeasy__(.+)$/
+// Tools from before the rename were served as mcp__reelmakeeasy__*.
+const STORYTAKE_TOOL = /^mcp__(?:storytake|reelmakeeasy)__(.+)$/
 const FILE_TOOLS = new Set(['Glob', 'Grep', 'Read'])
 const TODO_STATUS: Record<string, string> = {
   completed: 'completed',
@@ -172,14 +173,14 @@ export class ClaudeTurnTranslator {
   }
 
   private toolUse(id: string, name: string, input: Record<string, unknown>): Notification[] {
-    const reelmakeeasy = REELMAKEEASY_TOOL.exec(name)?.[1]
-    if (reelmakeeasy === 'generate_image')
+    const storytake = STORYTAKE_TOOL.exec(name)?.[1]
+    if (storytake === 'generate_image')
       return this.start(id, 'image', { id, type: 'imageGeneration' })
-    if (reelmakeeasy)
+    if (storytake)
       return this.start(id, 'dynamic', {
         arguments: input,
         id,
-        tool: reelmakeeasy,
+        tool: storytake,
         type: 'dynamicToolCall',
       })
     if (name === 'Bash')

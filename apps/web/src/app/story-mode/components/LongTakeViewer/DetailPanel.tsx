@@ -1,4 +1,4 @@
-import type { MusicRequest } from '@reelmakeeasy/common/long-take/music-craft'
+import type { MusicRequest } from '@storytake/common/long-take/music-craft'
 import type { LongTakeStatusStage } from '@shared/types/api/long-take'
 import type { Project, ProjectVoiceOverJson } from '@shared/types/api/project'
 import type { QuickStartTemplateAsset } from '@shared/types/assets/quick-start'

@@ -3,7 +3,7 @@
 import {
   sessionRowStatus,
   sortSessionsByActivity,
-} from '@reelmakeeasy/common/codex-agent/agent-sessions'
+} from '@storytake/common/codex-agent/agent-sessions'
 import type { AgentSessionListItem } from '@shared/types/api/agent'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCallback } from 'react'

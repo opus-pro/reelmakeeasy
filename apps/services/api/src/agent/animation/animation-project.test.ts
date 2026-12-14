@@ -130,7 +130,7 @@ describe('prepareAnimationProject', () => {
       JSON.parse(fs.readFileSync(path.join(projectDir, 'public/voice/lines.json'), 'utf8')),
     ).toEqual([])
     expect(fs.readFileSync(path.join(projectDir, 'look.md'), 'utf8')).toContain(
-      'reelmakeeasy-animation-2d',
+      'storytake-animation-2d',
     )
   })
 

@@ -1,10 +1,10 @@
-import { Logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { Logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   type BrandBank,
   generateBrandStyleFromWebsite,
   generateBrandStyling,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import { Injectable } from '@nestjs/common'
 
 import {

@@ -8,11 +8,11 @@
 // SSE factory is unavailable or uninitialized -- clients still converge via
 // the bgm-settings poll.
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { getAssetSSEChannelKey } from '@reelmakeeasy/common/media'
-import { SSEFactory } from '@reelmakeeasy/common/sse/factory'
-import { SSE_NOT_INITED } from '@reelmakeeasy/common/sse/sse'
-import { Context } from '@reelmakeeasy/workflow-engine/activity'
+import { createSubLogger } from '@storytake/common/logger'
+import { getAssetSSEChannelKey } from '@storytake/common/media'
+import { SSEFactory } from '@storytake/common/sse/factory'
+import { SSE_NOT_INITED } from '@storytake/common/sse/sse'
+import { Context } from '@storytake/workflow-engine/activity'
 
 const logger = createSubLogger('bgm-remux-notify')
 

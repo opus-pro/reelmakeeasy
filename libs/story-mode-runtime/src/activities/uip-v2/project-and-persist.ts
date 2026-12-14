@@ -16,7 +16,7 @@
 // from activities/uip into sibling modules in the v1 cleanup) -- no
 // persistence logic is reimplemented here.
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 
 import type { AgentEvent, ArtifactSlot } from '../../workflows/uip-v2/types'
 
@@ -24,7 +24,7 @@ import { persistSessionSnapshot } from './persist-session'
 import { publishSessionStatus } from './publish-status'
 import { foldSession } from './session-state'
 import { resolveSpecCheckpoint } from './spec-checkpoint'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 
 const logger = createSubLogger('uip-v2-project-and-persist')
 

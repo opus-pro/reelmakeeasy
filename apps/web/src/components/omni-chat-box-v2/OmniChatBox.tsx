@@ -1,6 +1,6 @@
 'use client'
 
-import { EXPANDED_STORY_MODE_LIMITS } from '@reelmakeeasy/common/story-mode/user-limits'
+import { EXPANDED_STORY_MODE_LIMITS } from '@storytake/common/story-mode/user-limits'
 import { cn } from '@shared/ui'
 import React, { forwardRef, useCallback, useMemo, useRef } from 'react'
 

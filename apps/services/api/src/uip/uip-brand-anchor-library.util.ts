@@ -6,8 +6,8 @@
 // confirm time; the fast path threads the key to its workflow, whose render
 // side stores/reuses against the same storage layout.
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { normalizeStyleInstruction } from '@reelmakeeasy/common/uip/normalization'
+import { createSubLogger } from '@storytake/common/logger'
+import { normalizeStyleInstruction } from '@storytake/common/uip/normalization'
 import {
   anchorLibraryTargetFromKey,
   brandStagedAssetsToUploads,
@@ -15,7 +15,7 @@ import {
   persistAnchorsToBrandLibrary,
   type PersistedSessionState,
   type Spec,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 const logger = createSubLogger('uip-service')
 

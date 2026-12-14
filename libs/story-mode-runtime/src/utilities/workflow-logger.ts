@@ -1,4 +1,4 @@
-import { log as workflowLog, workflowInfo } from '@reelmakeeasy/workflow-engine/workflow'
+import { log as workflowLog, workflowInfo } from '@storytake/workflow-engine/workflow'
 
 export interface WorkflowLogger {
   error: (msg: string, extra?: Extra) => void

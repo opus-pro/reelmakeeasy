@@ -1,7 +1,7 @@
 import type { Asset, AssetGroup } from '@agent-lib/types/storyloader'
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { Logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 
 const logger = new Logger('scanProjectAssets')
 

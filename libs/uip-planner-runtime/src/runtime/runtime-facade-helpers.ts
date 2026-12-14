@@ -1,4 +1,4 @@
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 
 import {
   canonicalizeGlobalConstraintValue,

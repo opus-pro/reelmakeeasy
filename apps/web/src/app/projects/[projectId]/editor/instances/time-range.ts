@@ -1,4 +1,4 @@
-import { Duration, Timeline } from '@reelmakeeasy/common/types/video-script'
+import { Duration, Timeline } from '@storytake/common/types/video-script'
 
 import { addSingleId } from '../utils/add-single-id'
 

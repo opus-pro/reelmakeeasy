@@ -15,8 +15,8 @@
  * the idempotent `workflow.start` (which `isWorkflowAlreadyStartedError` gates).
  */
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import type { PersistedSessionState, Spec } from '@reelmakeeasy/uip-planner-runtime'
+import { createSubLogger } from '@storytake/common/logger'
+import type { PersistedSessionState, Spec } from '@storytake/uip-planner-runtime'
 
 import type { PrismaService } from '../prisma/prisma.service'
 

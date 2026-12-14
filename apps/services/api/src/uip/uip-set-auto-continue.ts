@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 
-import { UIP_INBOUND_SIGNALS } from '@reelmakeeasy/common/workflow/uip-v2-signal-names'
+import { UIP_INBOUND_SIGNALS } from '@storytake/common/workflow/uip-v2-signal-names'
 
 import type { PrismaService } from '../prisma/prisma.service'
 

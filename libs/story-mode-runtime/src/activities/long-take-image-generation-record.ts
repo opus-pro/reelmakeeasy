@@ -1,9 +1,9 @@
 import { nanoBananaTool } from '@agent-lib/agents/storyboard/utils/nano-banana'
-import { type ClientImageGenerationOptions, type Content } from '@reelmakeeasy/common/llm'
-import { Logger } from '@reelmakeeasy/common/logger'
-import type { LongTakeAdmissionTier } from '@reelmakeeasy/common/long-take/types'
-import type { AspectRatio, ImageSizeTier } from '@reelmakeeasy/common/media/types'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+import { type ClientImageGenerationOptions, type Content } from '@storytake/common/llm'
+import { Logger } from '@storytake/common/logger'
+import type { LongTakeAdmissionTier } from '@storytake/common/long-take/types'
+import type { AspectRatio, ImageSizeTier } from '@storytake/common/media/types'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 import { v4 as uuidV4 } from 'uuid'
 
 import { resolveBreakerScope, storyModeBreaker } from './circuit-breaker'
@@ -19,7 +19,7 @@ const logger = new Logger('story-mode:long-take-image-generation-record')
 
 /**
  * Generates one long-take image on `customModel` and records the call. Model
- * fallbacks come from the registry (`reelmakeeasy.models.json`) via nanoBananaTool.
+ * fallbacks come from the registry (`storytake.models.json`) via nanoBananaTool.
  */
 export async function runImageGenerationWithRecord(params: {
   aspectRatio: AspectRatio

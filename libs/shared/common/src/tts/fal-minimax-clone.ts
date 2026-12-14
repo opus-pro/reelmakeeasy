@@ -53,9 +53,9 @@
 import { readFile } from 'node:fs/promises'
 import { basename, extname } from 'node:path'
 
-import { fal, type FalClient } from '@reelmakeeasy/llm'
-import { minimaxVoiceCloneEndpoint } from '@reelmakeeasy/llm/adapters'
-import { type ResolvedModel, resolveRole } from '@reelmakeeasy/llm/registry'
+import { fal, type FalClient } from '@storytake/llm'
+import { minimaxVoiceCloneEndpoint } from '@storytake/llm/adapters'
+import { type ResolvedModel, resolveRole } from '@storytake/llm/registry'
 
 import { logger } from '../logger'
 import { ensureError } from '../utils/error-handler'
@@ -67,7 +67,7 @@ type MinimaxVoiceCloneInput = Record<string, unknown>
 function resolveFalVoiceCloneModel(): ResolvedModel {
   const model = resolveRole('voice.clone')
   if (!model) {
-    throw new Error('No model is configured for role voice.clone in reelmakeeasy.models.json')
+    throw new Error('No model is configured for role voice.clone in storytake.models.json')
   }
   if (model.provider !== 'fal') {
     throw new Error(`roles["voice.clone"] must be a fal model, got provider "${model.provider}"`)
@@ -175,7 +175,7 @@ export async function cloneVoice(options: FalVoiceCloneOptions): Promise<FalVoic
     input['text'] = wantsPreview ? options.previewText : null
 
     const result = await client.subscribe(minimaxVoiceCloneEndpoint(cloneModel), {
-      // Registry `input` merges last so reelmakeeasy.models.json can override any field.
+      // Registry `input` merges last so storytake.models.json can override any field.
       input: { ...input, ...cloneModel.input },
       timeout: FAL_CLONE_SUBSCRIBE_TIMEOUT_MS,
     })

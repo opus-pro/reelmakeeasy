@@ -1,28 +1,28 @@
 import { writeFile } from 'node:fs/promises'
 
-import type { CircuitBreakerInstance } from '@reelmakeeasy/common/circuit-breaker'
+import type { CircuitBreakerInstance } from '@storytake/common/circuit-breaker'
 import {
   ClientImageGenerationOptions,
   Content,
   generateImage,
   Model,
   resolveImageProvider,
-} from '@reelmakeeasy/common/llm'
+} from '@storytake/common/llm'
 import {
   getImageModelFallbackChain,
   isImageModelFallbackAbsorbed,
   validateImageModelId,
-} from '@reelmakeeasy/common/llm/image-model-selection'
-import { logger } from '@reelmakeeasy/common/logger'
-import type { AspectRatio, ImageSizeTier } from '@reelmakeeasy/common/media/types'
-import { asStoreUri } from '@reelmakeeasy/common/storage/address'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/llm/image-model-selection'
+import { logger } from '@storytake/common/logger'
+import type { AspectRatio, ImageSizeTier } from '@storytake/common/media/types'
+import { asStoreUri } from '@storytake/common/storage/address'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   getProviderCode,
   isProviderHealthFailure,
   isReferenceFetchFailure,
   ReferenceFetchFailedError,
-} from '@reelmakeeasy/common/utils/provider-error'
+} from '@storytake/common/utils/provider-error'
 
 export type GenerateWithSelectedModelParams = {
   aspectRatio?: AspectRatio

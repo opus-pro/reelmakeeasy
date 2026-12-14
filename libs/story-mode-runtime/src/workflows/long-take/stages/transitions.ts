@@ -1,17 +1,17 @@
-import type { PipelineContextEntry } from '@reelmakeeasy/common/job-context'
-import type { CameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
-import type { LongTakeAdmissionTier } from '@reelmakeeasy/common/long-take/types'
-import type { AspectRatio, GenerationResolution } from '@reelmakeeasy/common/media/types'
+import type { PipelineContextEntry } from '@storytake/common/job-context'
+import type { CameraStyle } from '@storytake/common/long-take/camera-craft'
+import type { LongTakeAdmissionTier } from '@storytake/common/long-take/types'
+import type { AspectRatio, GenerationResolution } from '@storytake/common/media/types'
 import {
   isHappyHorseModel,
   isSeedance25Model,
   isSeedanceModel,
-} from '@reelmakeeasy/common/veo3/model'
+} from '@storytake/common/veo3/model'
 import {
   chainsTransitions,
   getMaxSupportedVideoDurationSeconds,
-} from '@reelmakeeasy/common/video-models/registry'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/common/video-models/registry'
+import { ApplicationFailure } from '@storytake/workflow-engine/workflow'
 import { DebugSettings } from '@shared/types/project/debug-settings'
 
 import {

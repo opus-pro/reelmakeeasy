@@ -1,5 +1,5 @@
-import { logger } from '@reelmakeeasy/common/logger'
-import { RenderPlan, Seg, Track } from '@reelmakeeasy/common/types/render-plan-struct'
+import { logger } from '@storytake/common/logger'
+import { RenderPlan, Seg, Track } from '@storytake/common/types/render-plan-struct'
 
 /** Inline assets (`base64://...`) are media bytes, not structure; never worth a log line. */
 const BASE64_URI_PREFIX = 'base64://'

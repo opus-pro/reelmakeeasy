@@ -1,6 +1,6 @@
 'use client'
 
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import { cn, Dialog } from '@shared/ui'
 import { useMutation } from '@tanstack/react-query'
 import React from 'react'

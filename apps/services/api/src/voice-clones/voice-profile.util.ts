@@ -1,8 +1,8 @@
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { audioLlmRoute } from '@reelmakeeasy/llm'
+import { JobContext } from '@storytake/common/job-context'
+import { completion } from '@storytake/common/llm/completion'
+import { logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { audioLlmRoute } from '@storytake/llm'
 import type { VoiceProfile, VoiceProfileSourceKind } from '@shared/types/api/voice-profile'
 import {
   buildVoiceProfileFromAnalysis,

@@ -1,4 +1,4 @@
-import type { CancellableToolName } from '@reelmakeeasy/common/workflow/uip-v2-signal-names'
+import type { CancellableToolName } from '@storytake/common/workflow/uip-v2-signal-names'
 
 import { UIP_SESSION_CREATE_TIMEOUT_MS } from '@/constants/request-timeouts'
 import type { FetchApiDomain, FetchOptions, FetchResponse } from '@/hooks/useApi'

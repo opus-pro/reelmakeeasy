@@ -3,7 +3,7 @@ import {
   resetGenerationProviderForTesting,
   setGenerationProvider,
   setGenerationProviderPin,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 
 import { getReqContext, hasContext, runWithContext } from '../utils/req-ctx'
 

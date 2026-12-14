@@ -1,5 +1,5 @@
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+import { JobContext } from '@storytake/common/job-context'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 import type { TranscriptData, TranscriptWord } from '@shared/types/agent/transcript'
 
 import type {

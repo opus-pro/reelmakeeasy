@@ -1,5 +1,5 @@
-import { RenderPlan } from '@reelmakeeasy/common/types/render-plan-struct'
-import { createMapFn } from '@reelmakeeasy/common/utils/memo-fn'
+import { RenderPlan } from '@storytake/common/types/render-plan-struct'
+import { createMapFn } from '@storytake/common/utils/memo-fn'
 import { atom } from 'jotai'
 import { selectAtom } from 'jotai/utils'
 

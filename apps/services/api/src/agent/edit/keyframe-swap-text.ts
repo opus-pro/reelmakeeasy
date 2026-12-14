@@ -89,7 +89,7 @@ export function keyframeDoneNote(
     : ''
   const look = `To look at it: the new picture is ${picture} (the one it replaced is in project/long_take/keyframes/replaced/)${newClips}, and the video is project/final_video.mp4. Start any check or further fix from these files, not from earlier copies.`
   const done = [
-    `ReelMakeEasy note, not shown to the user: the new picture is ${keyframeName(plan)} now. ${made}; it plays in the chat.`,
+    `Storytake note, not shown to the user: the new picture is ${keyframeName(plan)} now. ${made}; it plays in the chat.`,
     extra,
     look,
   ]
@@ -115,12 +115,12 @@ export function keyframeFailure(
   const first = plan.clips[0]
   const clips = clipsPhrase(plan.clips).toLowerCase()
   const one = plan.clips.length === 1
-  const why = stopped ? 'The user pressed Stop.' : `ReelMakeEasy's reason: ${reason}`
+  const why = stopped ? 'The user pressed Stop.' : `Storytake's reason: ${reason}`
   const ask = stopped
     ? 'Say in one plain sentence where things stand, and offer to finish it.'
     : TELL_FAILURE
   const note = (what: string, fix: string) =>
-    `ReelMakeEasy note, not shown to the user: ${what} ${why}\n\n${ask} ${fix}`
+    `Storytake note, not shown to the user: ${what} ${why}\n\n${ask} ${fix}`
   const tryAgain =
     'To try again, call use_image_as_keyframe again with the same picture: a new card asks the user first.'
   if (stage === 'clips') {
@@ -158,7 +158,7 @@ export function keyframeFailure(
   return {
     note: note(
       `the new picture is ${name} now and ${clips} ${one ? 'starts' : 'start'} over (${ids}), but the loop's run stopped before it was finished, so the loop wasn't rebuilt.`,
-      `To finish it, call regenerate_clip with no changes on the first of ${ids} the run didn't make (ReelMakeEasy's reason usually names it; ${first?.id ?? 'the first'} when unsure): the loop runs again from there and makes the clips still missing, about ${first ? usd(first.usd) : 'one clip'} each.`,
+      `To finish it, call regenerate_clip with no changes on the first of ${ids} the run didn't make (Storytake's reason usually names it; ${first?.id ?? 'the first'} when unsure): the loop runs again from there and makes the clips still missing, about ${first ? usd(first.usd) : 'one clip'} each.`,
     ),
     notice: stopped
       ? "Stopped: the new picture is in, but the loop wasn't rebuilt."

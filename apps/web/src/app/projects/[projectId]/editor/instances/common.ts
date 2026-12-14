@@ -1,4 +1,4 @@
-import { BaseSegment, Duration, Timeline, Track } from '@reelmakeeasy/common/types/video-script'
+import { BaseSegment, Duration, Timeline, Track } from '@storytake/common/types/video-script'
 
 import { addSingleId } from '../utils/add-single-id'
 

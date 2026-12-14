@@ -1,4 +1,4 @@
-import { filesBaseUrl } from '@reelmakeeasy/common/storage/address'
+import { filesBaseUrl } from '@storytake/common/storage/address'
 
 import { downloadFileExists } from './download-file.util'
 

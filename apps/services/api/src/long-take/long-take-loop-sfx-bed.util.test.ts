@@ -1,6 +1,6 @@
 const readBeatLoopSfxBed = jest.fn()
 const rebuildBeatLoopSfxBed = jest.fn()
-jest.mock('@reelmakeeasy/common/long-take/beat-loop-sfx-bed', () => ({
+jest.mock('@storytake/common/long-take/beat-loop-sfx-bed', () => ({
   BEAT_LOOP_SFX_BED_PATH: 'long_take/beat_loop_sfx.m4a',
   readBeatLoopSfxBed: (...args: unknown[]) => readBeatLoopSfxBed(...args),
   rebuildBeatLoopSfxBed: (...args: unknown[]) => rebuildBeatLoopSfxBed(...args),
@@ -8,7 +8,7 @@ jest.mock('@reelmakeeasy/common/long-take/beat-loop-sfx-bed', () => ({
 
 // The project's folders, by project id.
 const projects = new Map<string, Map<string, unknown>>()
-jest.mock('@reelmakeeasy/common/agent-v2/storage/storage', () => ({
+jest.mock('@storytake/common/agent-v2/storage/storage', () => ({
   createStorage: async (projectId: string) => folder(projectId),
 }))
 

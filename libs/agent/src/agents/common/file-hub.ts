@@ -1,6 +1,6 @@
 import path from 'node:path'
 
-import { VideoScript } from '@reelmakeeasy/common/types/video-script'
+import { VideoScript } from '@storytake/common/types/video-script'
 import { TranscriptData } from '@shared/types/agent/transcript'
 import { ViralHook } from '@shared/types/api/viral-hook'
 
@@ -46,7 +46,7 @@ function internalFileOrDirectoryEntryFn<T>({
   return fn
 }
 
-/** @deprecated Use `import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'` instead */
+/** @deprecated Use `import { createStorage } from '@storytake/common/agent-v2/storage/storage'` instead */
 export const FileHub = {
   /** project */
   projectDir: internalFileOrDirectoryEntryFn<string>({ relativePath: '', isDirectory: true }),

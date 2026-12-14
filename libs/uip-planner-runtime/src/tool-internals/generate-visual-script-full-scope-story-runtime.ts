@@ -1,13 +1,13 @@
 import { createHash } from 'node:crypto'
 
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { completion } from '@storytake/common/llm/completion'
+import { createSubLogger } from '@storytake/common/logger'
 import {
   type ShotPlanCoverageInput,
   validateShotPlanTranscriptCoverage,
-} from '@reelmakeeasy/common/long-take/shot-plan-coverage'
-import { normalizeStyleInstruction } from '@reelmakeeasy/common/uip/normalization'
-import { runSubstep, type SubstepReporter } from '@reelmakeeasy/common/utils/tool-step-timing'
+} from '@storytake/common/long-take/shot-plan-coverage'
+import { normalizeStyleInstruction } from '@storytake/common/uip/normalization'
+import { runSubstep, type SubstepReporter } from '@storytake/common/utils/tool-step-timing'
 import { z } from 'zod'
 
 import { PLANNER_TOOL_MODELS } from '../model-config'
@@ -674,7 +674,7 @@ function worldBibleBatchKey(scriptHash: string, styleHash: string): string {
  * kill-switch).
  */
 // Estimate script speech duration from word count using a typical TTS rate
-// of ~2.5 words/second (150 wpm). The validator at @reelmakeeasy/common/long-take/
+// of ~2.5 words/second (150 wpm). The validator at @storytake/common/long-take/
 // shot-plan-coverage applies its own short-video bypass at 120s, so any
 // script <300 words estimates to <120s and passes through automatically.
 const WORDS_PER_SECOND_ESTIMATE = 2.5

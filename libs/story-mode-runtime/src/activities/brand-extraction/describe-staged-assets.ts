@@ -14,24 +14,24 @@
  * Best-effort: any throw degrades to "crawler buckets, no descriptions" and
  * the workflow proceeds. Treat as enrichment, never blocking.
  */
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 import type {
   AssetDescriptionItem,
   StagedAssetRef,
   UploadedAsset,
-} from '@reelmakeeasy/uip-planner-runtime'
-import { mapWithConcurrency } from '@reelmakeeasy/uip-planner-runtime/tool-internals/anchor-utils'
+} from '@storytake/uip-planner-runtime'
+import { mapWithConcurrency } from '@storytake/uip-planner-runtime/tool-internals/anchor-utils'
 import {
   type BrandStagedAssetBucket,
   FALLBACK_MIME,
   inferContentType,
   synthesizeBrandAssetId,
-} from '@reelmakeeasy/uip-planner-runtime/tool-internals/brand-staged-assets-to-uploads'
+} from '@storytake/uip-planner-runtime/tool-internals/brand-staged-assets-to-uploads'
 import {
   generateImageDescription,
   type ImageDescription,
   normalizeAssetDescription,
-} from '@reelmakeeasy/uip-planner-runtime/tools/describe-uploaded-images'
+} from '@storytake/uip-planner-runtime/tools/describe-uploaded-images'
 
 import type { StagedAssetCandidates } from './crawl-brand-site'
 import { filterBrandLogos } from './logo-relevance'

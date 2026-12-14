@@ -605,7 +605,7 @@ describe('captionFontFile', () => {
   })
 })
 
-// The render font pack is installed by `pnpm reelmakeeasy setup`; without it this is skipped.
+// The render font pack is installed by `pnpm storytake setup`; without it this is skipped.
 const fontArchive = (() => {
   try {
     return path.join(presetPackDir(), RENDER_PRESETS.fonts)

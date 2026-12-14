@@ -1,4 +1,4 @@
-import { LOCAL_USER_ID } from '@reelmakeeasy/common/auth/local-identity'
+import { LOCAL_USER_ID } from '@storytake/common/auth/local-identity'
 import { ProgressBulkItem } from '@shared/types/agent/progress'
 import { SceneDataForCanvas } from '@shared/types/api'
 import { Project } from '@shared/types/api/project'

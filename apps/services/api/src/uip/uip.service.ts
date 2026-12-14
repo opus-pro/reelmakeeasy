@@ -11,26 +11,26 @@
  * - Callbacks -> activities POST back here for persist + SSE push
  */
 
-import type { Prisma } from '@reelmakeeasy/api-db'
-import { ProjectDeletedEvent } from '@reelmakeeasy/common/events/project.events'
-import { KvStore } from '@reelmakeeasy/common/kv/store'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { generateUploadSignedUrl } from '@reelmakeeasy/common/storage/stored-files'
-import { createClient } from '@reelmakeeasy/common/workflow/client'
-import { UIP_INBOUND_SIGNALS } from '@reelmakeeasy/common/workflow/uip-v2-signal-names'
-import { getUipWorkflowId } from '@reelmakeeasy/common/workflow/uip-workflow-version'
+import type { Prisma } from '@storytake/api-db'
+import { ProjectDeletedEvent } from '@storytake/common/events/project.events'
+import { KvStore } from '@storytake/common/kv/store'
+import { createSubLogger } from '@storytake/common/logger'
+import { generateUploadSignedUrl } from '@storytake/common/storage/stored-files'
+import { createClient } from '@storytake/common/workflow/client'
+import { UIP_INBOUND_SIGNALS } from '@storytake/common/workflow/uip-v2-signal-names'
+import { getUipWorkflowId } from '@storytake/common/workflow/uip-workflow-version'
 import type {
   ActiveModalKind,
   CancelQueuedItemSignalPayload,
   ContinueUipDraftSignalPayload,
   ScriptReviewUpdateSignalPayload,
   SessionResponse,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import {
   API_INBOX_WORKFLOW_PROTOCOL_SINCE,
   supportsWorkflowProtocolFeature,
-} from '@reelmakeeasy/uip-planner-runtime'
-import { Client, WorkflowNotFoundError } from '@reelmakeeasy/workflow-engine/client'
+} from '@storytake/uip-planner-runtime'
+import { Client, WorkflowNotFoundError } from '@storytake/workflow-engine/client'
 import {
   BadRequestException,
   Injectable,
@@ -102,7 +102,7 @@ import {
 import { triggerNextActionFn } from './uip-trigger-next-action'
 import { assertUipVoiceUsable } from './uip-voice-guard'
 import { resolveUserDefaultImageModel } from './user-default-image-model.util'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 
 const logger = createSubLogger('uip-service')
 

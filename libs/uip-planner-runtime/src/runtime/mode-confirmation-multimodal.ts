@@ -47,9 +47,9 @@
  * tokens.
  */
 
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import type { Content } from '@reelmakeeasy/llm'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { createSubLogger } from '@storytake/common/logger'
+import type { Content } from '@storytake/llm'
 
 import { isLlmCompatibleImageAsset } from '../tool-internals/llm-image-mime'
 import type { SessionState, UploadedAsset } from '../types'

@@ -1,4 +1,4 @@
-import { DONT_INITIATE_PRISMA_CLIENT as PrismaClient } from '@reelmakeeasy/api-db'
+import { DONT_INITIATE_PRISMA_CLIENT as PrismaClient } from '@storytake/api-db'
 import { Injectable, type OnModuleDestroy, type OnModuleInit } from '@nestjs/common'
 
 // default prisma service for mongoDB

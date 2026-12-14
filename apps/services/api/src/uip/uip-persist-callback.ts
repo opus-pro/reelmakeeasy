@@ -1,11 +1,11 @@
-import { pushOrgProjectEvent } from '@reelmakeeasy/common/sse/org-project-event'
+import { pushOrgProjectEvent } from '@storytake/common/sse/org-project-event'
 import type {
   PersistedSessionState,
   PlannerPhase,
   SessionResponse,
   SessionStatus,
   Spec,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import { PROJECT_STAGE } from '@shared/types/enums/project'
 
 import type { PrismaService } from '../prisma/prisma.service'

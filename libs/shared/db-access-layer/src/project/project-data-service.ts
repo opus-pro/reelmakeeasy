@@ -1,4 +1,4 @@
-import { getPrismaInstance as getAoPrismaClient, PrismaClient } from '@reelmakeeasy/api-db'
+import { getPrismaInstance as getAoPrismaClient, PrismaClient } from '@storytake/api-db'
 import type { ProjectDataService } from '@shared/types/api/domain-services/project-data-service'
 
 import { getProjectDataServicePrisma } from './project-data-service-prisma'

@@ -1,4 +1,4 @@
-import { isKnownModel, legacyTarget } from '@reelmakeeasy/llm/registry'
+import { isKnownModel, legacyTarget } from '@storytake/llm/registry'
 
 import { type GenAIModel, GenAIModels } from './gen-ai-models'
 import { type OpenAiModel, OpenAiModels } from './open-ai-models'

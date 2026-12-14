@@ -1,15 +1,15 @@
 ---
 name: ranking-short
-description: Build a ranking short (a "Ranking the funniest ..." reel) in ReelMakeEasy's Ranking Builder from the user's clips. Use when the user asks for a ranking video, a top-5 or top-N short, a "ranking the funniest/craziest ..." reel, or to turn a folder of funny clips into one ranked short.
+description: Build a ranking short (a "Ranking the funniest ..." reel) in Storytake's Ranking Builder from the user's clips. Use when the user asks for a ranking video, a top-5 or top-N short, a "ranking the funniest/craziest ..." reel, or to turn a folder of funny clips into one ranked short.
 ---
 
 # Ranking shorts
 
 A ranking short is a 9:16 reel with a title band at the top ("Ranking **Funniest** / **Cat Fails** Ever", keywords in colour), ranks 1 to N down the left, and one clip per rank playing behind them. Each rank's label ("Got bitten 😳") is revealed while its clip plays and stays on screen, so by the end the whole list is filled in. They are quick to make and do well when the clips are funny, the labels are short and the reveal keeps viewers guessing.
 
-ReelMakeEasy's **Ranking Builder** (http://localhost:3000/ranking) is the studio for them: a live 9:16 preview, the title editor, ranks with clips and trims, meme sounds on each action, stickers, the reveal order, and Export, which renders a 1080×1920 MP4. You can build and export a project entirely through its API; the user can fine-tune it in the studio.
+Storytake's **Ranking Builder** (http://localhost:3000/ranking) is the studio for them: a live 9:16 preview, the title editor, ranks with clips and trims, meme sounds on each action, stickers, the reveal order, and Export, which renders a 1080×1920 MP4. You can build and export a project entirely through its API; the user can fine-tune it in the studio.
 
-Inside ReelMakeEasy's own agent mode, use the `ranking_*` tools and the `reelmakeeasy-ranking` skill instead: this one is for an agent working from outside the app.
+Inside Storytake's own agent mode, use the `ranking_*` tools and the `storytake-ranking` skill instead: this one is for an agent working from outside the app.
 
 ## What makes a good one
 

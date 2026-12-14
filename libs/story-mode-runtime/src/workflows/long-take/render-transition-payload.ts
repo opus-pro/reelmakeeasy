@@ -1,4 +1,4 @@
-import type { RenderFinalTransitionVideo } from '@reelmakeeasy/common/long-take/render-final'
+import type { RenderFinalTransitionVideo } from '@storytake/common/long-take/render-final'
 
 import type { LongTakeTransitionVideoItem } from './types'
 

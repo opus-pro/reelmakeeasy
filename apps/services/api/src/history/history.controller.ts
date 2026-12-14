@@ -1,4 +1,4 @@
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import {
   Body,
   Controller,
@@ -29,7 +29,7 @@ export class HistoryController {
     @Param('projectId') projectId: string,
     @Query('pageSize') pageSize: string,
     @Query('page') page: string,
-    @Headers('x-reelmakeeasy-shared-id') headerShareId?: string,
+    @Headers('x-storytake-shared-id') headerShareId?: string,
   ): Promise<PaginatedResponse<ChatBoxMessage>> {
     const canVisit = await this.projectService.canVisitProject(projectId, headerShareId)
     if (!canVisit) {

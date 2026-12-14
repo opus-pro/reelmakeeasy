@@ -1,6 +1,6 @@
 # api/db
 
-Shared Prisma entrypoint for the API's database, imported as `@reelmakeeasy/api-db`.
+Shared Prisma entrypoint for the API's database, imported as `@storytake/api-db`.
 
 ## What lives here
 

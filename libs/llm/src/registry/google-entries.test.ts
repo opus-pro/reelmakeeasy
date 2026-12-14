@@ -4,7 +4,7 @@ import { defaultRegistry, readRootJson } from './test-helpers'
 const capsOf = (key: string): VideoCaps =>
   (defaultRegistry().models[key] as { capabilities: VideoCaps }).capabilities
 
-describe('Gemini (google) entries in reelmakeeasy.models.json', () => {
+describe('Gemini (google) entries in storytake.models.json', () => {
   const registry = defaultRegistry()
 
   it.each([
@@ -93,6 +93,6 @@ describe('Gemini (google) entries in reelmakeeasy.models.json', () => {
   })
 
   it('still parses the example file', () => {
-    expect(() => parseModelRegistry(readRootJson('reelmakeeasy.models.example.json'))).not.toThrow()
+    expect(() => parseModelRegistry(readRootJson('storytake.models.example.json'))).not.toThrow()
   })
 })

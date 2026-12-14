@@ -1,6 +1,6 @@
 const mockCaptionLookChanged = jest.fn()
-jest.mock('@reelmakeeasy/common/adapters/caption/caption-look', () => {
-  const actual = jest.requireActual('@reelmakeeasy/common/adapters/caption/caption-look')
+jest.mock('@storytake/common/adapters/caption/caption-look', () => {
+  const actual = jest.requireActual('@storytake/common/adapters/caption/caption-look')
   return {
     ...actual,
     captionLookChanged: (...args: unknown[]) => {

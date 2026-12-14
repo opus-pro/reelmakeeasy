@@ -9,7 +9,7 @@ import {
   musicTrackTitle,
   sanitizeMusicChoice,
   sanitizeMusicRequest,
-} from '@reelmakeeasy/common/long-take/music-craft'
+} from '@storytake/common/long-take/music-craft'
 import { Button, cn, Popover, Tooltip } from '@shared/ui'
 import { useAtom } from 'jotai'
 import React, { useEffect, useState } from 'react'

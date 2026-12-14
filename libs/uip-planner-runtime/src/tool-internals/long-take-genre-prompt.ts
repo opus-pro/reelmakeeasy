@@ -2,7 +2,7 @@
  * Ported verbatim from story-mode's
  * `libs/story-mode-runtime/src/activities/prompts/long-take-genre-prompt.ts`
  * so UIP and story-mode share one genre-classification contract. UIP
- * cannot import `@reelmakeeasy/story-mode-runtime` (nx module-boundary), so when
+ * cannot import `@storytake/story-mode-runtime` (nx module-boundary), so when
  * adjusting phrasing keep both copies in sync.
  *
  * Output schema mirrors NST `GenreClassificationSchema` in

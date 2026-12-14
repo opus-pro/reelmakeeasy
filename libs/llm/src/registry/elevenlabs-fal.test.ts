@@ -4,7 +4,7 @@ import { rawDefaults, readRootJson } from './test-helpers'
 
 describe('ElevenLabs hosted on fal', () => {
   it('maps the new roles in both model files', () => {
-    for (const file of ['reelmakeeasy.models.json', 'reelmakeeasy.models.example.json']) {
+    for (const file of ['storytake.models.json', 'storytake.models.example.json']) {
       const registry = parseModelRegistry(readRootJson(file))
       expect(registry.roles['tts.elevenlabs']).toBe('eleven-v3-fal')
       expect(registry.roles['speech.transcribe']).toBe('elevenlabs-scribe-fal')

@@ -1,4 +1,4 @@
-// Do NOT import VALUES from @reelmakeeasy/uip-planner-runtime here -- this file is part
+// Do NOT import VALUES from @storytake/uip-planner-runtime here -- this file is part
 // of the v2 workflow code (types-only imports from the planner runtime).
 //
 // Article-extraction orchestration for the v2 session workflow
@@ -12,8 +12,8 @@
 // (2 min start-to-close, 2 attempts) stall beats an ungrounded reply -- the
 // factual-accuracy kernel is the point of this ticket.
 
-import type { UipSessionWorkflowParams } from '@reelmakeeasy/uip-planner-runtime'
-import { isCancellation, uuid4 } from '@reelmakeeasy/workflow-engine/workflow'
+import type { UipSessionWorkflowParams } from '@storytake/uip-planner-runtime'
+import { isCancellation, uuid4 } from '@storytake/workflow-engine/workflow'
 
 import {
   applyBrandPatchActivity,

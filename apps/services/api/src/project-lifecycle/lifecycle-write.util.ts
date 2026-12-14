@@ -1,4 +1,4 @@
-import type { InputJsonValue, PrismaClient } from '@reelmakeeasy/api-db'
+import type { InputJsonValue, PrismaClient } from '@storytake/api-db'
 
 // Recursively convert every Date instance (anywhere in a Mongo-shaped filter/$set, including
 // nested under $in/$lte/etc.) to the extended-JSON `{ $date: iso }` form. A bare Date or a string

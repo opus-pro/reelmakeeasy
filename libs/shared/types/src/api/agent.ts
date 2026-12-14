@@ -184,7 +184,7 @@ export type AgentMotionSetupView = AgentMotionSetup & {
 
 export type AgentPlanStep = { status: 'completed' | 'inProgress' | 'pending'; step: string }
 
-/** One phase of a Motion Reel, as its Tasks panel shows it: worked out by ReelMakeEasy from the
+/** One phase of a Motion Reel, as its Tasks panel shows it: worked out by Storytake from the
  *  reel's folder and the chat's Motion Reel tool calls, never from what the agent says. */
 export interface AgentMotionTask {
   /** More to show when the row is opened (the stills taken, the sync report's lines). */
@@ -202,7 +202,7 @@ export interface AgentMotionPlan {
   /** When the file last changed (ms). */
   changedAt: number
   text: string
-  /** The file is longer than ReelMakeEasy reads: `text` is its start. */
+  /** The file is longer than Storytake reads: `text` is its start. */
   truncated: boolean
 }
 
@@ -223,7 +223,7 @@ export type AgentMotionTaskState = 'done' | 'failed' | 'running' | 'waiting'
 /** What a chat makes: a tool, each with an Easy and an Advanced mode. */
 export type AgentTool = 'animation' | 'motion' | 'ranking' | 'short'
 
-/** A short silent clip that shows what an option looks like (ReelMakeEasy's own cards only). The
+/** A short silent clip that shows what an option looks like (Storytake's own cards only). The
  *  chat's transcript keeps their addresses; the browser gets the URLs. */
 export type AgentOptionSample = {
   /** URL of a still of the clip's first frame. */
@@ -244,7 +244,7 @@ export type AgentQuestionOption = {
 export type AgentQuestion = {
   header: string
   id: string
-  /** A short explanation the card shows behind an info icon (ReelMakeEasy's own cards only). */
+  /** A short explanation the card shows behind an info icon (Storytake's own cards only). */
   info?: string
   isOther: boolean
   isSecret: boolean
@@ -310,7 +310,7 @@ export interface AgentEasyOpening {
  * - `carry_on`: its open card (or the next one) is asked again; nothing is spent until the
  *   user answers a card.
  * - `make_loop`: the loop its "Make this loop?" card was answered "Make it" for, before
- *   ReelMakeEasy stopped, is made at once, at the price that card showed (`costUsd`; missing when
+ *   Storytake stopped, is made at once, at the price that card showed (`costUsd`; missing when
  *   the card didn't say).
  * - `start_video`: the story video whose style was picked starts at once.
  */
@@ -422,7 +422,7 @@ export interface AgentSession {
    *  from before Claude Code). */
   harness?: AgentHarnessName
   id: string
-  /** Easy's flow was cut off by ReelMakeEasy stopping (a restart, a shutdown or a crash), not by
+  /** Easy's flow was cut off by Storytake stopping (a restart, a shutdown or a crash), not by
    *  the user, before its video started: the chat offers "Pick up where you left off"
    *  (`POST /api/agent/sessions/:id/resume`). False once it picks up, or when it can't (the
    *  user stopped it, its video started, it failed). */
@@ -445,11 +445,11 @@ export interface AgentSession {
   resume?: AgentResumeAction
   status: AgentSessionStatus
   /** The user pressed Stop on Easy's flow: kept at once, so a restart before the flow has
-   *  ended doesn't take it for one ReelMakeEasy cut off (`interrupted`). */
+   *  ended doesn't take it for one Storytake cut off (`interrupted`). */
   stoppedByUser?: boolean
   threadId: null | string
   title: string
-  /** The ReelMakeEasy tools the Codex thread was started with; a thread missing tools the
+  /** The Storytake tools the Codex thread was started with; a thread missing tools the
    *  session now needs is replaced on the next start. */
   tools?: string[]
   /** Last persisted activity (ISO). Missing on sessions saved before it existed: use `createdAt`. */
@@ -521,8 +521,8 @@ export type AgentUiEvent = { id?: number } & (
   /** An edit tool rebuilt the project's video: the page re-reads it. */
   | { projectId: string; type: 'video_rendered' }
   | { projectId: string; type: 'video_started' }
-  /** `server`: ReelMakeEasy asked it itself (`askServerQuestion`, e.g. the "Make this loop?" card),
-   *  not the agent. It outlives the agent's turn: it stays open until ReelMakeEasy answers or
+  /** `server`: Storytake asked it itself (`askServerQuestion`, e.g. the "Make this loop?" card),
+   *  not the agent. It outlives the agent's turn: it stays open until Storytake answers or
    *  expires it. */
   | { questionId: string; questions: AgentQuestion[]; server?: true; type: 'question' }
   | { questionId: string; type: 'question_expired' }
@@ -531,7 +531,7 @@ export type AgentUiEvent = { id?: number } & (
   | { reason?: string; status: AgentSessionStatus; type: 'session' }
   | { steps: AgentPlanStep[]; type: 'plan' }
   | { styleId: string; styleName: string; thumbnailUrl?: string; type: 'style_chosen' }
-  /** A ReelMakeEasy-authored notice (not from Codex), e.g. a failed autonomous step. */
+  /** A Storytake-authored notice (not from Codex), e.g. a failed autonomous step. */
   | { text: string; type: 'notice' }
   /** `attachments`: files sent with the message (saved in the chat's `attachments/` folder). */
   | { attachments?: AgentAttachment[]; text: string; type: 'user_message' }
@@ -705,7 +705,7 @@ export function isRankingMode(mode: AgentMode | null | undefined): boolean {
   return !!mode && toolOfMode(mode) === 'ranking'
 }
 
-/** The start of the id of an Easy ranking's first card (ReelMakeEasy's own: what it's about). */
+/** The start of the id of an Easy ranking's first card (Storytake's own: what it's about). */
 export const RANKING_TOPIC_QUESTION_PREFIX = 'ranking-topic'
 
 /** Whether a question id is an Easy ranking's topic card. */

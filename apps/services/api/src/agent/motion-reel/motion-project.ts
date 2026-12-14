@@ -7,25 +7,25 @@ import {
   type BeatGrid,
   fitReel,
   type ReelFit,
-} from '@reelmakeeasy/common/motion-reel/beat-grid'
-import { decodeAudioMono, rmsBetween } from '@reelmakeeasy/common/motion-reel/decode-audio'
-import { analyseMusicEvents, renderMusicMap } from '@reelmakeeasy/common/motion-reel/music-events'
+} from '@storytake/common/motion-reel/beat-grid'
+import { decodeAudioMono, rmsBetween } from '@storytake/common/motion-reel/decode-audio'
+import { analyseMusicEvents, renderMusicMap } from '@storytake/common/motion-reel/music-events'
 import {
   buildReelJson,
   MOTION_MUSIC_ENGINE_INFO,
   type MotionMusicEngine,
   type MotionReelSetup,
   type ReelJson,
-} from '@reelmakeeasy/common/motion-reel/reel-config'
+} from '@storytake/common/motion-reel/reel-config'
 import {
   MOTION_REEL_FALLBACK_BPM,
   MOTION_REEL_TYPE_INFO,
-} from '@reelmakeeasy/common/motion-reel/reel-type'
+} from '@storytake/common/motion-reel/reel-type'
 import {
   VIDEO_DEFAULT_DETAIL,
   VIDEO_DETAIL_LABEL,
-} from '@reelmakeeasy/common/motion-reel/video-detail'
-import { presetPath } from '@reelmakeeasy/common/storage/presets'
+} from '@storytake/common/motion-reel/video-detail'
+import { presetPath } from '@storytake/common/storage/presets'
 import type { VideoDetail } from '@shared/types/api/agent'
 
 import { detailBrief } from '../video-detail'
@@ -62,14 +62,14 @@ export type ReelMusicSource = { bpm?: number; file: string; grid?: BeatGrid; tit
 export async function prepareReelProject(o: {
   music: null | ReelMusicSource
   /** Only the music changes (the agent composed a track): the links and the agent's files stay
-   *  as they are; only ReelMakeEasy's own source files are refreshed. */
+   *  as they are; only Storytake's own source files are refreshed. */
   musicOnly?: boolean
   setup: MotionReelSetup
   workspace: string
 }): Promise<PreparedReel> {
   const projectDir = path.join(o.workspace, REEL_DIR)
 
-  // ReelMakeEasy's own source files are refreshed every time, so a reel set up earlier gets the
+  // Storytake's own source files are refreshed every time, so a reel set up earlier gets the
   // current helpers when its music is re-made.
   copyTemplate(projectDir, o.musicOnly)
   if (!o.musicOnly) {
@@ -150,7 +150,7 @@ export async function prepareReelProject(o: {
 /** How the brief says the agent makes the music. */
 function makeWith(engine: MotionMusicEngine): string {
   if (engine === 'composer')
-    return 'composed by you with the reelmakeeasy-music-composer skill in `music/` (engine "composer")'
+    return 'composed by you with the storytake-music-composer skill in `music/` (engine "composer")'
   return `with ${MOTION_MUSIC_ENGINE_INFO[engine].label} (engine "${engine}")`
 }
 
@@ -200,7 +200,7 @@ export function renderBrief(
   ].join('\n')
 }
 
-/** The template's files ReelMakeEasy owns (the agent uses them, never edits them): refreshed on
+/** The template's files Storytake owns (the agent uses them, never edits them): refreshed on
  *  every prepare, also when only the music changes. */
 const OWNED_TEMPLATE_FILES = new Set(
   ['grid.ts', 'index.ts', 'kit.tsx', 'Root.tsx', 'transitions.tsx'].map((file) =>
@@ -210,7 +210,7 @@ const OWNED_TEMPLATE_FILES = new Set(
 
 /**
  * Copies the template in (its `*.template.json` under their real names); keeps the agent's
- * Reel.tsx and scenes. `ownedOnly`: copy only ReelMakeEasy's own source files (the clock, the kit,
+ * Reel.tsx and scenes. `ownedOnly`: copy only Storytake's own source files (the clock, the kit,
  * the transitions, the root), so a reel set up earlier gets the current helpers.
  */
 function copyTemplate(projectDir: string, ownedOnly = false): void {

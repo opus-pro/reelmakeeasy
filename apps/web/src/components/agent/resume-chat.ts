@@ -1,9 +1,9 @@
-import { splitRecommended } from '@reelmakeeasy/common/codex-agent/agent-storyboard'
-import type { TranscriptEntry } from '@reelmakeeasy/common/codex-agent/agent-transcript'
+import { splitRecommended } from '@storytake/common/codex-agent/agent-storyboard'
+import type { TranscriptEntry } from '@storytake/common/codex-agent/agent-transcript'
 import type { AgentAnswers, AgentMode, AgentQuestion, AgentSession } from '@shared/types/api/agent'
 
 /**
- * Whether the chat offers "Pick up where you left off": an Easy chat that ReelMakeEasy stopping
+ * Whether the chat offers "Pick up where you left off": an Easy chat that Storytake stopping
  * (a restart or a crash) cut off before its video started (the server's `interrupted`), while
  * its flow isn't running again. Once a video started, its own progress shows instead.
  */
@@ -44,7 +44,7 @@ export function expiredHintsFor(chat: {
 }
 
 /** What the chat says when picking up is refused: the API's plain reason when it gave one (409:
- *  nothing to pick up, or it already runs; 503: ReelMakeEasy is restarting), else to try again. */
+ *  nothing to pick up, or it already runs; 503: Storytake is restarting), else to try again. */
 export function resumeRefusedNotice(
   status: number | undefined,
   message: string | undefined,
@@ -54,10 +54,10 @@ export function resumeRefusedNotice(
 }
 
 /**
- * The agent's card a chat can still answer though it expired (ReelMakeEasy restarted, or the
+ * The agent's card a chat can still answer though it expired (Storytake restarted, or the
  * agent stopped, while it waited): the last card, when nothing was said after it. Answering it
  * sends the answer as a message, and the agent carries on from its saved conversation. Not
- * ReelMakeEasy's own cards, nor one with a secret question (a message would show the secret).
+ * Storytake's own cards, nor one with a secret question (a message would show the secret).
  */
 export function carryOnCardId(
   entries: readonly TranscriptEntry[],

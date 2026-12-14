@@ -49,7 +49,7 @@ export function engineCostTitle(engine: TtsEngine, status: TtsEngineStatus): str
       ? 'ElevenLabs bills your account per character.'
       : 'ElevenLabs voices run through fal (no ElevenLabs key needed), billed per character.'
   }
-  return `${ENGINE_LABELS[engine]} runs on fal, billed per character. Run \`pnpm reelmakeeasy setup\` to make it free on this computer.`
+  return `${ENGINE_LABELS[engine]} runs on fal, billed per character. Run \`pnpm storytake setup\` to make it free on this computer.`
 }
 
 /** The Standard clone row, from GET /api/voice-over/engines (undefined while it loads). */

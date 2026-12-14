@@ -1,5 +1,5 @@
 const start = jest.fn(async () => undefined)
-jest.mock('@reelmakeeasy/common/workflow/client', () => ({
+jest.mock('@storytake/common/workflow/client', () => ({
   createClient: async () => ({ workflow: { start } }),
 }))
 jest.mock('./long-take-workflow.util', () => ({
@@ -7,11 +7,11 @@ jest.mock('./long-take-workflow.util', () => ({
   resolveStoryModeTaskQueue: async () => 'story-mode',
 }))
 
-import { BGM_DEFAULT_VOLUME } from '@reelmakeeasy/common/long-take/bgm-volume'
+import { BGM_DEFAULT_VOLUME } from '@storytake/common/long-take/bgm-volume'
 
 import { LongTakeService } from './long-take.service'
 
-const USER = { email: 'you@reelmakeeasy.local', orgId: 'o', sub: 'u', userId: 'u' }
+const USER = { email: 'you@storytake.local', orgId: 'o', sub: 'u', userId: 'u' }
 
 function makeService(project: Record<string, unknown>) {
   const projectsService = {

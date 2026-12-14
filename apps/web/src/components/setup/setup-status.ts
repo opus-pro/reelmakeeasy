@@ -29,17 +29,17 @@ export interface SavePlan {
 }
 
 export const CHECK_FAILED =
-  "Couldn't check the setup. Make sure ReelMakeEasy is running, then try again."
-export const SAVE_FAILED = "Couldn't save. Make sure ReelMakeEasy is running, then try again."
+  "Couldn't check the setup. Make sure Storytake is running, then try again."
+export const SAVE_FAILED = "Couldn't save. Make sure Storytake is running, then try again."
 export const NO_VIDEO_KEY =
-  'Add FAL_KEY or GEMINI_API_KEY to .env, restart ReelMakeEasy, then Check again.'
+  'Add FAL_KEY or GEMINI_API_KEY to .env, restart Storytake, then Check again.'
 export const NO_WRITER =
   'Nothing can write and plan yet: sign in to Codex or Claude Code, or add GEMINI_API_KEY to .env.'
 /** The API answers Setup only for this computer (403 otherwise, e.g. through a proxy). */
 export const NOT_THIS_COMPUTER =
-  'Setup only works on the computer running ReelMakeEasy. On a server, set LLM_PROVIDER and GENERATION_PROVIDER in .env.'
+  'Setup only works on the computer running Storytake. On a server, set LLM_PROVIDER and GENERATION_PROVIDER in .env.'
 export const RESTART_HINT =
-  'Keys are read when ReelMakeEasy starts: after editing .env, restart it, then Check again.'
+  'Keys are read when Storytake starts: after editing .env, restart it, then Check again.'
 
 /** One line under each video maker on what it uses. */
 export const GENERATION_BLURB: Record<GenerationProvider, string> = {

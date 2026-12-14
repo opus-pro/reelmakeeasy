@@ -37,7 +37,7 @@ describe('typedCardAnswer', () => {
     )
   })
 
-  it("sends anything else to the agent while ReelMakeEasy's fixed card stays open, in a chat", () => {
+  it("sends anything else to the agent while Storytake's fixed card stays open, in a chat", () => {
     // Typing a question for the agent must not answer "Make it?" with "not made".
     expect(
       typedCardAnswer({ question: LOOP_CARD, server: true }, 'can you shorten line 3?', true),
@@ -63,7 +63,7 @@ describe('typedCardAnswer', () => {
 })
 
 describe('composerCard', () => {
-  it("says when ReelMakeEasy's fixed card is open in a chat, so typing can also message the agent", () => {
+  it("says when Storytake's fixed card is open in a chat, so typing can also message the agent", () => {
     expect(composerCard({ server: true }, LOOP_CARD, 'shorten line 3', true)).toEqual({
       answer: null,
       cardOrMessage: true,

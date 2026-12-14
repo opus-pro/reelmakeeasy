@@ -1,5 +1,5 @@
-import type { JsonValue, PrismaClient } from '@reelmakeeasy/api-db'
-import { getPrismaInstance } from '@reelmakeeasy/api-db'
+import type { JsonValue, PrismaClient } from '@storytake/api-db'
+import { getPrismaInstance } from '@storytake/api-db'
 
 export type { JsonValue, PrismaClient }
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { isStoreUri, storeUriToUrl } from '@reelmakeeasy/common/storage/address'
+import { isStoreUri, storeUriToUrl } from '@storytake/common/storage/address'
 import { Button, cn, Dialog, toast, Tooltip } from '@shared/ui'
 import { useAtomValue } from 'jotai'
 import { ChangeEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'

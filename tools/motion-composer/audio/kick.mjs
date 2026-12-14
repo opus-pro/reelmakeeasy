@@ -1,5 +1,5 @@
 // The kick check: no elastic ("rubber band") kick. Pure functions over the composed events, no audio.
-// ReelMakeEasy added this after the owner rejected the same kick twice: a sine sliding slowly from ~150 Hz to ~45 Hz
+// Storytake added this after the owner rejected the same kick twice: a sine sliding slowly from ~150 Hz to ~45 Hz
 // (pitchTau 0.03 s), a 0.3 s tail, and a harmonics layer that slides with it. That slow, audible pitch slide is the
 // rubber band. The owner approved one kick only, APPROVED_KICK below (the instrument's defaults are that kick), and
 // score.mjs FAILs (exit 3) when the score holds anything else that thumps and slides, whatever instrument plays it:
@@ -34,7 +34,7 @@ export const THUMP_SEMIS = 4;
 export const THUMP_REPEATS = 3;
 /** The logdrum's drop time default (s): as fast as the approved kick's drop, so a logdrum bass line is no rubber band. */
 export const LOGDRUM_DROP_TIME = 0.012;
-/** A voice named as a kick, whatever plays it (ReelMakeEasy reads these as the reel's kicks too). */
+/** A voice named as a kick, whatever plays it (Storytake reads these as the reel's kicks too). */
 export const KICK_NAME = /kick|^bd/i;
 const APPROVED_TEXT = "{ inst: 'kick', f0: 200, f1: 55, pitchTau: 0.008, decay: 0.1, click: 0.65, drive: 1.3, gain: 0.7 } with no harmonics";
 /** Hits (drum, fx and foley instruments) that pitchOf() models; the tonal ones (acid, pulse, vox) play lines. */

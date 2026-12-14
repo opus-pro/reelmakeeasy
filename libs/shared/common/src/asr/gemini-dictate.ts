@@ -11,7 +11,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-import { type GoogleInteraction, modelOutput, runGoogle } from '@reelmakeeasy/llm'
+import { type GoogleInteraction, modelOutput, runGoogle } from '@storytake/llm'
 
 import { runFfmpeg } from '../utils/cmdline'
 

@@ -7,7 +7,7 @@
  * for that authoritative signal on the next iteration.
  */
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 
 import { postToInternalApi } from './common'
 

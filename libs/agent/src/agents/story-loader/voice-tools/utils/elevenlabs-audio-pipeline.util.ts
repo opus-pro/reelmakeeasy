@@ -1,13 +1,13 @@
 import { writeFile } from 'node:fs/promises'
 
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { generateASRTranscription } from '@reelmakeeasy/common/asr/elevenlabs'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { generateASRTranscription } from '@storytake/common/asr/elevenlabs'
 import {
   CharacterAlignmentResponseModel,
   SpeechToTextChunkResponseModel,
-} from '@reelmakeeasy/common/elevenlabs/client'
-import { logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/elevenlabs/client'
+import { logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 
 import { removeAudioPausesInPlace } from './audio-pause-removal.util'
 import { normalizeAudioVolume, processWithLocalFile } from './common.util'

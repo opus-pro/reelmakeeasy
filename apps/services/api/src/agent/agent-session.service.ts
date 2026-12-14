@@ -6,12 +6,12 @@ import {
   chatTitleFrom,
   DEFAULT_CHAT_TITLE,
   isUnsetChatTitle,
-} from '@reelmakeeasy/common/codex-agent/agent-sessions'
-import { splitRecommended } from '@reelmakeeasy/common/codex-agent/agent-storyboard'
-import { REELMAKEEASY_MESSAGE_PREFIX } from '@reelmakeeasy/common/codex-agent/agent-transcript'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { dataDir } from '@reelmakeeasy/common/storage/file-store'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/codex-agent/agent-sessions'
+import { splitRecommended } from '@storytake/common/codex-agent/agent-storyboard'
+import { STORYTAKE_MESSAGE_PREFIX } from '@storytake/common/codex-agent/agent-transcript'
+import { Logger } from '@storytake/common/logger'
+import { dataDir } from '@storytake/common/storage/file-store'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import { Injectable, NotFoundException, OnModuleDestroy, Optional } from '@nestjs/common'
 import type {
   AgentAnswers,
@@ -79,10 +79,10 @@ export interface AutonomousRunner {
   start(sessionId: string): Promise<void>
 }
 
-/** Why a session stopped when ReelMakeEasy itself stopped it: a clean shutdown, or the next start
+/** Why a session stopped when Storytake itself stopped it: a clean shutdown, or the next start
  *  after a crash. */
-export const SHUTDOWN_REASON = 'ReelMakeEasy is shutting down'
-export const RESTARTED_REASON = 'ReelMakeEasy restarted'
+export const SHUTDOWN_REASON = 'Storytake is shutting down'
+export const RESTARTED_REASON = 'Storytake restarted'
 
 const defaultAutonomousRunner: AutonomousRunner = {
   start: () => Promise.reject(new Error('Autonomous mode is not available yet')),
@@ -104,7 +104,7 @@ export interface SessionDeps {
   /** The agent is about to show the user a question card (a Motion Reel then sends its phases
    *  and plan first). */
   onQuestion?: (sessionId: string) => void
-  /** Runs a ReelMakeEasy tool the agent called (`item/tool/call`); the text goes back to it. */
+  /** Runs a Storytake tool the agent called (`item/tool/call`); the text goes back to it. */
   onToolCall?: (sessionId: string, tool: string, args: unknown) => Promise<ToolCallResult>
   /** The agent's turn in a session ended, or the agent stopped (a Motion Reel then sends its
    *  phases again). */
@@ -123,7 +123,7 @@ export interface SpawnOptions {
   editing?: boolean
   harness: AgentHarnessName
   mode: AgentMode | undefined
-  /** The ReelMakeEasy tools the session declares (Claude takes them with every turn). */
+  /** The Storytake tools the session declares (Claude takes them with every turn). */
   tools: DynamicToolSpec[]
 }
 
@@ -171,7 +171,7 @@ interface PendingQuestion {
   secretIds: Set<string>
 }
 
-/** A question ReelMakeEasy itself asks (autonomous mode); Codex never sees it or its answer. */
+/** A question Storytake itself asks (autonomous mode); Codex never sees it or its answer. */
 interface ServerQuestion {
   questionIds: string[]
   reject: (error: Error) => void
@@ -234,7 +234,7 @@ export class PickTopicFirstError extends Error {
   }
 }
 
-/** A quiet turn or a server question ended because the user stopped the session (or ReelMakeEasy
+/** A quiet turn or a server question ended because the user stopped the session (or Storytake
  *  shut down), not because anything failed: whoever was waiting on it should stop quietly. */
 export class AgentFlowCancelledError extends Error {
   constructor(message = 'Stopped') {
@@ -287,11 +287,11 @@ export class NotResumableError extends Error {
   }
 }
 
-/** Thrown by `resumeFlow` while ReelMakeEasy shuts down: a flow picked up now would die with this
+/** Thrown by `resumeFlow` while Storytake shuts down: a flow picked up now would die with this
  *  process. The chat stays as it was, to pick up on the next start. */
 export class ShuttingDownError extends Error {
   constructor(readonly sessionId: string) {
-    super('ReelMakeEasy is restarting. Try again in a moment.')
+    super('Storytake is restarting. Try again in a moment.')
     this.name = 'ShuttingDownError'
   }
 }
@@ -325,7 +325,7 @@ const spawnLogger = new Logger('AgentCodexHome')
 const resumeFailedNotice = (who: string) =>
   `${who} could not resume the earlier conversation; started a new one.`
 const toolsAddedNotice = (who: string) =>
-  `${who} started a new conversation to gain ReelMakeEasy's video tools; it won't remember the earlier messages.`
+  `${who} started a new conversation to gain Storytake's video tools; it won't remember the earlier messages.`
 
 /** How the chat names its agent. */
 export function harnessLabel(harness: AgentHarnessName | undefined): 'Claude' | 'Codex' {
@@ -393,7 +393,7 @@ export class AgentSessionService implements OnModuleDestroy {
   private readonly logger = new Logger(AgentSessionService.name)
   /** Notes for a chat's agent (`notifyAgent`) that wait for its running turn to end. */
   private readonly notes = new Map<string, string[]>()
-  /** Open ReelMakeEasy-made questions, by session then question id. Kept apart from `Live`
+  /** Open Storytake-made questions, by session then question id. Kept apart from `Live`
    *  because they don't belong to a Codex turn or child: they stay open while no child runs
    *  (and through its idle stop), and expire only on Stop (`interrupt`) or shutdown. */
   private readonly serverQuestions = new Map<string, Map<string, ServerQuestion>>()
@@ -480,9 +480,9 @@ export class AgentSessionService implements OnModuleDestroy {
     this.emit(id, { answers: shown, questionId, type: 'question_answered' })
   }
 
-  /** Posts a ReelMakeEasy-made question card (the same `question` event Codex's questions use).
+  /** Posts a Storytake-made question card (the same `question` event Codex's questions use).
    *  Resolves with the trimmed answers once it is answered through `answerQuestion`; rejects with
-   *  `AgentFlowCancelledError` if the user stops the session (or ReelMakeEasy shuts down) first.
+   *  `AgentFlowCancelledError` if the user stops the session (or Storytake shuts down) first.
    *  Needs no running Codex, and Codex never sees the question or its answer. */
   async askServerQuestion(
     id: string,
@@ -571,7 +571,7 @@ export class AgentSessionService implements OnModuleDestroy {
       this.emit(id, { type: 'animation_setup_request' })
       return
     }
-    // Easy ranking with nothing to go on yet: ReelMakeEasy asks what it's about with its own
+    // Easy ranking with nothing to go on yet: Storytake asks what it's about with its own
     // card (topic ideas, or their own words), and the agent starts once it is answered.
     if (mode === 'ranking_easy' && !request?.trim() && !session.rankingId) {
       void this.askRankingTopic(id, harness)
@@ -677,27 +677,27 @@ export class AgentSessionService implements OnModuleDestroy {
     this.emit(id, event)
   }
 
-  /** Shows a picture ReelMakeEasy made in the chat (a Motion Reel's still); `file` must lie in
+  /** Shows a picture Storytake made in the chat (a Motion Reel's still); `file` must lie in
    *  the session's folder, which is where the chat's image route serves from. */
   emitImage(id: string, file: string): void {
     this.emit(id, {
-      itemId: `${REELMAKEEASY_MESSAGE_PREFIX}img-${this.store.nextEventId(id)}`,
+      itemId: `${STORYTAKE_MESSAGE_PREFIX}img-${this.store.nextEventId(id)}`,
       path: file,
       type: 'image',
     })
   }
 
-  /** Posts a ReelMakeEasy-authored assistant message (not from Codex). Its item id `ly-<n>` is
+  /** Posts a Storytake-authored assistant message (not from Codex). Its item id `ly-<n>` is
    *  the event's own id, so it is unique in the session and never collides with Codex's. */
   emitMessage(id: string, text: string): void {
     this.emit(id, {
-      itemId: `${REELMAKEEASY_MESSAGE_PREFIX}${this.store.nextEventId(id)}`,
+      itemId: `${STORYTAKE_MESSAGE_PREFIX}${this.store.nextEventId(id)}`,
       text,
       type: 'message',
     })
   }
 
-  /** Posts a ReelMakeEasy-authored notice, e.g. an autonomous step that failed. */
+  /** Posts a Storytake-authored notice, e.g. an autonomous step that failed. */
   emitNotice(id: string, text: string): void {
     this.emit(id, { text, type: 'notice' })
   }
@@ -727,7 +727,7 @@ export class AgentSessionService implements OnModuleDestroy {
     return this.store.eventsAfter(id, 0)
   }
 
-  /** Closes one open ReelMakeEasy-made question that a newer card replaces: the user sees it expire,
+  /** Closes one open Storytake-made question that a newer card replaces: the user sees it expire,
    *  and its asker's promise rejects (`QuestionReplacedError`). Nothing when it isn't open. */
   expireServerQuestion(id: string, questionId: string): void {
     const question = this.serverQuestions.get(id)?.get(questionId)
@@ -762,7 +762,7 @@ export class AgentSessionService implements OnModuleDestroy {
     return session
   }
 
-  /** Stops the running turn, if any, and expires every open ReelMakeEasy-made question, so a
+  /** Stops the running turn, if any, and expires every open Storytake-made question, so a
    *  autonomous flow waiting on one stops too. */
   async interrupt(id: string): Promise<void> {
     const live = this.live.get(id)
@@ -899,7 +899,7 @@ export class AgentSessionService implements OnModuleDestroy {
    * runner, detached, which carries on from its first unanswered card. Synchronous, so a second
    * call (a double click) finds the flow running: `FlowActiveError`. Throws `NotResumableError`,
    * with a plain message, for a chat with nothing to pick up (the user stopped it, its video
-   * started, Free chat), `ShuttingDownError` while ReelMakeEasy shuts down (nothing is claimed, so
+   * started, Free chat), `ShuttingDownError` while Storytake shuts down (nothing is claimed, so
    * the next start offers it again), and `NotFoundException` for a deleted one.
    */
   resumeFlow(id: string): void {
@@ -1258,7 +1258,7 @@ export class AgentSessionService implements OnModuleDestroy {
       const event = mapCodexNotification(msg)
       if (!event) return
       if (live.quiet && (event.type === 'message' || event.type === 'text_delta')) {
-        // A quiet turn's answer is for ReelMakeEasy, not the chat (often raw JSON).
+        // A quiet turn's answer is for Storytake, not the chat (often raw JSON).
         if (event.type === 'message') live.quiet.text = event.text
         return
       }
@@ -1310,7 +1310,7 @@ export class AgentSessionService implements OnModuleDestroy {
     })
   }
 
-  /** A ReelMakeEasy tool call from Codex, answered with the tool's text. An error is still an
+  /** A Storytake tool call from Codex, answered with the tool's text. An error is still an
    *  answer: the turn goes on and Codex can tell the user what happened. */
   private async callTool(id: string, live: Live, params: unknown): Promise<unknown> {
     if (this.live.get(id) !== live) throw new Error('Session is not running')
@@ -1325,7 +1325,7 @@ export class AgentSessionService implements OnModuleDestroy {
     return { contentItems: [{ text: result.text, type: 'inputText' }], success: result.success }
   }
 
-  /** Closes one of ReelMakeEasy's open cards, if it is open: its asker stops waiting (with
+  /** Closes one of Storytake's open cards, if it is open: its asker stops waiting (with
    *  `error`) and the chat shows it expired. */
   private closeServerQuestion(id: string, questionId: string, error: Error): void {
     const question = this.serverQuestions.get(id)?.get(questionId)
@@ -1387,7 +1387,7 @@ export class AgentSessionService implements OnModuleDestroy {
     }
   }
 
-  /** Closes every open ReelMakeEasy-made question of the session: its asker gets
+  /** Closes every open Storytake-made question of the session: its asker gets
    *  `AgentFlowCancelledError`, the user sees it expire. */
   /** At a `shutdown`, an Easy ranking's topic card stays shown for the next start to re-arm (its
    *  asker still stops waiting), and the others expire without counting as activity. */
@@ -1402,14 +1402,14 @@ export class AgentSessionService implements OnModuleDestroy {
     }
   }
 
-  /** An Easy chat an earlier ReelMakeEasy stopped mid-flow, before it kept the `interrupted` mark:
-   *  marked now when its chat shows ReelMakeEasy cut it off (not the user, a failure or a finished
+  /** An Easy chat an earlier Storytake stopped mid-flow, before it kept the `interrupted` mark:
+   *  marked now when its chat shows Storytake cut it off (not the user, a failure or a finished
    *  video); the answer is kept either way, so each chat is read once. */
   private markEarlierCutOff(session: AgentSession): void {
     const { editing, id, interrupted, mode, projectId, status } = session
     if (interrupted !== undefined || mode !== 'autonomous' || editing || projectId) return
     if (status !== 'stopped') return
-    const cut = !session.stoppedByUser && cutOffByReelMakeEasy(this.store.eventsAfter(id, 0))
+    const cut = !session.stoppedByUser && cutOffByStorytake(this.store.eventsAfter(id, 0))
     this.store.update(id, { interrupted: cut }, { touch: false })
   }
 
@@ -1421,7 +1421,7 @@ export class AgentSessionService implements OnModuleDestroy {
   }
 
   /**
-   * After a restart, an idle chat's open ReelMakeEasy cards: they lived in memory, so they can't
+   * After a restart, an idle chat's open Storytake cards: they lived in memory, so they can't
    * be answered and expire. An Easy ranking still waiting on what it's about keeps its topic
    * card (asked again: re-armed if the chat still shows it, else a new one). None of it is
    * activity.
@@ -1589,10 +1589,10 @@ export class AgentSessionService implements OnModuleDestroy {
         return null
       })
       await client.request('initialize', {
-        // ReelMakeEasy's tools (make_video, regenerate_clip, render_video) are dynamic tools,
+        // Storytake's tools (make_video, regenerate_clip, render_video) are dynamic tools,
         // an experimental part of the app-server API.
         capabilities: { experimentalApi: true },
-        clientInfo: { name: 'reelmakeeasy', title: 'ReelMakeEasy', version: '1' },
+        clientInfo: { name: 'storytake', title: 'Storytake', version: '1' },
       })
       client.notify('initialized')
       const session = this.getSession(id)
@@ -1683,7 +1683,7 @@ export class AgentSessionService implements OnModuleDestroy {
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
 
-/** The cards ReelMakeEasy asked (`server`) that a session's events leave open: never answered,
+/** The cards Storytake asked (`server`) that a session's events leave open: never answered,
  *  never expired. */
 function openServerQuestionIds(events: AgentUiEvent[]): string[] {
   const open = new Set<string>()
@@ -1721,7 +1721,7 @@ function questionsOf(events: AgentUiEvent[], questionId: string): AgentQuestion[
 
 /**
  * An Easy ranking's topic that may never have reached the agent: the topic card was answered,
- * but no turn has completed and no ranking was made (ReelMakeEasy stopped, or the agent failed
+ * but no turn has completed and no ranking was made (Storytake stopped, or the agent failed
  * to start, in between). A turn that only started doesn't count: a Claude turn says it started
  * before its query runs, and can fail before the agent ever saw the message.
  */
@@ -1749,7 +1749,7 @@ function waitingOnTopic(session: AgentSession, events: AgentUiEvent[]): boolean 
 }
 
 /** An Easy chat whose flow runs, hasn't started its video and wasn't stopped by the user:
- *  ReelMakeEasy stopping now cuts it off, and it can pick up where it left off. */
+ *  Storytake stopping now cuts it off, and it can pick up where it left off. */
 function easyFlowUnderWay(session: AgentSession): boolean {
   return (
     session.mode === 'autonomous' &&
@@ -1760,9 +1760,9 @@ function easyFlowUnderWay(session: AgentSession): boolean {
   )
 }
 
-/** The chat shows its flow was cut off by ReelMakeEasy stopping (its last stop was a shutdown or a
+/** The chat shows its flow was cut off by Storytake stopping (its last stop was a shutdown or a
  *  restart), and never by the user or by its video starting. */
-function cutOffByReelMakeEasy(events: AgentUiEvent[]): boolean {
+function cutOffByStorytake(events: AgentUiEvent[]): boolean {
   if (events.some((e) => e.type === 'flow_cancelled' || e.type === 'video_started')) return false
   const stop = events.findLast((e) => e.type === 'session' && e.status === 'stopped')
   const reason = stop?.type === 'session' ? stop.reason : undefined

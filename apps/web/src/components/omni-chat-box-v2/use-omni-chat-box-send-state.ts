@@ -2,7 +2,7 @@ import type { Attachment } from '@shared/types/assets/attachment'
 import { useMemo } from 'react'
 
 import { getSubmitDisabledReason } from './submit-disabled-reason'
-import { isStoreUri } from '@reelmakeeasy/common/storage/address'
+import { isStoreUri } from '@storytake/common/storage/address'
 
 export function useSendState({
   activeStoryModeAudioAttachment,

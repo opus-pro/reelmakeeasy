@@ -1,7 +1,7 @@
 import {
   EXPANDED_STORY_MODE_LIMITS,
   type StoryModeUserLimits,
-} from '@reelmakeeasy/common/story-mode/user-limits'
+} from '@storytake/common/story-mode/user-limits'
 
 import {
   buildModeConfirmationContextPayload,

@@ -7,7 +7,7 @@
  * persists inline and holds no timer. A concurrent BACKGROUND sync loop owns
  * persistence + the auto-continue/auto-lock deadline timer (see sync-loop.ts).
  *
- * Imports stay light: EVERY import from `@reelmakeeasy/uip-planner-runtime` is
+ * Imports stay light: EVERY import from `@storytake/uip-planner-runtime` is
  * `import type` ONLY. The idle-timeout constant is mirrored locally rather than
  * value-imported. The heavy foldSession projection lives in activities; the
  * workflow only passes `events` + `currentArtifacts` through.
@@ -19,10 +19,10 @@
 import {
   API_INBOX_WORKFLOW_PROTOCOL_SINCE,
   supportsWorkflowProtocolFeature,
-} from '@reelmakeeasy/common/uip/protocol-version'
-import { BRAND_REVIEW_READY_MESSAGE } from '@reelmakeeasy/common/uip-runtime-messages'
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-context'
-import type { PlannerPhase, UipSessionWorkflowParams } from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/common/uip/protocol-version'
+import { BRAND_REVIEW_READY_MESSAGE } from '@storytake/common/uip-runtime-messages'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-context'
+import type { PlannerPhase, UipSessionWorkflowParams } from '@storytake/uip-planner-runtime'
 import {
   CancellationScope,
   condition,
@@ -30,7 +30,7 @@ import {
   getExternalWorkflowHandle,
   isCancellation,
   workflowInfo,
-} from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/workflow-engine/workflow'
 
 import type { PlannerStepFn } from './activity-proxies'
 import {
@@ -102,7 +102,7 @@ import { runPlannerTurn } from './workflow-planner-turn'
 /**
  * Idle timeout (3h). Mirrored from V1 `SHORTENED_SESSION_IDLE_TIMEOUT_MS`
  * (libs/uip-planner-runtime/src/workflow-types.ts). Defined locally so this
- * workflow file never value-imports `@reelmakeeasy/uip-planner-runtime`. V2
+ * workflow file never value-imports `@storytake/uip-planner-runtime`. V2
  * always uses 3h.
  */
 const SHORTENED_SESSION_IDLE_TIMEOUT_MS = 3 * 60 * 60 * 1000

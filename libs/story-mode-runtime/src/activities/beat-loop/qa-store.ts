@@ -14,10 +14,10 @@ import {
   type BeatLoopClipQa,
   type BeatLoopQaCheck,
   compareBeatLoopTakes,
-} from '@reelmakeeasy/common/long-take/beat-loop-qa'
-import { isMissingObjectError } from '@reelmakeeasy/common/storage/missing'
-import { type GenerationProvider, modelRegistry } from '@reelmakeeasy/llm/registry'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+} from '@storytake/common/long-take/beat-loop-qa'
+import { isMissingObjectError } from '@storytake/common/storage/missing'
+import { type GenerationProvider, modelRegistry } from '@storytake/llm/registry'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 
 import type { LongTakeTransitionVideoItem } from '../../workflows/long-take/transition-types'
 import { formatError, formatLogFields, logger, withLongTakeContext } from '../long-take/common'

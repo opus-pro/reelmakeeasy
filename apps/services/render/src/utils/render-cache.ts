@@ -2,11 +2,11 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { logger } from '@reelmakeeasy/common/logger'
-import type { RenderPlan } from '@reelmakeeasy/common/types/render-plan-struct'
-import { isDev, isStg } from '@reelmakeeasy/common/utils/env'
-import { uploadToStore } from '@reelmakeeasy/common/storage/stored-files'
-import { stableStringify } from '@reelmakeeasy/common/utils/stable-json'
+import { logger } from '@storytake/common/logger'
+import type { RenderPlan } from '@storytake/common/types/render-plan-struct'
+import { isDev, isStg } from '@storytake/common/utils/env'
+import { uploadToStore } from '@storytake/common/storage/stored-files'
+import { stableStringify } from '@storytake/common/utils/stable-json'
 
 // --- Constants ---
 

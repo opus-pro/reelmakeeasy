@@ -4,7 +4,7 @@ import {
   CAMERA_STYLE_OPTIONS,
   type CameraStyle,
   sanitizeCameraStyle,
-} from '@reelmakeeasy/common/long-take/camera-craft'
+} from '@storytake/common/long-take/camera-craft'
 import { Button, cn, Popover, Tooltip } from '@shared/ui'
 import { useAtom } from 'jotai'
 import React, { useState } from 'react'

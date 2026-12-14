@@ -1,7 +1,7 @@
-import { wrapActivitiesWithContext } from '@reelmakeeasy/common/agent-v2/util/activity-context-wrapper'
-import * as articleExtractionActivities from '@reelmakeeasy/story-mode-runtime/activities/article-extraction'
-import * as brandExtractionActivities from '@reelmakeeasy/story-mode-runtime/activities/brand-extraction'
-import { TASK_QUEUES } from '@reelmakeeasy/story-mode-runtime/constants'
+import { wrapActivitiesWithContext } from '@storytake/common/agent-v2/util/activity-context-wrapper'
+import * as articleExtractionActivities from '@storytake/story-mode-runtime/activities/article-extraction'
+import * as brandExtractionActivities from '@storytake/story-mode-runtime/activities/brand-extraction'
+import { TASK_QUEUES } from '@storytake/story-mode-runtime/constants'
 
 // Brand extraction worker config. Co-located with the rest of story-mode
 // workers. Tight activity concurrency cap bounds Chromium memory -- crawls

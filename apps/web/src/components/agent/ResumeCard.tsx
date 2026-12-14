@@ -7,7 +7,7 @@ import { useRef, useState } from 'react'
 import { Spinner } from './Spinner'
 
 export const RESUME_LINE =
-  'ReelMakeEasy restarted before your video was made. Your answers are saved.'
+  'Storytake restarted before your video was made. Your answers are saved.'
 export const RESUME_BUTTON = 'Pick up where you left off'
 
 /**
@@ -23,13 +23,13 @@ export function resumeWords(action: AgentResumeAction | undefined): {
     const price = action.costUsd === undefined ? '' : `: about $${action.costUsd.toFixed(2)}`
     return {
       button: 'Make it now',
-      line: `Your loop wasn't started before ReelMakeEasy stopped. Picking up makes it now${price}.`,
+      line: `Your loop wasn't started before Storytake stopped. Picking up makes it now${price}.`,
     }
   }
   if (action?.kind === 'start_video') {
     return {
       button: 'Start the video',
-      line: "Your video wasn't started before ReelMakeEasy stopped. Picking up starts it now.",
+      line: "Your video wasn't started before Storytake stopped. Picking up starts it now.",
     }
   }
   return { button: RESUME_BUTTON, line: RESUME_LINE }

@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import { setCurrentLlmProvider } from '@reelmakeeasy/llm'
+import { JobContext } from '@storytake/common/job-context'
+import { setCurrentLlmProvider } from '@storytake/llm'
 
 import { buildClassificationAudioAnalysis } from './classification-audio-summary'
 

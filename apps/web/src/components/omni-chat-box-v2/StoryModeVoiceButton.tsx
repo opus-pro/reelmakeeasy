@@ -1,6 +1,6 @@
 'use client'
 
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import { Button, cn, toast, Tooltip } from '@shared/ui'
 import { useQueryClient } from '@tanstack/react-query'
 import React, { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'

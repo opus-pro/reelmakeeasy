@@ -1,5 +1,5 @@
-import type { TextQualityAnalysis } from '@reelmakeeasy/story-mode-judges'
-import { analyzeTextQuality, extractMiddleFrame } from '@reelmakeeasy/story-mode-judges'
+import type { TextQualityAnalysis } from '@storytake/story-mode-judges'
+import { analyzeTextQuality, extractMiddleFrame } from '@storytake/story-mode-judges'
 
 import type {
   LongTakeKeyframeItem,

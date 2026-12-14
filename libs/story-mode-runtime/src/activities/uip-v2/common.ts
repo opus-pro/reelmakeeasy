@@ -1,5 +1,5 @@
-import { X_REELMAKEEASY_REQ_CTX } from '@reelmakeeasy/common/constant/headers'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+import { X_STORYTAKE_REQ_CTX } from '@storytake/common/constant/headers'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 
 const INTERNAL_POST_TIMEOUT_MS = 10_000
 const UIP_INTERNAL_API_PREFIX = '/api/uip-sessions/internal'
@@ -53,7 +53,7 @@ export async function postToInternalApi(
       body: stringified ? String(payload) : JSON.stringify(payload),
       headers: {
         'Content-Type': 'application/json',
-        ...(reqCtxHeader && { [X_REELMAKEEASY_REQ_CTX]: reqCtxHeader }),
+        ...(reqCtxHeader && { [X_STORYTAKE_REQ_CTX]: reqCtxHeader }),
       },
       method: 'POST',
       signal: controller.signal,

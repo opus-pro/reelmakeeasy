@@ -224,7 +224,7 @@ describe('motionSetupViewFromStored', () => {
       reelSec: 15,
       styleId: 'product-ui-launch',
       styleLabel: 'Product UI Launch',
-      subject: 'ReelMakeEasy',
+      subject: 'Storytake',
     } as unknown as AgentMotionSetupView
     const view = motionSetupViewFromStored(saved)
     expect(view).toMatchObject({ type: 'launch', typeLabel: 'Product launch' })

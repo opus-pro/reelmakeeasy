@@ -14,10 +14,10 @@ import {
   NARRATION_WORDS,
   NO_TEXT_LINE,
   STAMP_MAX_CHARS,
-} from '@reelmakeeasy/common/long-take/beat-loop-craft'
+} from '@storytake/common/long-take/beat-loop-craft'
 import type { BeatLoopLength } from '@shared/types/api/agent'
 
-export const BEAT_LOOP_SKILL_NAME = 'reelmakeeasy-beat-loop'
+export const BEAT_LOOP_SKILL_NAME = 'storytake-beat-loop'
 
 /** The "Make this loop?" card's buttons, named the same in the card, the skill, the chat brief
  *  and the tool (an agent left to guess sent the user to a "Confirm" button that isn't there). */
@@ -60,7 +60,7 @@ function listOf(items: readonly string[]): string {
 
 // ---------- the skill, section by section ----------
 
-const DESCRIPTION = `Write a loop short for ReelMakeEasy, a looping vertical video (${BEAT_LOOP_LENGTHS[0]}–${lastOf(BEAT_LOOP_LENGTHS)} s) of 4-second AI clips that each run a 1-2-3-4 attention beat (hit, hit, freeze, fast cut), with narration, word-level captions, fact stamps and no music, then start it with make_beat_loop. Use for fun facts, explainers, product moments, or any short that needs a visual stimulus every 2–3 seconds and should replay seamlessly.`
+const DESCRIPTION = `Write a loop short for Storytake, a looping vertical video (${BEAT_LOOP_LENGTHS[0]}–${lastOf(BEAT_LOOP_LENGTHS)} s) of 4-second AI clips that each run a 1-2-3-4 attention beat (hit, hit, freeze, fast cut), with narration, word-level captions, fact stamps and no music, then start it with make_beat_loop. Use for fun facts, explainers, product moments, or any short that needs a visual stimulus every 2–3 seconds and should replay seamlessly.`
 
 const INTRO = `# Beat-Loop Shorts
 
@@ -82,7 +82,7 @@ The viewer gets a fresh stimulus every 2–3 seconds: hit at 0s, cut at 3s, new 
 
 This recipe was developed and measured on MiniMax Hailuo H3 (first+last-frame mode).
 It should transfer to any image-to-video model that takes a first frame, a last frame
-and a text prompt. In ReelMakeEasy you write the storyboard and ReelMakeEasy does the rest:
+and a text prompt. In Storytake you write the storyboard and Storytake does the rest:
 rendering the clips in order (§5), the edit (§8) and QA with re-rolls (§9) aren't
 repeated here. "How to make one here", at the end, says what to do.
 `
@@ -168,9 +168,9 @@ ${BEAT_CLIP_TEMPLATE_H3}
 \`\`\`
 
 Request parameters:
-- \`first_frame\` = clip 1: f0. Clips 2…N: **the actual last frame of the previous rendered clip** (ReelMakeEasy does this).
+- \`first_frame\` = clip 1: f0. Clips 2…N: **the actual last frame of the previous rendered clip** (Storytake does this).
 - \`last_frame\` = f(k), the next scene's opening keyframe.
-- \`duration\` = 4s. Use the model's native mid resolution (ReelMakeEasy does this). Turn off any prompt rewriting or expansion.
+- \`duration\` = 4s. Use the model's native mid resolution (Storytake does this). Turn off any prompt rewriting or expansion.
 
 ### Writing HIT, FREEZE and CUT
 
@@ -220,7 +220,7 @@ it exact.
   next one, never past its own clip.
 - A loop starts in the Punch caption style: big white capitals, with one highlighted
   word per caption (the longest non-filler word), lit for the whole caption.
-- ReelMakeEasy draws the captions the same way as every other video's. The user picks their
+- Storytake draws the captions the same way as every other video's. The user picks their
   style, highlight colour, height and size in the app; you never set them.
 - Each clip has two texts: \`narration\` (what's spoken) and \`caption\` (what's shown,
   e.g. "2560 BC").
@@ -306,13 +306,13 @@ const HOW_TO_LENGTHS = listOf(
 
 const HOW_TO_SECTION = `## How to make one here
 
-You write the storyboard. ReelMakeEasy makes the voice, the keyframes and the clips (in order,
+You write the storyboard. Storytake makes the voice, the keyframes and the clips (in order,
 each from the last frame of the one before), checks every clip and re-rolls a failed one,
 then times the captions, adds the stamps and mixes the sound.
 
 1. **Settle the idea and the length** with the user: ${HOW_TO_LENGTHS} seconds.
    Check every fact and keep the sources.
-2. **Write the storyboard JSON** (§10). ReelMakeEasy checks it and lists every problem at once:
+2. **Write the storyboard JSON** (§10). Storytake checks it and lists every problem at once:
    - \`duration_s\` is ${listOf(BEAT_LOOP_LENGTHS.map(String))}, with one clip per
      ${BEAT_CLIP_SECONDS} seconds and as many keyframes, or one more ending with
      \`{"id": "fN", "same_as": "f0"}\`.
@@ -326,14 +326,14 @@ then times the captions, adds the stamps and mixes the sound.
      warns about a line that likely won't fit.
    - \`stamp\` is at most ${STAMP_MAX_CHARS} characters, or null; \`sources\` says where the facts
      come from. \`accent\` is optional: a colour like \`#FFE500\` that suits the topic.
-     ReelMakeEasy offers it to the user only as a suggestion for the captions' highlight colour;
+     Storytake offers it to the user only as a suggestion for the captions' highlight colour;
      it is never applied on its own.
-   - Keyframe prompts describe the shot only: ReelMakeEasy adds the style-reference
+   - Keyframe prompts describe the shot only: Storytake adds the style-reference
      instruction, the no-text line and the STYLE to each.
-   - \`style\` is optional. Leave it out and the user picks a look in ReelMakeEasy's style
+   - \`style\` is optional. Leave it out and the user picks a look in Storytake's style
      picker; set it (a preset above, or your own) and a card shows the user the cost,
      with a "${MAKE_LOOP_LABEL}" button.
-   - When Gemini makes the videos, ReelMakeEasy rewrites each clip prompt in Gemini's own
+   - When Gemini makes the videos, Storytake rewrites each clip prompt in Gemini's own
      wording and swaps the explainer collage's "newsprint" for blank paper: printed
      paper made it draw letters. In a style of your own, keep paper, screens and signs
      blank.
@@ -343,11 +343,11 @@ then times the captions, adds the stamps and mixes the sound.
    Never mention this skill, its rules or why you ask, and use no file paths or links.
 4. **Call make_beat_loop** with the title and the storyboard JSON as one string, and
    \`voice\` when the user picked one (otherwise a free voice on this computer is used
-   when one is installed). ReelMakeEasy says every line in that voice first: a line too long
+   when one is installed). Storytake says every line in that voice first: a line too long
    for its clip even at ${BEAT_MAX_SPEEDUP}x comes back with how long it took, the speed it would
    need and what to aim for ("about 8 short words, no quotes or colons"). If it lists
    problems, fix them all and call it again. Its reply has the estimated cost and the
-   voice (tell the user when it isn't free). ReelMakeEasy then shows the user a card with the
+   voice (tell the user when it isn't free). Storytake then shows the user a card with the
    length and the cost: **${MAKE_LOOP_LABEL}** or **${KEEP_LOOP_LABEL}** (or its style picker, when the
    storyboard has no \`style\`). Nothing is spent on clips until the user clicks
    "${MAKE_LOOP_LABEL}" there (or picks a style): call the button by that name, and say in one line
@@ -357,12 +357,12 @@ The loop plays in the chat when it's done. Never call make_beat_loop to try some
 `
 
 /**
- * The `reelmakeeasy-beat-loop` skill: the owner's beat-loop recipe (sections 1-4, 6, 7 and 10
- * with the style presets), plus how to make a loop short in ReelMakeEasy. The numbers, camera
+ * The `storytake-beat-loop` skill: the owner's beat-loop recipe (sections 1-4, 6, 7 and 10
+ * with the style presets), plus how to make a loop short in Storytake. The numbers, camera
  * commands, clip template and presets come from `beat-loop-craft`, the same constants the
  * storyboard check and the clip prompts use, so the skill can't promise what the server
  * refuses. Written into agent mode's Codex home and Claude plugin at every session start;
- * `skills/reelmakeeasy-beat-loop/SKILL.md` is the checked-in copy.
+ * `skills/storytake-beat-loop/SKILL.md` is the checked-in copy.
  */
 export function renderBeatLoopSkill(): string {
   return [

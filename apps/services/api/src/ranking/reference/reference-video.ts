@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { decodeAudioMono, SOUND_ANALYSIS_RATE } from '@reelmakeeasy/common/audio/decode-audio'
+import { decodeAudioMono, SOUND_ANALYSIS_RATE } from '@storytake/common/audio/decode-audio'
 import {
   describeSound,
   detectOnsets,
@@ -11,8 +11,8 @@ import {
   type LibraryPrint,
   matchSound,
   spectrogram,
-} from '@reelmakeeasy/common/audio/sound-analysis'
-import { dataDir } from '@reelmakeeasy/common/storage/file-store'
+} from '@storytake/common/audio/sound-analysis'
+import { dataDir } from '@storytake/common/storage/file-store'
 
 /** How much of a reference is read: a Short is under a minute; three covers a long one. */
 export const REFERENCE_MAX_SEC = 180

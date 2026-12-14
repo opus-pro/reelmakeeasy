@@ -1,4 +1,4 @@
-import { DEFAULT_VOICE_ID } from '@reelmakeeasy/common/tts/preset-voices'
+import { DEFAULT_VOICE_ID } from '@storytake/common/tts/preset-voices'
 
 interface ViaFalInput {
   languageCode?: string
@@ -21,11 +21,11 @@ jest.mock('@shared/db-access-layer', () => ({
     getQwen3Speaker: async () => null,
   }),
 }))
-jest.mock('@reelmakeeasy/common/tts/elevenlabs-fal', () => ({
+jest.mock('@storytake/common/tts/elevenlabs-fal', () => ({
   elevenLabsFalModelName: () => 'eleven-v3-fal',
   generateElevenLabsViaFal: (input: ViaFalInput) => mockViaFal(input),
 }))
-jest.mock('@reelmakeeasy/common/tts/qwen3-voice', () => ({ qwen3VoiceReference: () => ({}) }))
+jest.mock('@storytake/common/tts/qwen3-voice', () => ({ qwen3VoiceReference: () => ({}) }))
 jest.mock('./elevenlabs-audio-pipeline.util', () => ({
   generateTTSAudio: (text: string, voiceId: string, modelId: string, languageCode?: string) =>
     mockDirect(text, voiceId, modelId, languageCode),

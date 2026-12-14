@@ -2,9 +2,9 @@ import path from 'node:path'
 
 import { MotionDesignerMessages } from '@agent-lib/agents/storyboard/types'
 import { extractVideoFrame } from '@agent-lib/agents/video-crew/utils/extract-video-frame'
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   isStoreUri,
   storeUriToUrl,
@@ -12,9 +12,9 @@ import {
   uploadToStore,
   workspaceUri,
   workspaceUrl,
-} from '@reelmakeeasy/common/storage/stored-files'
-import { getProjectPath } from '@reelmakeeasy/common/utils/getProjectRoot'
-import { getNodeLocalScratchRoot } from '@reelmakeeasy/common/utils/path.util'
+} from '@storytake/common/storage/stored-files'
+import { getProjectPath } from '@storytake/common/utils/getProjectRoot'
+import { getNodeLocalScratchRoot } from '@storytake/common/utils/path.util'
 import {
   MotionSetting,
   RawStoryboardShot,

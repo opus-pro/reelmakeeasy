@@ -1,8 +1,8 @@
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { SpeechToTextChunkResponseModel } from '@reelmakeeasy/common/elevenlabs/client'
-import { logger } from '@reelmakeeasy/common/logger'
-import { optimizeScriptForSpeech } from '@reelmakeeasy/common/tts/minimax-text'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { SpeechToTextChunkResponseModel } from '@storytake/common/elevenlabs/client'
+import { logger } from '@storytake/common/logger'
+import { optimizeScriptForSpeech } from '@storytake/common/tts/minimax-text'
+import { ensureError } from '@storytake/common/utils/error-handler'
 
 import {
   countWords,

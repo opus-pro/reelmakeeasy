@@ -2,22 +2,22 @@ import { createHash } from 'node:crypto'
 import * as path from 'node:path'
 
 import { BadRequestException } from '@nestjs/common'
-import { projectPathResolver } from '@reelmakeeasy/common/agent-v2/util/project-path-resolver'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { projectPathResolver } from '@storytake/common/agent-v2/util/project-path-resolver'
+import { createSubLogger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   copyStoredFile,
   isStoreUri,
   parseStoreUri,
   storeUri,
-} from '@reelmakeeasy/common/storage/stored-files'
+} from '@storytake/common/storage/stored-files'
 
 import { rasterizeForLlm, shouldRasterizeForLlm } from '../util/rasterize-upload-for-llm'
 import { sanitizeUploadFileName } from '../util/sanitize-upload-file-name'
 
 import type { UploadFileDescriptorDto } from './uip.dto'
 import { recordUrlMapping } from './uip-response-helpers'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 
 const logger = createSubLogger('uip-service')
 

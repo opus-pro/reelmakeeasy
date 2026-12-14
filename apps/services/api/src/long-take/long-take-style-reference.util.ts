@@ -1,11 +1,11 @@
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
 import {
   LONG_TAKE_STYLE_REFERENCE_DIR,
   LONG_TAKE_STYLE_REFERENCE_PATH,
   type LongTakeStyleReference,
-} from '@reelmakeeasy/common/long-take/style-reference'
-import { parseStoreUri } from '@reelmakeeasy/common/storage/address'
-import { copyStoredFile } from '@reelmakeeasy/common/storage/stored-files'
+} from '@storytake/common/long-take/style-reference'
+import { parseStoreUri } from '@storytake/common/storage/address'
+import { copyStoredFile } from '@storytake/common/storage/stored-files'
 
 type SavedStyleLookup = {
   userSavedStyle: {

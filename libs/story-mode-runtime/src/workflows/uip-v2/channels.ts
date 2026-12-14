@@ -2,32 +2,32 @@
  * UIP V2 typed signal/query channels (Phase 3).
  *
  * `defineSignal` / `defineQuery` wrap the canonical wire-name strings (from
- * `@reelmakeeasy/common/workflow/uip-v2-signal-names`) into typed workflow channels.
+ * `@storytake/common/workflow/uip-v2-signal-names`) into typed workflow channels.
  * Both the session workflow (signal-handlers.ts / workflow.ts) and the
  * tool-runner child (uip-v2-tool-runner/workflow.ts) import these, so the
  * channel definitions live in one module to avoid a circular import between the
  * two workflow files.
  *
  * Runs in workflow code, kept light:
- *   - The only value import is `@reelmakeeasy/workflow-engine/workflow`
+ *   - The only value import is `@storytake/workflow-engine/workflow`
  *     (defineSignal/defineQuery, which is the point) and the pure name-constant
  *     module.
  *   - Every payload type comes in via `import type` ONLY -- no
- *     `@reelmakeeasy/uip-planner-runtime` value import is dragged in.
+ *     `@storytake/uip-planner-runtime` value import is dragged in.
  */
 
 import {
   UIP_INBOUND_SIGNALS,
   UIPV2_QUERIES,
   UIPV2_TOOL_SIGNALS,
-} from '@reelmakeeasy/common/workflow/uip-v2-signal-names'
+} from '@storytake/common/workflow/uip-v2-signal-names'
 // Brand payloads already canonical in the shared kernel (type-only).
 import type {
   BrandBankEditSignalPayload,
   BrandBriefSubmitSignalPayload,
   ConfirmBrandReviewSignalPayload,
-} from '@reelmakeeasy/uip-planner-runtime'
-import { defineQuery, defineSignal } from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/uip-planner-runtime'
+import { defineQuery, defineSignal } from '@storytake/workflow-engine/workflow'
 
 import type {
   BrandExtractionFailedSignalPayload,

@@ -6,15 +6,15 @@
 // workflow start, so a doomed run is rejected
 // with a 400 instead.
 
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import { PHOTO_PASSTHROUGH_IMAGE_MODEL } from '@reelmakeeasy/common/long-take/photo-passthrough-constants'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import { PHOTO_PASSTHROUGH_IMAGE_MODEL } from '@storytake/common/long-take/photo-passthrough-constants'
 import {
   deriveTransitionSlots,
   findOversizeTransitionSlots,
   getMaxRecoverableSlotSeconds,
   type TransitionSlotShot,
-} from '@reelmakeeasy/common/long-take/transition-slot-feasibility'
-import { getMaxSupportedVideoDurationSeconds } from '@reelmakeeasy/common/video-models/registry'
+} from '@storytake/common/long-take/transition-slot-feasibility'
+import { getMaxSupportedVideoDurationSeconds } from '@storytake/common/video-models/registry'
 import { BadRequestException } from '@nestjs/common'
 
 import { LONG_TAKE_KEYFRAMES_PATH, LONG_TAKE_SHOT_PLAN_PATH } from './long-take-paths'

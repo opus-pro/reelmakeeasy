@@ -1,6 +1,6 @@
 'use client'
 
-import { AVATAR_STYLE_LABEL } from '@reelmakeeasy/common/animation/looks'
+import { AVATAR_STYLE_LABEL } from '@storytake/common/animation/looks'
 import type { AgentAvatar, AgentSession } from '@shared/types/api/agent'
 import { Button, Dialog } from '@shared/ui'
 import { useEffect, useRef, useState } from 'react'

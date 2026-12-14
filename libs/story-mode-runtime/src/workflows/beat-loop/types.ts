@@ -1,4 +1,4 @@
-import type { LongTakeAdmissionTier } from '@reelmakeeasy/common/long-take/types'
+import type { LongTakeAdmissionTier } from '@storytake/common/long-take/types'
 import type { BeatLoopStoryboard } from '@shared/types/api/agent'
 
 import type { BeatLoopFallback } from '../../activities/beat-loop'

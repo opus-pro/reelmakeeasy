@@ -1,4 +1,4 @@
-import { STYLE_REFERENCE_INSTRUCTION } from '@reelmakeeasy/common/long-take/style-reference'
+import { STYLE_REFERENCE_INSTRUCTION } from '@storytake/common/long-take/style-reference'
 
 import type { LongTakeAnchorMeta } from './anchor-meta'
 import { buildLongTakeKeyframeShotInputs } from './keyframes-prompt-helpers'

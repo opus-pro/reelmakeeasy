@@ -4,8 +4,8 @@ import os from 'node:os'
 import path from 'node:path'
 
 const generateVideo = jest.fn()
-jest.mock('@reelmakeeasy/llm', () => {
-  const actual = jest.requireActual('@reelmakeeasy/llm')
+jest.mock('@storytake/llm', () => {
+  const actual = jest.requireActual('@storytake/llm')
   return { ...actual, LLM: { ...actual.LLM, generateVideo: (o: unknown) => generateVideo(o) } }
 })
 const recordGenerationCall = jest.fn(async (_input: unknown) => undefined)
@@ -29,7 +29,7 @@ jest.mock('../long-take/storage', () => ({
   }),
 }))
 
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 
 import {
   BEAT_LOOP_REROLL,

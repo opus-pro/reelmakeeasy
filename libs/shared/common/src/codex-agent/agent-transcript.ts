@@ -32,7 +32,7 @@ export type Transcript = {
   /** A Motion Reel's plan (`reel/plan.md`, the last one a `motion_tasks` event sent); null until
    *  there is one, and in chats from before the plan was sent. */
   motionPlan: AgentMotionPlan | null
-  /** A Motion Reel's phases (the last `motion_tasks` event); null until ReelMakeEasy sends them. */
+  /** A Motion Reel's phases (the last `motion_tasks` event); null until Storytake sends them. */
   motionTasks: AgentMotionTask[] | null
   /** The latest `turn/plan/updated` steps; cleared when the user sends a message. */
   plan: AgentPlanStep[] | null
@@ -48,7 +48,7 @@ export type TranscriptEntry =
       id: string
       kind: 'question'
       questions: AgentQuestion[]
-      /** ReelMakeEasy's own card (`askServerQuestion`): the agent's turn ending leaves it open. */
+      /** Storytake's own card (`askServerQuestion`): the agent's turn ending leaves it open. */
       server?: true
       state: 'answered' | 'expired' | 'open'
     }
@@ -92,7 +92,7 @@ export type TranscriptEntry =
 export type LocalNotice = { noticeId: string; text: string; type: 'local_notice' }
 
 /** The server refused an answer because the card is no longer open there (409), e.g. a card
- *  ReelMakeEasy asked before it restarted: the card expires here too. Never changes `lastEventId`. */
+ *  Storytake asked before it restarted: the card expires here too. Never changes `lastEventId`. */
 export type LocalQuestionExpired = { questionId: string; type: 'local_question_expired' }
 
 export type TranscriptAction = AgentUiEvent | LocalNotice | LocalQuestionExpired
@@ -128,8 +128,8 @@ const clearActivity = (state: Transcript, id: string) =>
   state.activity?.id === id ? null : state.activity
 
 /** Moves still-`open` question cards to `expired` (answered cards are untouched). A turn end
- *  or an agent stop (`keepServer`) leaves ReelMakeEasy's own cards open: their answer route doesn't
- *  depend on the agent's turn or process, and ReelMakeEasy expires them itself (`question_expired`)
+ *  or an agent stop (`keepServer`) leaves Storytake's own cards open: their answer route doesn't
+ *  depend on the agent's turn or process, and Storytake expires them itself (`question_expired`)
  *  when they go (Stop, a deleted chat, a shutdown, a restart). */
 const expireOpen = (entries: TranscriptEntry[], keepServer = false): TranscriptEntry[] =>
   entries.map((e) =>
@@ -154,7 +154,7 @@ const expireOpenStyle = (entries: TranscriptEntry[]): TranscriptEntry[] =>
   entries.map((e) => (e.kind === 'style' && e.state === 'open' ? { ...e, state: 'expired' } : e))
 
 /** Settles the entries a turn end or a session stop cut off, so nothing spins forever:
- *  open questions expire (but `keepServerQuestions` leaves ReelMakeEasy's own cards open), and
+ *  open questions expire (but `keepServerQuestions` leaves Storytake's own cards open), and
  *  in-flight images, commands and tools fail. An in-flight thinking entry
  *  completes, or goes away if it never got any text (as a completed empty one does).
  *  Finished entries are untouched. */
@@ -215,10 +215,10 @@ const handleCommand = (
 /** The notice a cancelled autonomous flow leaves in the transcript. */
 export const FLOW_CANCELLED_NOTICE = 'Autonomous mode stopped.'
 
-/** Item ids of assistant messages ReelMakeEasy posts itself (not Codex): `ly-<event id>`. */
-export const REELMAKEEASY_MESSAGE_PREFIX = 'ly-'
+/** Item ids of assistant messages Storytake posts itself (not Codex): `ly-<event id>`. */
+export const STORYTAKE_MESSAGE_PREFIX = 'ly-'
 
-/** The message ReelMakeEasy posts right after a video starts. The chat shows it only while that
+/** The message Storytake posts right after a video starts. The chat shows it only while that
  *  video is being made: once it is done, a line saying it is ready takes its place (for a loop,
  *  naming any clip its checks still flag); once its run failed, the failure does. */
 export const VIDEO_STARTED_MESSAGE =
@@ -355,7 +355,7 @@ const handleSession = (
   // A stop always shows; other session events only when they say something
   // (e.g. "could not resume the earlier conversation").
   const stopped = event.status === 'stopped'
-  // `idle` ends a ReelMakeEasy-run working phase (e.g. autonomous mode writing the script and
+  // `idle` ends a Storytake-run working phase (e.g. autonomous mode writing the script and
   // starting the video) that has no Codex turn of its own to end it.
   const idle = event.status === 'idle'
   const text = event.reason ?? (stopped ? 'The agent stopped' : undefined)
@@ -365,7 +365,7 @@ const handleSession = (
   return {
     ...next,
     activity: stopped || idle ? null : state.activity,
-    // The agent's cards go with it; ReelMakeEasy's own stay until it expires them (an agent that
+    // The agent's cards go with it; Storytake's own stay until it expires them (an agent that
     // exited mid-turn leaves the loop card it waits on answerable).
     entries: stopped ? expireOpenStyle(settleInFlight(entries, true)) : entries,
     motionTasks: stopped ? settleMotionTasks(state.motionTasks) : state.motionTasks,
@@ -490,7 +490,7 @@ const handleTurn = (state: Transcript, next: Transcript, event: EventOf<'turn'>)
   const entries = event.error
     ? [...state.entries, { id: noticeId(state, event), kind: 'notice' as const, text: event.error }]
     : state.entries
-  // The agent's turn is over, not ReelMakeEasy's cards: those stay open for their answer.
+  // The agent's turn is over, not Storytake's cards: those stay open for their answer.
   return { ...next, activity: null, entries: settleInFlight(entries, true), working: false }
 }
 

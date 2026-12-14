@@ -1,6 +1,6 @@
-import { getFailureClass } from '@reelmakeeasy/common/utils/failure-class'
-import { isProviderHealthFailure, ProviderError } from '@reelmakeeasy/common/utils/provider-error'
-import { GoogleApiError, googleHttpError, inlineParts } from '@reelmakeeasy/llm'
+import { getFailureClass } from '@storytake/common/utils/failure-class'
+import { isProviderHealthFailure, ProviderError } from '@storytake/common/utils/provider-error'
+import { GoogleApiError, googleHttpError, inlineParts } from '@storytake/llm'
 
 import { isImageSensitiveError, isSensitivePromptError } from './long-take/common'
 import { recoverTransitionVideoGenerationFailure } from './long-take-generation-record'

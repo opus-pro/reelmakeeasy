@@ -6,15 +6,15 @@ import {
   generateVoiceClonePreview,
   isolateVoiceFromAudio,
 } from '@agent-lib/agents/story-loader/voice-tools/utils/elevenlabs.util'
-import { PrismaClientKnownRequestError } from '@reelmakeeasy/api-db'
-import { NEEDS_ELEVENLABS_KEY } from '@reelmakeeasy/common/elevenlabs/key'
-import { logger } from '@reelmakeeasy/common/logger'
-import { textToSpeech as falMinimaxTextToSpeech } from '@reelmakeeasy/common/tts/fal-minimax'
-import { cloneVoice as falCloneVoice } from '@reelmakeeasy/common/tts/fal-minimax-clone'
-import type { TTSResult } from '@reelmakeeasy/common/tts/minimax-text'
-import { qwen3ReferenceAudioPath } from '@reelmakeeasy/common/tts/qwen3-voice'
-import { currentVoiceContext, qwen3CloneStatus } from '@reelmakeeasy/common/tts/voice-engines'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { PrismaClientKnownRequestError } from '@storytake/api-db'
+import { NEEDS_ELEVENLABS_KEY } from '@storytake/common/elevenlabs/key'
+import { logger } from '@storytake/common/logger'
+import { textToSpeech as falMinimaxTextToSpeech } from '@storytake/common/tts/fal-minimax'
+import { cloneVoice as falCloneVoice } from '@storytake/common/tts/fal-minimax-clone'
+import type { TTSResult } from '@storytake/common/tts/minimax-text'
+import { qwen3ReferenceAudioPath } from '@storytake/common/tts/qwen3-voice'
+import { currentVoiceContext, qwen3CloneStatus } from '@storytake/common/tts/voice-engines'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   copyStoredFile,
   deleteStoredFile,
@@ -22,8 +22,8 @@ import {
   storedFileExists,
   storeUri,
   uploadBufferToStore,
-} from '@reelmakeeasy/common/storage/stored-files'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+} from '@storytake/common/storage/stored-files'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import {
   BadRequestException,
   ConflictException,

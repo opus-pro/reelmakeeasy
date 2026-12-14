@@ -16,7 +16,7 @@ local voice server (local_tts.py) serves it next to the voices:
          ("year—but" is two words; a lone "—" is none).
 
 "audio" is a base64 16-bit PCM WAV, best at 16 kHz mono. English only, like
-the rest of ReelMakeEasy.
+the rest of Storytake.
 
 The models, per backend (hardware.json "asr" holds the memory each needs):
 
@@ -509,9 +509,9 @@ class SpeechToText:
         if not self.profile.get("ok"):
             out["reason"] = self.profile["reason"]
         elif not self.enabled:
-            out["reason"] = "not installed: run `pnpm reelmakeeasy setup`"
+            out["reason"] = "not installed: run `pnpm storytake setup`"
         elif missing:
-            out["reason"] = f"{', '.join(missing)} not downloaded: run `pnpm reelmakeeasy setup`"
+            out["reason"] = f"{', '.join(missing)} not downloaded: run `pnpm storytake setup`"
         return out
 
     # --- transcribe ---

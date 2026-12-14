@@ -1,7 +1,7 @@
 // The editor export on the real in-process engine, its render faked: what the user was looking
 // at (the caption toggle and the caption look) reaches the render.
-import { Client } from '@reelmakeeasy/workflow-engine/client'
-import { configureEngine, registerWorker } from '@reelmakeeasy/workflow-engine/worker'
+import { Client } from '@storytake/workflow-engine/client'
+import { configureEngine, registerWorker } from '@storytake/workflow-engine/worker'
 
 import { LongTakeEditRenderWorkflow } from './edit-render-workflow'
 import type { LongTakeEditRenderWorkflowParams } from './types'

@@ -4,7 +4,7 @@ import path from 'node:path'
 import { buildAppServerArgs, codexHome, scrubCodexEnv } from './codex-config'
 
 describe('codex config', () => {
-  it('buildAppServerArgs returns the exact ReelMakeEasy argv, web search disabled by default', () => {
+  it('buildAppServerArgs returns the exact Storytake argv, web search disabled by default', () => {
     const argv = [
       'app-server',
       '--disable',
@@ -83,7 +83,7 @@ describe('codex config', () => {
       PATH: '/bin',
     }
 
-    it("removes ReelMakeEasy's secrets and other *_API_KEY vars, keeping the rest", () => {
+    it("removes Storytake's secrets and other *_API_KEY vars, keeping the rest", () => {
       expect(scrubCodexEnv(env)).toEqual({
         CODEX_HOME: '/c',
         HOME: '/home/u',
@@ -93,7 +93,7 @@ describe('codex config', () => {
       })
     })
 
-    it('keeps env vars named in the keep option, but never the ReelMakeEasy ones', () => {
+    it('keeps env vars named in the keep option, but never the Storytake ones', () => {
       const scrubbed = scrubCodexEnv(env, { keep: ['ANTHROPIC_API_KEY', 'GEMINI_API_KEY'] })
       expect(scrubbed.ANTHROPIC_API_KEY).toBe('a')
       expect(scrubbed.GEMINI_API_KEY).toBeUndefined()

@@ -1,4 +1,4 @@
-import { DEFAULT_VOICE_ID } from '@reelmakeeasy/common/tts/preset-voices'
+import { DEFAULT_VOICE_ID } from '@storytake/common/tts/preset-voices'
 
 interface ViaFalInput {
   speed?: number
@@ -17,12 +17,12 @@ jest.mock('@agent-lib/agents/story-loader/voice-tools/utils/provider-tts.util', 
   resolveTtsModel: jest.fn(),
   resolveVoiceRoute: async (voiceId: string) => ({ provider: 'elevenlabs', voiceId }),
 }))
-jest.mock('@reelmakeeasy/common/tts/elevenlabs-fal', () => ({
+jest.mock('@storytake/common/tts/elevenlabs-fal', () => ({
   elevenLabsFalModelName: () => 'eleven-v3-fal',
   generateElevenLabsViaFal: (input: ViaFalInput) => mockViaFal(input),
   isElevenLabsFalModel: (name: string) => name === 'eleven-v3-fal',
 }))
-jest.mock('@reelmakeeasy/common/tts/local-tts', () => ({ localTtsHealth: async () => null }))
+jest.mock('@storytake/common/tts/local-tts', () => ({ localTtsHealth: async () => null }))
 jest.mock('../prisma/prisma.service', () => ({ PrismaService: class {} }))
 jest.mock('../util/audio-duration', () => ({ getAudioDurationSecondsFromBuffer: async () => 1.5 }))
 

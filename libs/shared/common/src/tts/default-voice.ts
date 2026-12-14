@@ -7,7 +7,7 @@
  * its clip), so its default is a free voice on this computer when one is
  * installed: never a paid voice in its place.
  */
-import { currentGenerationProvider } from '@reelmakeeasy/llm/registry'
+import { currentGenerationProvider } from '@storytake/llm/registry'
 
 import { GEMINI_DEFAULT_VOICE_ID } from './gemini-voices'
 import { localTtsHealth } from './local-tts'

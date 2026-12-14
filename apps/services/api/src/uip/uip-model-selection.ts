@@ -1,4 +1,4 @@
-import { parseModelSelectorAnalyticsTier } from '@reelmakeeasy/common/model-config/model-selector-analytics-tier'
+import { parseModelSelectorAnalyticsTier } from '@storytake/common/model-config/model-selector-analytics-tier'
 import { BadRequestException, ConflictException } from '@nestjs/common'
 
 import type { UipService } from './uip.service'

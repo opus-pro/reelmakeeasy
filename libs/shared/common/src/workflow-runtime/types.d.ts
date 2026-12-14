@@ -1,5 +1,5 @@
 import { TraceInfo } from '@shared/types/api/req-ctx'
-import { Sinks } from '@reelmakeeasy/workflow-engine/workflow'
+import { Sinks } from '@storytake/workflow-engine/workflow'
 
 export interface WorkflowSinks extends Sinks {
   tracer: WorkflowTracer

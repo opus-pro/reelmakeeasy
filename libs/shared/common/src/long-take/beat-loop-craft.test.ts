@@ -4,7 +4,7 @@ import {
   resetGenerationProviderForTesting,
   resetModelRegistryForTesting,
   setGenerationProvider,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 
 import {
   BEAT_LINE_SECONDS,

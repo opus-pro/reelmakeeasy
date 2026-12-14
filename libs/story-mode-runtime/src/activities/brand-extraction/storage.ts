@@ -18,7 +18,7 @@
  *   projects/{projectId}/brand-extract/{runId}/assets/screenshots/<file>
  */
 
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
 
 export function brandExtractionRunPrefix(runId: string): string {
   return `brand-extract/${runId}`

@@ -1,9 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { Logger } from '@reelmakeeasy/common/logger'
-import { MOTION_MAX_RENDERS, MOTION_TASKS } from '@reelmakeeasy/common/motion-reel/motion-tasks'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { Logger } from '@storytake/common/logger'
+import { MOTION_MAX_RENDERS, MOTION_TASKS } from '@storytake/common/motion-reel/motion-tasks'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   type AgentMotionPlan,
   type AgentMotionSetupView,

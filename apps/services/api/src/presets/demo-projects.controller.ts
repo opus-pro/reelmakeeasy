@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 
-import { presetPackUrl, presetPath } from '@reelmakeeasy/common/storage/presets'
+import { presetPackUrl, presetPath } from '@storytake/common/storage/presets'
 import {
   BadRequestException,
   Controller,

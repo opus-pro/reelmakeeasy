@@ -1,4 +1,4 @@
-# MongoDB for ReelMakeEasy, as a single-node replica set (which Prisma needs).
+# MongoDB for Storytake, as a single-node replica set (which Prisma needs).
 #   docker compose up -d
 # then set in .env:
 #   DATABASE_URL=mongodb://127.0.0.1:27017/reelmakeeasy?replicaSet=rs0&directConnection=true

@@ -1,4 +1,4 @@
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
 
 import { AssetDescriptionsArtifact, Spec } from './types'
 

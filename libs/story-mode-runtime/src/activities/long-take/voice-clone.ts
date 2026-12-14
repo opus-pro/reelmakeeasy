@@ -1,5 +1,5 @@
-import { isRetiredVoiceId } from '@reelmakeeasy/common/tts/legacy-voices'
-import { isPresetVoiceId } from '@reelmakeeasy/common/tts/preset-voices'
+import { isRetiredVoiceId } from '@storytake/common/tts/legacy-voices'
+import { isPresetVoiceId } from '@storytake/common/tts/preset-voices'
 import { getUserVoiceCloneDataService } from '@shared/db-access-layer'
 
 import { formatError, formatLogFields, logger } from './common'

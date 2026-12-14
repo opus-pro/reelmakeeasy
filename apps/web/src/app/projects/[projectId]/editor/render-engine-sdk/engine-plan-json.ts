@@ -1,7 +1,7 @@
 /**
  * The editor engine (AVEditorEngine.wasm) knows a caption preset only by its own built-in
  * scheme, `opus://preset/<name>`: given any other address it draws the words without the
- * preset, so the highlighted word and the Explainer look are lost in the preview. ReelMakeEasy names
+ * preset, so the highlighted word and the Explainer look are lost in the preview. Storytake names
  * caption presets `caption-preset://<name>` everywhere else (the FFmpeg render reads that), so
  * the plan and its diffs are turned back into the engine's scheme only as they are handed to it.
  */

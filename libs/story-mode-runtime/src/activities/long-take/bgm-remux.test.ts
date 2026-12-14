@@ -21,7 +21,7 @@ jest.mock('./common', () => ({
   withLongTakeContext: (_context: unknown, fn: () => unknown) => fn(),
 }))
 const uploads: string[] = []
-jest.mock('@reelmakeeasy/common/storage/stored-files', () => ({
+jest.mock('@storytake/common/storage/stored-files', () => ({
   downloadStoredFile: async (_uri: string, localPath: string) => {
     await fs.promises.writeFile(localPath, 'bed')
   },
@@ -38,11 +38,11 @@ jest.mock('@reelmakeeasy/common/storage/stored-files', () => ({
     uploads.push(localPath)
   },
 }))
-jest.mock('@reelmakeeasy/common/long-take/validate-delivered-video', () => ({
+jest.mock('@storytake/common/long-take/validate-delivered-video', () => ({
   assertDeliveredVideoPlayable: async () => undefined,
 }))
 let loop: unknown
-jest.mock('@reelmakeeasy/common/long-take/beat-loop-delivery', () => ({
+jest.mock('@storytake/common/long-take/beat-loop-delivery', () => ({
   BEAT_LOOP_CONCAT_PATH: 'long_take/beat_loop_clips.mp4',
   readBeatLoopRenderSpec: async () => loop,
 }))
@@ -51,8 +51,8 @@ const masterBeatLoopSound = jest.fn(async (input: { outputPath: string }) => ({
   bedToVoiceGainDb: 4.2,
   result: {},
 }))
-jest.mock('@reelmakeeasy/common/long-take/beat-loop-music', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/long-take/beat-loop-music'),
+jest.mock('@storytake/common/long-take/beat-loop-music', () => ({
+  ...jest.requireActual('@storytake/common/long-take/beat-loop-music'),
   masterBeatLoopSound: (input: { outputPath: string }) => masterBeatLoopSound(input),
 }))
 const remuxBgmVariant = jest.fn(async (input: { outputBaseName: string; workDir: string }) => ({
@@ -60,12 +60,12 @@ const remuxBgmVariant = jest.fn(async (input: { outputBaseName: string; workDir:
   gainDb: -10,
   outputPath: `${input.workDir}/${input.outputBaseName}.mp4`,
 }))
-jest.mock('@reelmakeeasy/common/long-take/bgm-remux', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/long-take/bgm-remux'),
+jest.mock('@storytake/common/long-take/bgm-remux', () => ({
+  ...jest.requireActual('@storytake/common/long-take/bgm-remux'),
   remuxBgmVariant: (input: { outputBaseName: string; workDir: string }) => remuxBgmVariant(input),
 }))
 const pushChunks = jest.fn(async (_input: unknown) => ({ success: true }))
-jest.mock('@reelmakeeasy/common/agent-v2/util/push-chunks', () => ({
+jest.mock('@storytake/common/agent-v2/util/push-chunks', () => ({
   pushChunks: (input: unknown) => pushChunks(input),
 }))
 const BED = 'store://projects/p1/bgm/bed-1.mp3'
@@ -73,7 +73,7 @@ jest.mock('@shared/db-access-layer', () => ({
   getProjectDataService: () => ({ getProject: async () => ({ bgmBedUri: BED, id: 'p1' }) }),
 }))
 
-import { resolveBgmDuckDbForVolume } from '@reelmakeeasy/common/long-take/bgm-volume'
+import { resolveBgmDuckDbForVolume } from '@storytake/common/long-take/bgm-volume'
 
 import { remuxLongTakeBgm } from './bgm-remux'
 

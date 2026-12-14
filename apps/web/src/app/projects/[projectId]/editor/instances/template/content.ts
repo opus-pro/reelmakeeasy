@@ -1,4 +1,4 @@
-import { Area, TemplateAssetContent } from '@reelmakeeasy/common/types/video-script'
+import { Area, TemplateAssetContent } from '@storytake/common/types/video-script'
 
 import { ContentDel } from '../common'
 

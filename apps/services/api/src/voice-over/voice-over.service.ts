@@ -8,34 +8,34 @@ import {
   resolveTtsModel,
   resolveVoiceRoute,
 } from '@agent-lib/agents/story-loader/voice-tools/utils/provider-tts.util'
-import { elevenLabsTtsModelId } from '@reelmakeeasy/common/asr/elevenlabs'
-import { ElevenLabsClient } from '@reelmakeeasy/common/elevenlabs/client'
-import { elevenLabsApiKey, NEEDS_ELEVENLABS_KEY } from '@reelmakeeasy/common/elevenlabs/key'
-import { logger } from '@reelmakeeasy/common/logger'
-import { presetPath, presetUrl } from '@reelmakeeasy/common/storage/presets'
-import { defaultVoiceId } from '@reelmakeeasy/common/tts/default-voice'
+import { elevenLabsTtsModelId } from '@storytake/common/asr/elevenlabs'
+import { ElevenLabsClient } from '@storytake/common/elevenlabs/client'
+import { elevenLabsApiKey, NEEDS_ELEVENLABS_KEY } from '@storytake/common/elevenlabs/key'
+import { logger } from '@storytake/common/logger'
+import { presetPath, presetUrl } from '@storytake/common/storage/presets'
+import { defaultVoiceId } from '@storytake/common/tts/default-voice'
 import {
   elevenLabsFalModelName,
   generateElevenLabsViaFal,
   isElevenLabsFalModel,
-} from '@reelmakeeasy/common/tts/elevenlabs-fal'
+} from '@storytake/common/tts/elevenlabs-fal'
 import {
   falMinimaxModelName,
   falMinimaxTtsEndpoint,
   textToSpeech as falMinimaxTextToSpeech,
-} from '@reelmakeeasy/common/tts/fal-minimax'
-import { resolveLanguageBoostFromScriptLanguage } from '@reelmakeeasy/common/tts/language-config'
-import { isRetiredVoiceId } from '@reelmakeeasy/common/tts/legacy-voices'
-import { localTtsHealth } from '@reelmakeeasy/common/tts/local-tts'
+} from '@storytake/common/tts/fal-minimax'
+import { resolveLanguageBoostFromScriptLanguage } from '@storytake/common/tts/language-config'
+import { isRetiredVoiceId } from '@storytake/common/tts/legacy-voices'
+import { localTtsHealth } from '@storytake/common/tts/local-tts'
 import {
   type LanguageBoost,
   type TTSModel as MiniMaxTTSModel,
-} from '@reelmakeeasy/common/tts/minimax-text'
+} from '@storytake/common/tts/minimax-text'
 import {
   DEFAULT_VOICE_ID,
   falElevenLabsVoice,
   isPresetVoiceId,
-} from '@reelmakeeasy/common/tts/preset-voices'
+} from '@storytake/common/tts/preset-voices'
 import {
   currentVoiceContext,
   geminiVoicesUsable,
@@ -44,10 +44,10 @@ import {
   presetEngine,
   qwen3CloneStatus,
   shownVoiceEngines,
-} from '@reelmakeeasy/common/tts/voice-engines'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { unwrapMidSentenceLineBreaks } from '@reelmakeeasy/common/utils/tts-sanitize'
-import { currentGenerationProvider } from '@reelmakeeasy/llm/registry'
+} from '@storytake/common/tts/voice-engines'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { unwrapMidSentenceLineBreaks } from '@storytake/common/utils/tts-sanitize'
+import { currentGenerationProvider } from '@storytake/llm/registry'
 import { BadRequestException, Injectable } from '@nestjs/common'
 import { TtsEnginesResponse, VoiceOverOptionsResponse } from '@shared/types/api/voice-over'
 

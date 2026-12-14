@@ -1,4 +1,4 @@
-import { resetGenerationProviderForTesting, setGenerationProvider } from '@reelmakeeasy/llm/registry'
+import { resetGenerationProviderForTesting, setGenerationProvider } from '@storytake/llm/registry'
 
 import { generateTTSAudio, resolveTtsModel, resolveVoiceRoute } from './provider-tts.util'
 
@@ -14,17 +14,17 @@ jest.mock('@shared/db-access-layer', () => ({
     getProviderByVoiceId: (...args: unknown[]) => mockGetProviderByVoiceId(...args),
   }),
 }))
-jest.mock('@reelmakeeasy/common/tts/gemini-tts', () => ({
+jest.mock('@storytake/common/tts/gemini-tts', () => ({
   geminiTextToSpeech: (...args: unknown[]) => mockGeminiTextToSpeech(...args),
   geminiTtsModelName: () => 'gemini-tts',
 }))
-jest.mock('@reelmakeeasy/common/tts/local-tts', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/tts/local-tts'),
+jest.mock('@storytake/common/tts/local-tts', () => ({
+  ...jest.requireActual('@storytake/common/tts/local-tts'),
   localTtsSupports: (...args: unknown[]) => mockLocalTtsSupports(...args),
 }))
 // Phase 2's Eleven v3 on fal. The model name is mocked so a missing guard shows up as a call
 // to fal, not as the registry error that `tts.elevenlabs: null` would throw on google.
-jest.mock('@reelmakeeasy/common/tts/elevenlabs-fal', () => ({
+jest.mock('@storytake/common/tts/elevenlabs-fal', () => ({
   elevenLabsFalModelName: () => 'eleven-v3-fal',
   generateElevenLabsViaFal: (...args: unknown[]) => mockViaFal(...args),
 }))

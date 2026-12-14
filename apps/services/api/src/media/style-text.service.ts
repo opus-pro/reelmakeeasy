@@ -1,7 +1,7 @@
-import { Content } from '@reelmakeeasy/common/llm/clients/client'
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { Content } from '@storytake/common/llm/clients/client'
+import { completion } from '@storytake/common/llm/completion'
+import { Logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import { BadRequestException, Injectable } from '@nestjs/common'
 import { z } from 'zod'
 

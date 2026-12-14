@@ -19,7 +19,7 @@ describe('ResumeCard', () => {
     )
     expect(
       screen.getByText(
-        "Your loop wasn't started before ReelMakeEasy stopped. Picking up makes it now: about $1.20.",
+        "Your loop wasn't started before Storytake stopped. Picking up makes it now: about $1.20.",
       ),
     ).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Make it now' })).toBeTruthy()
@@ -30,7 +30,7 @@ describe('ResumeCard', () => {
     render(<ResumeCard action={{ kind: 'start_video' }} onResume={jest.fn(async () => true)} />)
     expect(
       screen.getByText(
-        "Your video wasn't started before ReelMakeEasy stopped. Picking up starts it now.",
+        "Your video wasn't started before Storytake stopped. Picking up starts it now.",
       ),
     ).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Start the video' })).toBeTruthy()
@@ -59,20 +59,20 @@ describe('resumeWords', () => {
     expect(resumeWords({ kind: 'carry_on' })).toEqual(plain)
     expect(resumeWords(undefined)).toEqual(plain)
     expect(RESUME_LINE).toBe(
-      'ReelMakeEasy restarted before your video was made. Your answers are saved.',
+      'Storytake restarted before your video was made. Your answers are saved.',
     )
   })
 
   it('a loop whose card can no longer say its price still says it makes it now', () => {
     expect(resumeWords({ kind: 'make_loop' })).toEqual({
       button: 'Make it now',
-      line: "Your loop wasn't started before ReelMakeEasy stopped. Picking up makes it now.",
+      line: "Your loop wasn't started before Storytake stopped. Picking up makes it now.",
     })
   })
 
   it('names the price as the card did, to the cent', () => {
     expect(resumeWords({ costUsd: 3, kind: 'make_loop' }).line).toBe(
-      "Your loop wasn't started before ReelMakeEasy stopped. Picking up makes it now: about $3.00.",
+      "Your loop wasn't started before Storytake stopped. Picking up makes it now: about $3.00.",
     )
   })
 })

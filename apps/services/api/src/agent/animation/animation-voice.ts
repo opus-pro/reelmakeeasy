@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { captionWords, normalizedWord } from '@reelmakeeasy/common/asr/align-text'
+import { captionWords, normalizedWord } from '@storytake/common/asr/align-text'
 
 import { run } from '../motion-reel/motion-runtime'
 

@@ -2,7 +2,7 @@ import {
   DEFAULT_CHAT_TITLE,
   isUnsetChatTitle,
   sortSessionsByActivity,
-} from '@reelmakeeasy/common/codex-agent/agent-sessions'
+} from '@storytake/common/codex-agent/agent-sessions'
 import type {
   AgentSession,
   AgentSessionListItem,

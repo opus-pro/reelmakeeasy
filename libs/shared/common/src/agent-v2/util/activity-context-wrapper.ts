@@ -8,10 +8,10 @@
  * which injects workflow-scoped context into activity arguments on the workflow side.
  *
  * Usage in V2 worker:
- *   import { wrapActivitiesWithContext } from '@reelmakeeasy/common/agent-v2/util/activity-context-wrapper'
+ *   import { wrapActivitiesWithContext } from '@storytake/common/agent-v2/util/activity-context-wrapper'
  *   const wrappedActivities = wrapActivitiesWithContext(activities)
  */
-import { Context } from '@reelmakeeasy/workflow-engine/activity'
+import { Context } from '@storytake/workflow-engine/activity'
 import { z } from 'zod'
 
 import { JobContext, SharedJobContext, SharedJobContextSchema } from '../../job-context'
@@ -117,7 +117,7 @@ function wrapActivity(activityFn: ActivityFunction, activityName: string): Activ
  * @example
  * // In worker.ts
  * import * as activities from './activities'
- * import { wrapActivitiesWithContext } from '@reelmakeeasy/common/agent-v2/util/activity-context-wrapper'
+ * import { wrapActivitiesWithContext } from '@storytake/common/agent-v2/util/activity-context-wrapper'
  *
  * const wrappedActivities = wrapActivitiesWithContext(activities)
  * // Then use wrappedActivities with consumeActivitiesWrapper

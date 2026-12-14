@@ -1,6 +1,6 @@
 /**
  * The 3D look's library: a full-resolution three.js stage under studio light, camera moves and
- * labels. ReelMakeEasy owns it and refreshes it on every setup: use it, never edit it; put your own
+ * labels. Storytake owns it and refreshes it on every setup: use it, never edit it; put your own
  * episode in `src/scenes/`.
  *
  * - `Stage3D` (Stage.tsx): `<Stage3D build={build} />`; `build(E, font)` makes the scene once and

@@ -1,5 +1,5 @@
-import { createClient } from '@reelmakeeasy/common/workflow/client'
-import { CancelledFailure, TerminatedFailure } from '@reelmakeeasy/workflow-engine/common'
+import { createClient } from '@storytake/common/workflow/client'
+import { CancelledFailure, TerminatedFailure } from '@storytake/workflow-engine/common'
 
 /**
  * How a workflow the agent started ended, in words the agent can act on. Shared by the edit

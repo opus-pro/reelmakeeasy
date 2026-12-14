@@ -1,6 +1,6 @@
-import type { PipelineContextEntry } from '@reelmakeeasy/common/job-context'
-import type { CameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
-import type { GenerationResolution } from '@reelmakeeasy/common/media/types'
+import type { PipelineContextEntry } from '@storytake/common/job-context'
+import type { CameraStyle } from '@storytake/common/long-take/camera-craft'
+import type { GenerationResolution } from '@storytake/common/media/types'
 
 import { LONG_TAKE_BEAT_SHEET_PATH } from '../../../activities/long-take-experts-analysis'
 import type { LongTakePromptRoute } from '../../../long-take-prompt-router'

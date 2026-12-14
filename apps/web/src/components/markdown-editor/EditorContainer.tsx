@@ -1,6 +1,6 @@
 'use client'
 
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import { AutoLinkNode } from '@lexical/link'
 import { ListItemNode, ListNode } from '@lexical/list'
 import { type InitialConfigType, LexicalComposer } from '@lexical/react/LexicalComposer'

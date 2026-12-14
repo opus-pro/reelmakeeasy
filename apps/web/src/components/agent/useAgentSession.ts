@@ -4,7 +4,7 @@ import {
   initialTranscript,
   reduceTranscript,
   type Transcript,
-} from '@reelmakeeasy/common/codex-agent/agent-transcript'
+} from '@storytake/common/codex-agent/agent-transcript'
 import type {
   AgentAnimationSetup,
   AgentAnswers,
@@ -38,7 +38,7 @@ const isSseNotFound = (error: Error) => /^SSE open failed: 404\b/.test(error.mes
 /** 403: the API's loopback guard refused this browser (not on this computer, or via a proxy). */
 const isSseForbidden = (error: Error) => /^SSE open failed: 403\b/.test(error.message)
 const FORBIDDEN_NOTICE =
-  'Agent mode only works on the computer running ReelMakeEasy. Open http://localhost:3000 there.'
+  'Agent mode only works on the computer running Storytake. Open http://localhost:3000 there.'
 /** Refusals (409) whose message says why, shown as is: chat in an autonomous session (its flow
  *  runs, or is over), and files sent before an Easy ranking's topic is picked. */
 const SHOWN_REFUSAL_RE =
@@ -364,7 +364,7 @@ export function useAgentSession(sessionId: string | undefined) {
         return true
       } catch (error) {
         const status = error instanceof ApiError ? error.status : undefined
-        // Not open on the server any more (e.g. a card asked before ReelMakeEasy restarted): the
+        // Not open on the server any more (e.g. a card asked before Storytake restarted): the
         // card expires here too, so it isn't answered again.
         if (status === 409) dispatch({ questionId, type: 'local_question_expired' })
         addLocalNotice(

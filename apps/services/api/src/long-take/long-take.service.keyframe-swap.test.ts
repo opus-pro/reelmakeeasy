@@ -1,12 +1,12 @@
 const start = jest.fn(async (_type: string, _opts: unknown) => undefined)
-jest.mock('@reelmakeeasy/common/workflow/client', () => ({
+jest.mock('@storytake/common/workflow/client', () => ({
   createClient: async () => ({ workflow: { start } }),
 }))
 /** The project's files by path: JSON, or a picture's bytes. */
 const files = new Map<string, unknown>()
 const rel = (p: string) => p.replace(/^store:\/\/projects\/p1\//, '')
-jest.mock('@reelmakeeasy/common/agent-v2/storage/storage', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/agent-v2/storage/storage'),
+jest.mock('@storytake/common/agent-v2/storage/storage', () => ({
+  ...jest.requireActual('@storytake/common/agent-v2/storage/storage'),
   createStorage: async () => ({
     copyFile: async (from: string, to: string) => {
       if (!files.has(rel(from)))
@@ -40,13 +40,13 @@ import {
   resetGenerationProviderForTesting,
   setGenerationProvider,
   setGenerationUnavailable,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 import { BadRequestException, ConflictException } from '@nestjs/common'
 import sharp from 'sharp'
 
 import { LongTakeService } from './long-take.service'
 
-const USER = { email: 'you@reelmakeeasy.local', orgId: 'o', sub: 'u', userId: 'u' }
+const USER = { email: 'you@storytake.local', orgId: 'o', sub: 'u', userId: 'u' }
 const K = (id: string) => `store://projects/p1/long_take/keyframes/${id}.png`
 const FULL_PROMPT =
   '[0:00.000-0:03.378] Already tracking forward beside the hand, the camera descends... (the whole prompt, past 512 characters)'

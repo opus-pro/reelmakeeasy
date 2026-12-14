@@ -1,6 +1,6 @@
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { completion } from '@storytake/common/llm/completion'
+import { createSubLogger } from '@storytake/common/logger'
 import { z } from 'zod'
 
 import { DESCRIBE_IMAGE_MODELS } from '../model-config'

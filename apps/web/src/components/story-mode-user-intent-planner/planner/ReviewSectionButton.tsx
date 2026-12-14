@@ -1,6 +1,6 @@
 'use client'
 
-import type { ActiveModalKind } from '@reelmakeeasy/common/uip/active-modal-kind'
+import type { ActiveModalKind } from '@storytake/common/uip/active-modal-kind'
 import { useSetAtom } from 'jotai'
 import type { ButtonHTMLAttributes } from 'react'
 

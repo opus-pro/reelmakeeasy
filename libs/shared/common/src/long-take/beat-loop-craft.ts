@@ -18,7 +18,7 @@ import {
   type ModelRegistryFile,
   resolveModel,
   type VideoCaps,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 import type {
   BeatLoopClip,
   BeatLoopCutCamera,

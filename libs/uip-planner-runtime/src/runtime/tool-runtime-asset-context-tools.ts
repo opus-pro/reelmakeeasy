@@ -1,5 +1,5 @@
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { runSubstep, type SubstepReporter } from '@reelmakeeasy/common/utils/tool-step-timing'
+import { createSubLogger } from '@storytake/common/logger'
+import { runSubstep, type SubstepReporter } from '@storytake/common/utils/tool-step-timing'
 
 import { getPinnedUserPrompt } from '../context-builder'
 import { canonicalizeGlobalConstraints } from '../normalization'

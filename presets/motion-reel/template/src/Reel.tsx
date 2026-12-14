@@ -4,7 +4,7 @@ import { bar, bars, grid, melody } from './grid'
 import { Music, Sfx, useOvershootAt, useReelFrame } from './kit'
 
 /**
- * The reel. ReelMakeEasy's starter, so a render works before anything else is built: the ground
+ * The reel. Storytake's starter, so a render works before anything else is built: the ground
  * drifts all the time and the title pops on the first accented melody note (or the first bar).
  * Replace it with the planned scenes.
  */

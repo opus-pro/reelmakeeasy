@@ -3,7 +3,7 @@ import {
   providerCodeFromArkErrorCode,
   providerCodeFromErrorMessage,
   providerCodeFromUnknownErrorCode,
-} from '@reelmakeeasy/common/utils/provider-error'
+} from '@storytake/common/utils/provider-error'
 
 export function isPolicyBlockedError(error: unknown): boolean {
   const providerCode = extractProviderCode(error)

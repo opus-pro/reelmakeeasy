@@ -6,7 +6,7 @@
 // is gone. Wire-name strings unchanged -> the UIP parent's matching handlers
 // still receive them (the engine routes signals by name, not type identity).
 //
-// Workflow module, kept light: only `@reelmakeeasy/workflow-engine/workflow` is
+// Workflow module, kept light: only `@storytake/workflow-engine/workflow` is
 // value-imported (defineSignal); the tail types come from the shared kernel
 // via `import type` only (erased at build).
 
@@ -14,8 +14,8 @@ import type {
   AssetDescriptionItem,
   BrandBank,
   StagedAssetRef,
-} from '@reelmakeeasy/uip-planner-runtime'
-import { defineSignal } from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/uip-planner-runtime'
+import { defineSignal } from '@storytake/workflow-engine/workflow'
 
 export interface BrandExtractionFailedSignalPayload {
   message: string

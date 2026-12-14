@@ -1,6 +1,6 @@
-# ReelMakeEasy Individual Contributor License Agreement
+# Storytake Individual Contributor License Agreement
 
-Thank you for your interest in contributing to ReelMakeEasy ("the Project"), maintained by Opus Pro, Inc. ("Opus").
+Thank you for your interest in contributing to Storytake ("the Project"), maintained by Opus Pro, Inc. ("Opus").
 
 This agreement clarifies the intellectual-property rights in your contributions so that Opus can keep distributing the Project under the GNU AGPL-3.0 and under commercial licenses. It does not change your rights to use your own contributions for any other purpose.
 

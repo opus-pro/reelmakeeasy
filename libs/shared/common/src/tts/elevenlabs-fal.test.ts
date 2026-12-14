@@ -5,15 +5,15 @@ const mockDownload = jest.fn()
 const mockRunFfmpeg = jest.fn()
 const mockFalVoice = jest.fn((voiceId: string): null | string => voiceId)
 
-jest.mock('@reelmakeeasy/llm/fal', () => ({
+jest.mock('@storytake/llm/fal', () => ({
   download: (url: string) => mockDownload(url),
   fal: {
     storage: { upload: jest.fn() },
     subscribe: (...args: unknown[]) => mockSubscribe(...args),
   },
 }))
-jest.mock('@reelmakeeasy/llm/registry', () => ({
-  ...jest.requireActual('@reelmakeeasy/llm/registry'),
+jest.mock('@storytake/llm/registry', () => ({
+  ...jest.requireActual('@storytake/llm/registry'),
   resolveRole: () => ({
     adapter: 'elevenlabs-tts',
     endpoint: 'fal-ai/elevenlabs/tts/eleven-v3',

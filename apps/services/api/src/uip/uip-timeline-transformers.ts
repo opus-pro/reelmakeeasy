@@ -1,10 +1,10 @@
-import { defineLiteralsFromKeyMap } from '@reelmakeeasy/common/utils/type-utils'
+import { defineLiteralsFromKeyMap } from '@storytake/common/utils/type-utils'
 import type {
   PersistedSessionState,
   PlannerPhase,
   SessionResponse,
   Spec,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 import type {
   BaseEvent,
@@ -17,7 +17,7 @@ import type {
   StyleSource,
   TimelineFile,
 } from './uip-timeline-types'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 
 // Auto Style Selection: style_candidates/style_source/selection_method/
 // style_mode are not yet part of the upstream `GlobalConstraints` spec schema

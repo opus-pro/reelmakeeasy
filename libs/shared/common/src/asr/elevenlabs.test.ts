@@ -5,7 +5,7 @@ import path from 'node:path'
 import {
   resetGenerationProviderForTesting,
   setGenerationUnavailable,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 
 const mockFalSpeechToText = jest.fn()
 const mockFalForcedAlignment = jest.fn()

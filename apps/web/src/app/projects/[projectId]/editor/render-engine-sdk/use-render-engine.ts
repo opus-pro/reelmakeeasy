@@ -1,4 +1,4 @@
-import { RenderPlan } from '@reelmakeeasy/common/types/render-plan-struct'
+import { RenderPlan } from '@storytake/common/types/render-plan-struct'
 import { useAsyncEffect, useDeepCompareEffect, useMount, useUnmount } from 'ahooks'
 import { useAtom, useSetAtom } from 'jotai'
 import { useEffect, useRef } from 'react'

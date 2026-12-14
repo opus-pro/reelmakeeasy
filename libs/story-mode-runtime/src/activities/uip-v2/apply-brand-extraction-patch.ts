@@ -17,26 +17,26 @@
 
 import { createHash } from 'node:crypto'
 
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { completion } from '@reelmakeeasy/common/llm'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { completion } from '@storytake/common/llm'
+import { createSubLogger } from '@storytake/common/logger'
 import type {
   AssetDescriptionItem,
   BrandBank,
   PatchOp,
   SessionState,
   StagedAssetRef,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import {
   applyPatch,
   flattenStagedAssets,
   reenterBootstrapBrand,
   runDescribeUploadedImagesTool,
   stagedAssetsAreSameImage,
-} from '@reelmakeeasy/uip-planner-runtime'
-import { persistAssetDescriptions } from '@reelmakeeasy/uip-planner-runtime/persistence'
+} from '@storytake/uip-planner-runtime'
+import { persistAssetDescriptions } from '@storytake/uip-planner-runtime/persistence'
 import { z } from 'zod'
-import { isStoreUri, storeUri } from '@reelmakeeasy/common/storage/stored-files'
+import { isStoreUri, storeUri } from '@storytake/common/storage/stored-files'
 
 const logger = createSubLogger('uip-apply-brand-extraction-patch')
 

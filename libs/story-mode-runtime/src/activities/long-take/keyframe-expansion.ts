@@ -2,8 +2,8 @@ import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
 
-import { imageModelForRole } from '@reelmakeeasy/common/llm/image-model-selection'
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
+import { imageModelForRole } from '@storytake/common/llm/image-model-selection'
+import type { AspectRatio } from '@storytake/common/media/types'
 
 import type {
   ExpandLongTakeKeyframeActivityParams,

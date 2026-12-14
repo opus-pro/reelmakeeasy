@@ -7,14 +7,14 @@ import {
   CAPTION_PACK_FAMILIES,
   CAPTION_PACK_FONTS,
   captionPackFace,
-} from '@reelmakeeasy/common/adapters/caption/caption-fonts'
-import { filesBaseUrl } from '@reelmakeeasy/common/storage/address'
-import { dataDir } from '@reelmakeeasy/common/storage/file-store'
+} from '@storytake/common/adapters/caption/caption-fonts'
+import { filesBaseUrl } from '@storytake/common/storage/address'
+import { dataDir } from '@storytake/common/storage/file-store'
 import {
   presetPackDir,
   presetPackVersion,
   RENDER_PRESETS,
-} from '@reelmakeeasy/common/storage/presets'
+} from '@storytake/common/storage/presets'
 import { Injectable } from '@nestjs/common'
 import type { CaptionPackFontInfo } from '@shared/types/api/caption-style'
 

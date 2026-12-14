@@ -9,8 +9,8 @@ import {
 import {
   WorkflowUpdateFailedError,
   WorkflowUpdateRPCTimeoutOrCancelledError,
-} from '@reelmakeeasy/workflow-engine/client'
-import { ApplicationFailure, WorkflowNotFoundError } from '@reelmakeeasy/workflow-engine/common'
+} from '@storytake/workflow-engine/client'
+import { ApplicationFailure, WorkflowNotFoundError } from '@storytake/workflow-engine/common'
 
 /**
  * Stable, low-cardinality label for an inpaint workflow error, for use as a

@@ -4,8 +4,8 @@
  * (`roles["speech.transcribe"]`, `roles["speech.align"]`). Results are mapped to
  * the shapes the direct ElevenLabs client returns, so callers can't tell them apart.
  */
-import { fal } from '@reelmakeeasy/llm'
-import { resolveRole } from '@reelmakeeasy/llm/registry'
+import { fal } from '@storytake/llm'
+import { resolveRole } from '@storytake/llm/registry'
 
 import type {
   ForcedAlignmentResponseModel,
@@ -117,7 +117,7 @@ function falAsrModel(role: 'speech.align' | 'speech.transcribe'): {
   const model = resolveRole(role)
   if (model?.provider !== 'fal' || !model.endpoint) {
     throw new Error(
-      `roles["${role}"] in reelmakeeasy.models.json must be a fal model with endpoints.generate: without ELEVENLABS_API_KEY, caption timing runs on fal`,
+      `roles["${role}"] in storytake.models.json must be a fal model with endpoints.generate: without ELEVENLABS_API_KEY, caption timing runs on fal`,
     )
   }
   return { endpoint: model.endpoint, input: model.input }

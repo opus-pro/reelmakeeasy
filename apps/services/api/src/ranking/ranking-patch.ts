@@ -16,18 +16,18 @@ import {
   RANKING_SLIDE_TEXT_SIZE,
   RANKING_TRANSITION_TEXT_MAX,
   revealOrder,
-} from '@reelmakeeasy/common/ranking/ranking-project'
+} from '@storytake/common/ranking/ranking-project'
 import {
   STICKER_INS,
   STICKER_LOOPS,
   STICKER_OUTS,
-} from '@reelmakeeasy/common/ranking/ranking-motion'
+} from '@storytake/common/ranking/ranking-motion'
 import {
   isRankingFontId,
   RANKING_FONT_IDS,
   RANKING_NUMBER_MARK_MAX,
-} from '@reelmakeeasy/common/ranking/ranking-type'
-import { keyIsUnder, parseStoreUri, toSavedAddress } from '@reelmakeeasy/common/storage/address'
+} from '@storytake/common/ranking/ranking-type'
+import { keyIsUnder, parseStoreUri, toSavedAddress } from '@storytake/common/storage/address'
 import type {
   RankingClip,
   RankingCue,

@@ -2,13 +2,13 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import path, { join } from 'node:path'
 
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   readJsonFile,
   readJsonFileSync,
   writeJsonFile,
   writeJsonFileSync,
-} from '@reelmakeeasy/common/utils/path.util'
+} from '@storytake/common/utils/path.util'
 import { exists, readJson, readJsonSync } from 'fs-extra'
 
 import { getSandboxedPath } from './utils'

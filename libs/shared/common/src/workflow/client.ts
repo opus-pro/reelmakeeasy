@@ -3,7 +3,7 @@ import {
   type Workflow,
   type WorkflowHandleWithFirstExecutionRunId,
   type WorkflowStartOptions,
-} from '@reelmakeeasy/workflow-engine/client'
+} from '@storytake/workflow-engine/client'
 
 import { getLogger } from '../logger'
 

@@ -1,4 +1,4 @@
-import { HOSTILE_KEYS, HOSTILE_STORE_URIS } from '@reelmakeeasy/common/storage/address.cases'
+import { HOSTILE_KEYS, HOSTILE_STORE_URIS } from '@storytake/common/storage/address.cases'
 import { BadRequestException } from '@nestjs/common'
 
 import { resolveUploadedFileUri } from './uploaded-file-uri'

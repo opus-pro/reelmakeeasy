@@ -1,13 +1,13 @@
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import { generateASRTranscription } from '@reelmakeeasy/common/asr/elevenlabs'
-import { Logger } from '@reelmakeeasy/common/logger'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import { generateASRTranscription } from '@storytake/common/asr/elevenlabs'
+import { Logger } from '@storytake/common/logger'
 import {
   getStoryModeUserLimits,
   type StoryModeUserLimits,
-} from '@reelmakeeasy/common/story-mode/user-limits'
-import type { UserInfo } from '@reelmakeeasy/common/types/user'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { downloadStoredFile, isStoreUri } from '@reelmakeeasy/common/storage/stored-files'
+} from '@storytake/common/story-mode/user-limits'
+import type { UserInfo } from '@storytake/common/types/user'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { downloadStoredFile, isStoreUri } from '@storytake/common/storage/stored-files'
 import ffmpeg from 'fluent-ffmpeg'
 
 import { extractAudioScriptFromAsr } from '../long-take/long-take-workflow.util'

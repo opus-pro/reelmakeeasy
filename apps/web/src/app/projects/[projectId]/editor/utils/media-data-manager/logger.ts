@@ -1,4 +1,4 @@
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 
 const nsLogger = Logger.get('project.logger', '')
 

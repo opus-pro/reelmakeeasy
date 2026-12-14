@@ -5,7 +5,7 @@
  * Shows video plan summary (left) and transcript preview (right).
  */
 
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import type { ConfirmProgressiveCardContent } from '@shared/types/chat/embedded-block-shared'
 import type { EmbeddedVideoPlanBlock as EmbeddedVideoPlanBlockType } from '@shared/types/chat/message-embedded-block'
 import { AGENT_NAMES } from '@shared/types/enums/agent-name'

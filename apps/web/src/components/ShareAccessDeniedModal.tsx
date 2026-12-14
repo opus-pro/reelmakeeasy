@@ -3,7 +3,7 @@
 import { Button, Dialog } from '@shared/ui'
 import { useRouter } from 'next/navigation'
 
-import { Cross, LogoReelMakeEasy } from '@/components/icons/core'
+import { Cross, LogoStorytake } from '@/components/icons/core'
 
 interface ShareAccessDeniedModalProps {
   onClose?: () => void
@@ -47,7 +47,7 @@ export function ShareAccessDeniedModal({ onClose }: ShareAccessDeniedModalProps)
     >
       {/* Logo */}
       <div className="flex items-center justify-center p-2">
-        <LogoReelMakeEasy className="size-8" />
+        <LogoStorytake className="size-8" />
       </div>
 
       {/* Text */}
@@ -65,7 +65,7 @@ export function ShareAccessDeniedModal({ onClose }: ShareAccessDeniedModalProps)
         className="h-9 w-full rounded-sm bg-white/10 px-2.5 text-sm font-medium text-white hover:bg-white/[0.15]"
         onClick={handleClose}
       >
-        Back to ReelMakeEasy
+        Back to Storytake
       </Button>
     </Dialog>
   )

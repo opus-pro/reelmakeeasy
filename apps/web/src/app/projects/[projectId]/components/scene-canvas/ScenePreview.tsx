@@ -1,4 +1,4 @@
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import { SceneDataForCanvas } from '@shared/types/api'
 import { Project } from '@shared/types/api/project'
 import { PROJECT_STAGE } from '@shared/types/enums/project'

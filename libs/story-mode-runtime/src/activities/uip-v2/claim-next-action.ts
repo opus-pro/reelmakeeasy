@@ -9,7 +9,7 @@
  * API no-ops when the id does not match / is already cleared.
  */
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 
 import { postToInternalApi } from './common'
 

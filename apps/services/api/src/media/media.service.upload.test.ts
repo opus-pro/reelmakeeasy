@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 import { BadRequestException } from '@nestjs/common'
 
 import { MediaService } from './media.service'
@@ -12,9 +12,9 @@ const THUMBNAIL_URL = 'store://agent/workspace/p1/user_uploaded/preview_videos/c
 
 // The retrying download races a timeout it never clears; download directly so no
 // timer outlives the test.
-jest.mock('@reelmakeeasy/common/storage/stored-files', () => {
-  const actual = jest.requireActual<typeof import('@reelmakeeasy/common/storage/stored-files')>(
-    '@reelmakeeasy/common/storage/stored-files',
+jest.mock('@storytake/common/storage/stored-files', () => {
+  const actual = jest.requireActual<typeof import('@storytake/common/storage/stored-files')>(
+    '@storytake/common/storage/stored-files',
   )
   return {
     ...actual,
@@ -47,7 +47,7 @@ describe('MediaService.uploadFile', () => {
   let service: MediaService
 
   beforeEach(async () => {
-    dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reelmakeeasy-media-'))
+    dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'storytake-media-'))
     process.env['DATA_DIR'] = dataDir
     await fileStore
       .file('projects/p1/user_uploaded/clip.mp4')

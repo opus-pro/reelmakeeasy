@@ -6,7 +6,7 @@ import { AvatarPreview, AvatarSheet } from './host/Sheet'
 
 /** The animation's composition (its size, frame rate and length come from
  *  `public/animation.json`: don't hard-code them), and the avatar's check sheet and preview tile,
- *  which ReelMakeEasy renders for avatar_check and avatar_save. */
+ *  which Storytake renders for avatar_check and avatar_save. */
 export const RemotionRoot = () => (
   <>
     <Composition

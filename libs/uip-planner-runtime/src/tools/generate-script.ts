@@ -25,12 +25,12 @@
  * the same single LLM with a scope-specific prompt body.
  */
 
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { narrationRatePerMinute } from '@reelmakeeasy/common/story-mode/long-video-attribution'
-import { EXPANDED_STORY_MODE_LIMITS } from '@reelmakeeasy/common/story-mode/user-limits'
-import { evaluateAndTrimScript } from '@reelmakeeasy/common/utils/script-limits-core'
-import { runSubstep, type SubstepReporter } from '@reelmakeeasy/common/utils/tool-step-timing'
+import { completion } from '@storytake/common/llm/completion'
+import { createSubLogger } from '@storytake/common/logger'
+import { narrationRatePerMinute } from '@storytake/common/story-mode/long-video-attribution'
+import { EXPANDED_STORY_MODE_LIMITS } from '@storytake/common/story-mode/user-limits'
+import { evaluateAndTrimScript } from '@storytake/common/utils/script-limits-core'
+import { runSubstep, type SubstepReporter } from '@storytake/common/utils/tool-step-timing'
 import { z } from 'zod'
 
 import { SCRIPT_TOOL_MODELS } from '../model-config'

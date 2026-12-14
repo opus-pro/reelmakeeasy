@@ -4,7 +4,7 @@ import { spec } from './clock'
 import { Captions, Music, usePopAt, Voice } from './kit'
 
 /**
- * The animation. ReelMakeEasy's starter, so a render works before anything else is built: a
+ * The animation. Storytake's starter, so a render works before anything else is built: a
  * drifting ground, the subject popping in, the voice with captions and the music under it.
  * Replace it with the planned scenes (one component per scene in `src/scenes/`).
  */

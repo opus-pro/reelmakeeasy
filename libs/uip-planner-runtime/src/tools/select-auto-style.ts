@@ -14,7 +14,7 @@
  * anti-Animation guardrail), and reports `method: 'heuristic_fallback'`.
  */
 
-import { completion } from '@reelmakeeasy/common/llm/completion'
+import { completion } from '@storytake/common/llm/completion'
 import { z } from 'zod'
 
 import { SELECT_AUTO_STYLE_MODELS } from '../model-config'

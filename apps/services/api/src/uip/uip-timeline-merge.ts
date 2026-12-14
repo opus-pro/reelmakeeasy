@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 
-import { typedKeys } from '@reelmakeeasy/common/utils/type-utils'
+import { typedKeys } from '@storytake/common/utils/type-utils'
 
 import type {
   AssistantMessageEvent,

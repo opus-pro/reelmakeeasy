@@ -1,4 +1,4 @@
-import { initialTranscript, type Transcript } from '@reelmakeeasy/common/codex-agent/agent-transcript'
+import { initialTranscript, type Transcript } from '@storytake/common/codex-agent/agent-transcript'
 import { render, screen, within } from '@testing-library/react'
 
 import { StoryboardPanel } from './StoryboardPanel'

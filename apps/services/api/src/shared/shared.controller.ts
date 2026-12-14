@@ -1,5 +1,5 @@
-import { UserInfo } from '@reelmakeeasy/common/types/user'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+import { UserInfo } from '@storytake/common/types/user'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common'
 import { Project } from '@shared/types/api/project'
 import {

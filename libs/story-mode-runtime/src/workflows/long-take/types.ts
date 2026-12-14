@@ -1,11 +1,11 @@
-import type { PipelineContextEntry } from '@reelmakeeasy/common/job-context'
-import type { CameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
-import type { RenderFinalTransitionVideo } from '@reelmakeeasy/common/long-take/render-final'
+import type { PipelineContextEntry } from '@storytake/common/job-context'
+import type { CameraStyle } from '@storytake/common/long-take/camera-craft'
+import type { RenderFinalTransitionVideo } from '@storytake/common/long-take/render-final'
 import type {
   LongTakeAdmissionTier,
   LongTakeHumanPresence,
-} from '@reelmakeeasy/common/long-take/types'
-import type { AspectRatio, GenerationResolution } from '@reelmakeeasy/common/media/types'
+} from '@storytake/common/long-take/types'
+import type { AspectRatio, GenerationResolution } from '@storytake/common/media/types'
 import type { CaptionStyleSettings } from '@shared/types/api/caption-style'
 import type {
   LongTakeKeyframe,

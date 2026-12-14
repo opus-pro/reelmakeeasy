@@ -46,7 +46,7 @@ export function waitingAnimationTasks(talkingHead = false): AgentMotionTask[] {
 /** How many renders the motion-reel skill allows before the agent says what is still off. */
 export const MOTION_MAX_RENDERS = 3
 
-/** Every phase still to come: what the Tasks panel shows before ReelMakeEasy sends the first list. */
+/** Every phase still to come: what the Tasks panel shows before Storytake sends the first list. */
 export function waitingMotionTasks(): AgentMotionTask[] {
   return MOTION_TASKS.map(({ id, label }) => ({ id, label, result: null, state: 'waiting' }))
 }

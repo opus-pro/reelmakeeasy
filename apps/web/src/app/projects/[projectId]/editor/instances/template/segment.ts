@@ -1,4 +1,4 @@
-import { BaseSegment, Position, TemplateAssetContent } from '@reelmakeeasy/common/types/video-script'
+import { BaseSegment, Position, TemplateAssetContent } from '@storytake/common/types/video-script'
 
 import { SegmentDel } from '../common'
 

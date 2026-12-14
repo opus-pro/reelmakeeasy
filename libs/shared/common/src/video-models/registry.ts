@@ -1,9 +1,9 @@
 /**
- * Video model capabilities read from the model registry (`reelmakeeasy.models.json`).
+ * Video model capabilities read from the model registry (`storytake.models.json`).
  *
  * Node only: it resolves through the loaded registry, so it is NOT re-exported
  * from the `video-models` barrel (which browser bundles import). Server code
- * imports `@reelmakeeasy/common/video-models/registry` directly.
+ * imports `@storytake/common/video-models/registry` directly.
  *
  * Every id resolves the way generation resolves it: registry keys, aliases and
  * fal endpoint ids match directly; legacy ids (seedance-*, veo-3.0-*, ...) and
@@ -16,7 +16,7 @@ import {
   resolveModel,
   type VideoCaps,
   type VideoRole,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 
 import type { VideoResolution } from '../media/types'
 

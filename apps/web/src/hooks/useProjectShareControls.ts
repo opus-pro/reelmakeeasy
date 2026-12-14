@@ -1,6 +1,6 @@
 'use client'
 
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import type { SharedProject } from '@shared/types/api/shared'
 import { AccessLevel } from '@shared/types/api/shared'
 import { toast } from '@shared/ui'

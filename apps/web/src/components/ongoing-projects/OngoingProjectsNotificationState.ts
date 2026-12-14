@@ -1,10 +1,10 @@
 'use client'
 
-import { CoalescingQueue } from '@reelmakeeasy/common/utils/coalescing-queue'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
-import { createMapFn } from '@reelmakeeasy/common/utils/memo-fn'
-import { Timeline, TimelineState } from '@reelmakeeasy/common/utils/multi-source-timeline/timeline'
-import { createTimelineResyncBuilder } from '@reelmakeeasy/common/utils/multi-source-timeline/timeline-builder'
+import { CoalescingQueue } from '@storytake/common/utils/coalescing-queue'
+import { Logger } from '@storytake/common/utils/logger'
+import { createMapFn } from '@storytake/common/utils/memo-fn'
+import { Timeline, TimelineState } from '@storytake/common/utils/multi-source-timeline/timeline'
+import { createTimelineResyncBuilder } from '@storytake/common/utils/multi-source-timeline/timeline-builder'
 import type { Project } from '@shared/types/api/project'
 import { PROJECT_SEEN_FILTER, PROJECT_STAGE_FILTER } from '@shared/types/api/project'
 import {

@@ -1,7 +1,7 @@
 /**
  * The local voice server (tools/local-tts): Kokoro and Qwen3-TTS running on this
  * machine, free, and Whisper plus a forced aligner for caption timing
- * (asr/local-asr.ts). `pnpm dev` starts it when `pnpm reelmakeeasy setup` installed it
+ * (asr/local-asr.ts). `pnpm dev` starts it when `pnpm storytake setup` installed it
  * and passes its address as LOCAL_TTS_URL. Without it, callers use the cloud.
  */
 import { logger } from '../logger'

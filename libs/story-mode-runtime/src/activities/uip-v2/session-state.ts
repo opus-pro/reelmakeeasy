@@ -2,7 +2,7 @@
 //
 // UIP V2 -- foldSession: the activity-side projection that reconstructs a V1
 // SessionState from the V2 AgentEvent[] log. This module runs ONLY on the
-// activity (Node) side, so VALUE imports from `@reelmakeeasy/uip-planner-runtime` are
+// activity (Node) side, so VALUE imports from `@storytake/uip-planner-runtime` are
 // allowed and expected -- we reuse the V1 reasoning kernel (applyPatch, the
 // tool-artifact mappers, the empty-spec builder) rather than reimplementing
 // spec mutation. Keep it out of workflow files (workflows/uip-v2/workflow.ts,
@@ -15,7 +15,7 @@
 // the load-bearing order at the end of foldSession (mirrors V1
 // syncPostSpecMutation).
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 import type {
   CachedArtifacts,
   ExecutionFailureStage,
@@ -27,7 +27,7 @@ import type {
   Spec,
   SpecHistoryEntry,
   SpecHistorySource,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import {
   applyPatch,
   buildAutoApplyOpsForTool,
@@ -37,11 +37,11 @@ import {
   getUipMusicTrackIneligibilityReason,
   validateSpec,
   WORKING_SCRIPT_SOURCE_PATH,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 // Deep imports: these V1 finishing helpers are NOT in the barrel. They run on
 // the activity (Node) side only -- never imported by any workflow file.
-import { applyValidation } from '@reelmakeeasy/uip-planner-runtime/runtime/spec-runtime'
-import { writeScriptWordCapAudit } from '@reelmakeeasy/uip-planner-runtime/tool-internals/script-word-cap-audit'
+import { applyValidation } from '@storytake/uip-planner-runtime/runtime/spec-runtime'
+import { writeScriptWordCapAudit } from '@storytake/uip-planner-runtime/tool-internals/script-word-cap-audit'
 
 // Phase-1 leaf folds are pure (zero V1 value imports); the activity is allowed
 // to reuse them. Do NOT import phase-machine.ts or workflow.ts from here.

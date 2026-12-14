@@ -8,34 +8,34 @@ import {
   ANIMATION_MAX_SEC,
   ANIMATION_MIN_SEC,
   animationLook,
-} from '@reelmakeeasy/common/animation/looks'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { motionReelTrack, motionReelTracks } from '@reelmakeeasy/common/motion-reel/music'
-import { VIDEO_DETAIL_LABEL, VIDEO_DETAILS } from '@reelmakeeasy/common/motion-reel/video-detail'
+} from '@storytake/common/animation/looks'
+import { Logger } from '@storytake/common/logger'
+import { motionReelTrack, motionReelTracks } from '@storytake/common/motion-reel/music'
+import { VIDEO_DETAIL_LABEL, VIDEO_DETAILS } from '@storytake/common/motion-reel/video-detail'
 import {
   isMotionMusicEngine,
   MOTION_MUSIC_ENGINE_INFO,
   MOTION_MUSIC_ENGINES,
   type MotionMusicEngine,
   motionMusicEngineOf,
-} from '@reelmakeeasy/common/motion-reel/reel-config'
-import { storeUri } from '@reelmakeeasy/common/storage/address'
-import { uploadToStore } from '@reelmakeeasy/common/storage/stored-files'
-import { presetPath, presetUrl } from '@reelmakeeasy/common/storage/presets'
+} from '@storytake/common/motion-reel/reel-config'
+import { storeUri } from '@storytake/common/storage/address'
+import { uploadToStore } from '@storytake/common/storage/stored-files'
+import { presetPath, presetUrl } from '@storytake/common/storage/presets'
 import {
   DEFAULT_ASR_MODEL_ID,
   generateForcedAlignment,
   speechToText,
-} from '@reelmakeeasy/common/asr/elevenlabs'
+} from '@storytake/common/asr/elevenlabs'
 import {
   KOKORO_VOICE_PREFIX,
   kokoroTextToSpeech,
   qwen3DesignVoiceSample,
   qwen3TextToSpeech,
   toReferenceWav,
-} from '@reelmakeeasy/common/tts/fal-tts'
-import { qwen3VoiceReference } from '@reelmakeeasy/common/tts/qwen3-voice'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/tts/fal-tts'
+import { qwen3VoiceReference } from '@storytake/common/tts/qwen3-voice'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   type AgentAnimationOptions,
   type AgentAnimationSetup,
@@ -43,7 +43,7 @@ import {
   type AgentSession,
   isAnimationMode,
 } from '@shared/types/api/agent'
-import { AVATAR_NAME_MAX } from '@reelmakeeasy/common/animation/looks'
+import { AVATAR_NAME_MAX } from '@storytake/common/animation/looks'
 
 import { resolveAttachment } from '../agent-attachments'
 import { animationKickoff, animationNextSteps } from '../agent-brief'

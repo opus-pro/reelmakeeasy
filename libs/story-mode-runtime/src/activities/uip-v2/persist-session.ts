@@ -15,15 +15,15 @@
  * Local activity = runs on the workflow worker, short-lived, no heartbeat.
  */
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 import {
   buildSpecHistoryTurns,
   type PersistedSessionState,
   type SessionState,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 import { postToInternalApi } from './common'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 
 // Co-located after the move off workflows/uip/types (v1 cleanup). Only
 // SessionState (shared kernel) + primitives, so no v1 dependency.

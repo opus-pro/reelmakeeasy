@@ -1,4 +1,4 @@
-import { findLlmNotSetUp } from '@reelmakeeasy/common/utils/llm-not-set-up'
+import { findLlmNotSetUp } from '@storytake/common/utils/llm-not-set-up'
 import { type ArgumentsHost, Catch, HttpStatus } from '@nestjs/common'
 import { BaseExceptionFilter } from '@nestjs/core'
 import type { Response } from 'express'

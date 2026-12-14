@@ -245,7 +245,7 @@ describe('AgentSessionService', () => {
     const events: AgentUiEvent[] = []
     svc.subscribe(session.id, 0, (e) => events.push(e))
     expect(events).toEqual([
-      { id: 1, reason: 'ReelMakeEasy restarted', status: 'stopped', type: 'session' },
+      { id: 1, reason: 'Storytake restarted', status: 'stopped', type: 'session' },
     ])
   })
 
@@ -369,7 +369,7 @@ describe('AgentSessionService', () => {
       const first = makeService(root)
       const session = await first.createSession()
       first.onModuleDestroy()
-      // What an older ReelMakeEasy saved for a Guided chat.
+      // What an older Storytake saved for a Guided chat.
       const file = path.join(root, 'sessions.json')
       const saved = JSON.parse(fs.readFileSync(file, 'utf8'))
       saved[session.id] = { ...saved[session.id], harness: 'codex', mode: 'guided' }
@@ -797,7 +797,7 @@ describe('AgentSessionService', () => {
         typeLabel: 'Motion reel',
         subject: 'A launch reel',
       }
-      svc.startMotionReel(session.id, setup, '[ReelMakeEasy] go')
+      svc.startMotionReel(session.id, setup, '[Storytake] go')
       expect(svc.getSession(session.id).motionReel).toEqual(setup)
       expect(svc.getSession(session.id).title).toBe('A launch reel')
       await waitFor(() => events.some((e) => e.type === 'message'))
@@ -828,7 +828,7 @@ describe('AgentSessionService', () => {
         musicTitle: null,
         subject: 'Why honey never spoils',
       }
-      svc.startAnimation(session.id, setup, '[ReelMakeEasy] go')
+      svc.startAnimation(session.id, setup, '[Storytake] go')
       expect(svc.getSession(session.id).animation).toEqual(setup)
       expect(svc.getSession(session.id).title).toBe('Why honey never spoils')
       await waitFor(() => svc.getSession(session.id).status === 'idle')
@@ -850,7 +850,7 @@ describe('AgentSessionService', () => {
           musicTitle: null,
           subject: null,
         },
-        '[ReelMakeEasy] go',
+        '[Storytake] go',
       )
       expect(svc.getSession(session.id).title).toBe('8-bit animation')
       await waitFor(() => svc.getSession(session.id).status === 'idle')
@@ -954,9 +954,9 @@ describe('AgentSessionService', () => {
       })
       expect(events.find((e) => e.type === 'motion_setup')).toMatchObject({ setup })
 
-      await svc.sendMessage(session.id, 'Copy the look of https://reelmakeeasy.example')
+      await svc.sendMessage(session.id, 'Copy the look of https://storytake.example')
       await waitFor(() => svc.getSession(session.id).status === 'idle')
-      expect(svc.userTexts(session.id)).toEqual(['Copy the look of https://reelmakeeasy.example'])
+      expect(svc.userTexts(session.id)).toEqual(['Copy the look of https://storytake.example'])
 
       // A card: what they type into it is theirs; an option they pick is the agent's words.
       const store = svc['store']
@@ -985,7 +985,7 @@ describe('AgentSessionService', () => {
         type: 'question_answered',
       })
       expect(svc.userTexts(session.id)).toEqual([
-        'Copy the look of https://reelmakeeasy.example',
+        'Copy the look of https://storytake.example',
         'https://typed-in-the-card.example',
       ])
     })
@@ -1743,7 +1743,7 @@ describe('AgentSessionService', () => {
       await svc.runQuietTurn(id, 'warm up', {})
 
       const answer = svc.askServerQuestion(id, 'autonomous-idea-1', IDEA_QUESTION)
-      // Marked as ReelMakeEasy's own card: the chat keeps it open past the agent's turn.
+      // Marked as Storytake's own card: the chat keeps it open past the agent's turn.
       expect(events.at(-1)).toEqual({
         id: expect.any(Number),
         questionId: 'autonomous-idea-1',
@@ -1845,18 +1845,18 @@ describe('AgentSessionService', () => {
       expect(events.at(-1)).toMatchObject({ type: 'question_expired' })
     })
 
-    it('emitNotice and emitMessage post ReelMakeEasy-authored entries that replay', async () => {
+    it('emitNotice and emitMessage post Storytake-authored entries that replay', async () => {
       const { id, svc } = await started()
 
       svc.emitNotice(id, "Couldn't find ideas: boom")
-      svc.emitMessage(id, 'Hello from ReelMakeEasy')
+      svc.emitMessage(id, 'Hello from Storytake')
       svc.emitMessage(id, 'Second')
 
       const replayed: AgentUiEvent[] = []
       svc.subscribe(id, 0, (e) => replayed.push(e))
       expect(replayed).toEqual([
         { id: 1, text: "Couldn't find ideas: boom", type: 'notice' },
-        { id: 2, itemId: 'ly-2', text: 'Hello from ReelMakeEasy', type: 'message' },
+        { id: 2, itemId: 'ly-2', text: 'Hello from Storytake', type: 'message' },
         { id: 3, itemId: 'ly-3', text: 'Second', type: 'message' },
       ])
     })
@@ -1969,7 +1969,7 @@ describe('AgentSessionService', () => {
       expect(replay.filter((e) => e.type === 'session')).toEqual([
         {
           id: expect.any(Number),
-          reason: 'ReelMakeEasy restarted',
+          reason: 'Storytake restarted',
           status: 'stopped',
           type: 'session',
         },
@@ -1979,7 +1979,7 @@ describe('AgentSessionService', () => {
       await expect(next.sendMessage(id, 'hi')).rejects.toBeInstanceOf(ModeNotChattableError)
     })
 
-    it('expires the cards ReelMakeEasy asked that were still open when it crashed', async () => {
+    it('expires the cards Storytake asked that were still open when it crashed', async () => {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-svc-restart-cards-'))
       const svc = new AgentSessionService({ root: dir, spawnCodex: async () => never() })
       services.push(svc)
@@ -2008,7 +2008,7 @@ describe('AgentSessionService', () => {
       const tail = replay.slice(-2).map(({ id: _id, ...e }) => e)
       expect(tail).toEqual([
         { questionId: 'autonomous-loop-2', type: 'question_expired' },
-        { reason: 'ReelMakeEasy restarted', status: 'stopped', type: 'session' },
+        { reason: 'Storytake restarted', status: 'stopped', type: 'session' },
       ])
       expect(replay.filter((e) => e.type === 'question_expired')).toHaveLength(2)
     })
@@ -2088,7 +2088,7 @@ describe('AgentSessionService', () => {
       expect(svc.getSession(started).interrupted).not.toBe(true)
       expect(svc.getSession(free.id).interrupted).not.toBe(true)
 
-      // The next start reads them the same: only the chat ReelMakeEasy cut off can pick up.
+      // The next start reads them the same: only the chat Storytake cut off can pick up.
       const next = restart(dir)
       expect(next.svc.getSession(cut).interrupted).toBe(true)
       expect(next.svc.getSession(stopped).interrupted).not.toBe(true)
@@ -2163,7 +2163,7 @@ describe('AgentSessionService', () => {
       expect(svc.getSession(done).interrupted).not.toBe(true)
     })
 
-    it('an Easy chat a shutdown stopped before ReelMakeEasy kept the mark is interrupted on start', async () => {
+    it('an Easy chat a shutdown stopped before Storytake kept the mark is interrupted on start', async () => {
       const first = withRunner()
       const cut = await easyOnACard(first.svc)
       const cancelled = await easyOnACard(first.svc)
@@ -2176,7 +2176,7 @@ describe('AgentSessionService', () => {
       first.svc.recordAutonomous(failed, { status: 'stopped' })
       first.svc.emitNotice(failed, 'Codex could not start: boom')
       first.svc.onModuleDestroy()
-      // As an older ReelMakeEasy left them: stopped by the shutdown, with no mark.
+      // As an older Storytake left them: stopped by the shutdown, with no mark.
       const store = new AgentSessionStore(first.dir)
       for (const id of [cut, cancelled, failed])
         store.update(id, { interrupted: undefined }, { touch: false })
@@ -2215,7 +2215,7 @@ describe('AgentSessionService', () => {
       await expect(svc.sendMessage(id, 'hi')).rejects.toBeInstanceOf(FlowActiveError)
     })
 
-    it('refuses to pick up while ReelMakeEasy shuts down, in plain words, and starts nothing', async () => {
+    it('refuses to pick up while Storytake shuts down, in plain words, and starts nothing', async () => {
       const first = withRunner()
       const id = await easyOnACard(first.svc)
       first.svc.onModuleDestroy()
@@ -2224,7 +2224,7 @@ describe('AgentSessionService', () => {
       svc.onModuleDestroy()
 
       expect(() => svc.resumeFlow(id)).toThrow(ShuttingDownError)
-      expect(() => svc.resumeFlow(id)).toThrow('ReelMakeEasy is restarting. Try again in a moment.')
+      expect(() => svc.resumeFlow(id)).toThrow('Storytake is restarting. Try again in a moment.')
       expect(runner.resume).not.toHaveBeenCalled()
       expect(svc.getSession(id)).toMatchObject({
         flowActive: false,

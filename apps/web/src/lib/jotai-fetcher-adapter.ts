@@ -1,4 +1,4 @@
-import type { FetcherData, IFetcher } from '@reelmakeeasy/common/utils/fetcher'
+import type { FetcherData, IFetcher } from '@storytake/common/utils/fetcher'
 import type { Atom } from 'jotai'
 import { atom, useAtomValue, useStore } from 'jotai'
 

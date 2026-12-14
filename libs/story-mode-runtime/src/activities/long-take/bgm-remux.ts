@@ -2,19 +2,19 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { pushChunks } from '@reelmakeeasy/common/agent-v2/util/push-chunks'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import { pushChunks } from '@storytake/common/agent-v2/util/push-chunks'
 import {
   type BeatLoopRenderSpec,
   readBeatLoopRenderSpec,
-} from '@reelmakeeasy/common/long-take/beat-loop-delivery'
+} from '@storytake/common/long-take/beat-loop-delivery'
 import {
   BEAT_LOOP_SOUND_SOURCES,
   masterBeatLoopSound,
-} from '@reelmakeeasy/common/long-take/beat-loop-music'
-import { BEAT_CLIP_SECONDS } from '@reelmakeeasy/common/long-take/beat-loop-timing'
-import { remuxBgmVariant, resolveBgmDuckDbForVolume } from '@reelmakeeasy/common/long-take/bgm-remux'
-import { assertDeliveredVideoPlayable } from '@reelmakeeasy/common/long-take/validate-delivered-video'
+} from '@storytake/common/long-take/beat-loop-music'
+import { BEAT_CLIP_SECONDS } from '@storytake/common/long-take/beat-loop-timing'
+import { remuxBgmVariant, resolveBgmDuckDbForVolume } from '@storytake/common/long-take/bgm-remux'
+import { assertDeliveredVideoPlayable } from '@storytake/common/long-take/validate-delivered-video'
 import {
   downloadStoredFile,
   downloadStoredFileWithVersion,
@@ -22,7 +22,7 @@ import {
   workspaceUri,
   isVersionConflictError,
   uploadToStore,
-} from '@reelmakeeasy/common/storage/stored-files'
+} from '@storytake/common/storage/stored-files'
 import { getProjectDataService } from '@shared/db-access-layer'
 
 import type {

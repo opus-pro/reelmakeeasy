@@ -1,4 +1,4 @@
-import { storeUriToUrl } from '@reelmakeeasy/common/storage/address'
+import { storeUriToUrl } from '@storytake/common/storage/address'
 import type { LongTakeEditorState } from '@shared/types/api/long-take'
 
 import { withLoopKeyframesInProgress } from './long-take-editor-state.util'

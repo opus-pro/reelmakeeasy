@@ -3,7 +3,7 @@
  *
  * Separated from uip.service.ts to keep that file under the max-lines limit.
  */
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 import { NotFoundException } from '@nestjs/common'
 
 import type { PrismaService } from '../prisma/prisma.service'

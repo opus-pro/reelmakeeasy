@@ -25,7 +25,7 @@ function propToZod(name: string, p: Prop): ZodTypeAny {
   return typeof p['description'] === 'string' ? out.describe(p['description']) : out
 }
 
-/** A ReelMakeEasy tool's JSON Schema (a flat object of strings, enums, numbers and booleans) as
+/** A Storytake tool's JSON Schema (a flat object of strings, enums, numbers and booleans) as
  *  the zod shape the Agent SDK's `tool()` takes. Throws on anything else, so a new tool with a
  *  richer schema fails its test instead of reaching Claude half-described. */
 export function jsonSchemaToZodShape(schema: Record<string, unknown>): ZodRawShape {

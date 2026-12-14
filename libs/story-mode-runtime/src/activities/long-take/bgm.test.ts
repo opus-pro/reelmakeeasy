@@ -19,7 +19,7 @@ jest.mock('./storage', () => ({
   ...jest.requireActual('./storage'),
   createLongTakeStorage: () => storage,
 }))
-jest.mock('@reelmakeeasy/common/long-take/bgm-mix', () => ({
+jest.mock('@storytake/common/long-take/bgm-mix', () => ({
   measureIntegratedLufs: jest.fn(async () => -20),
 }))
 let cancelled = false
@@ -31,7 +31,7 @@ jest.mock('./common', () => ({
   withLongTakeContext: (_context: unknown, fn: () => unknown) => fn(),
 }))
 const pushed: unknown[] = []
-jest.mock('@reelmakeeasy/common/agent-v2/util/push-chunks', () => ({
+jest.mock('@storytake/common/agent-v2/util/push-chunks', () => ({
   pushChunks: async (input: unknown) => {
     pushed.push(input)
     return { success: true }
@@ -39,8 +39,8 @@ jest.mock('@reelmakeeasy/common/agent-v2/util/push-chunks', () => ({
 }))
 const uploadedTracks: [string, string][] = []
 let failTrackUpload = false
-jest.mock('@reelmakeeasy/common/storage/stored-files', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/storage/stored-files'),
+jest.mock('@storytake/common/storage/stored-files', () => ({
+  ...jest.requireActual('@storytake/common/storage/stored-files'),
   uploadToStore: async (local: string, uri: string) => {
     if (failTrackUpload) throw new Error('disk full')
     uploadedTracks.push([local, uri])

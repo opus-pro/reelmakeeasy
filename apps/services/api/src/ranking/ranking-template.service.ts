@@ -7,8 +7,8 @@ import {
   RANKING_MAX_ITEMS,
   RANKING_MIN_ITEMS,
   RANKING_STICKER_TEXT_MAX,
-} from '@reelmakeeasy/common/ranking/ranking-project'
-import { dataDir } from '@reelmakeeasy/common/storage/file-store'
+} from '@storytake/common/ranking/ranking-project'
+import { dataDir } from '@storytake/common/storage/file-store'
 import type {
   RankingTemplate,
   RankingTemplateInput,

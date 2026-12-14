@@ -1,6 +1,6 @@
-import { Logger } from '@reelmakeeasy/common/logger'
-import { pickedVoiceUnavailableReason } from '@reelmakeeasy/common/tts/voice-engines'
-import { isVoiceCloneExpiredByDate } from '@reelmakeeasy/common/voice/voice-clone-expiration'
+import { Logger } from '@storytake/common/logger'
+import { pickedVoiceUnavailableReason } from '@storytake/common/tts/voice-engines'
+import { isVoiceCloneExpiredByDate } from '@storytake/common/voice/voice-clone-expiration'
 import { BadRequestException } from '@nestjs/common'
 import type { ProjectVoiceOverJson } from '@shared/types/api/project'
 

@@ -1,6 +1,6 @@
 /**
  * `GET /api/models`: which model serves each role, as the server resolved
- * `reelmakeeasy.models.json` (plus any `<ROLE>_MODEL` override).
+ * `storytake.models.json` (plus any `<ROLE>_MODEL` override).
  *
  * Mirrors `PublicRegistry` in `libs/llm/src/registry/resolve.ts`. The API
  * controller returns `publicRegistry()` typed as this contract, so a drift

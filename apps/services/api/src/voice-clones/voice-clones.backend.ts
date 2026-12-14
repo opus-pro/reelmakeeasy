@@ -1,6 +1,6 @@
-import { hasElevenLabsKey } from '@reelmakeeasy/common/elevenlabs/key'
-import { isDev } from '@reelmakeeasy/common/utils/env'
-import { currentGenerationProvider, type GenerationProvider } from '@reelmakeeasy/llm/registry'
+import { hasElevenLabsKey } from '@storytake/common/elevenlabs/key'
+import { isDev } from '@storytake/common/utils/env'
+import { currentGenerationProvider, type GenerationProvider } from '@storytake/llm/registry'
 import type { StandardCloneBackend } from '@shared/types/api/voice-over'
 
 /**

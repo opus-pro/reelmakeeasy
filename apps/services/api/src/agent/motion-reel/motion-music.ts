@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { LLM } from '@reelmakeeasy/llm'
-import { capabilitiesFor, resolveRole } from '@reelmakeeasy/llm/registry'
+import { LLM } from '@storytake/llm'
+import { capabilitiesFor, resolveRole } from '@storytake/llm/registry'
 
 /** What the agent may ask the composer for. */
 export const MUSIC_PROMPT_MAX = 800

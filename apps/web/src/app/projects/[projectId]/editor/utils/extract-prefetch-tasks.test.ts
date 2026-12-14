@@ -1,5 +1,5 @@
-import type { RenderPlan, VideoSeg } from '@reelmakeeasy/common/types/render-plan-struct'
-import { AssetType, SegType, TrackType } from '@reelmakeeasy/common/types/render-plan-struct'
+import type { RenderPlan, VideoSeg } from '@storytake/common/types/render-plan-struct'
+import { AssetType, SegType, TrackType } from '@storytake/common/types/render-plan-struct'
 
 import { extractPrefetchTasksFromRenderPlan } from './extract-prefetch-tasks'
 

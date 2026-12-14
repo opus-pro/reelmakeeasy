@@ -8,10 +8,10 @@ import {
   AVATAR_STYLES,
   avatarStyleFromDescription,
   isAnimationStyle,
-} from '@reelmakeeasy/common/animation/looks'
-import { isVideoDetail, VIDEO_DEFAULT_DETAIL } from '@reelmakeeasy/common/motion-reel/video-detail'
-import { localTtsSupports } from '@reelmakeeasy/common/tts/local-tts'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/animation/looks'
+import { isVideoDetail, VIDEO_DEFAULT_DETAIL } from '@storytake/common/motion-reel/video-detail'
+import { localTtsSupports } from '@storytake/common/tts/local-tts'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import type {
   AgentAnimationAvatar,
   AgentAnimationSetup,

@@ -1,40 +1,40 @@
 import { createHash, randomUUID } from 'node:crypto'
 
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { LOCAL_USER_EMAIL } from '@reelmakeeasy/common/auth/local-identity'
-import { fillState } from '@reelmakeeasy/common/inpaint/fill-state'
-import { readInpaintState, writeInpaintStateIfAbsent } from '@reelmakeeasy/common/inpaint/state-store'
-import { toInpaintPublicState } from '@reelmakeeasy/common/inpaint/project-public-state'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { LOCAL_USER_EMAIL } from '@storytake/common/auth/local-identity'
+import { fillState } from '@storytake/common/inpaint/fill-state'
+import { readInpaintState, writeInpaintStateIfAbsent } from '@storytake/common/inpaint/state-store'
+import { toInpaintPublicState } from '@storytake/common/inpaint/project-public-state'
 import type {
   InpaintPublicState,
   InpaintReference,
   InpaintRegion,
-} from '@reelmakeeasy/common/inpaint/public-state'
-import { inpaintDurableReferencePrefix } from '@reelmakeeasy/common/inpaint/reference-path'
-import { inpaintSSEBusKey } from '@reelmakeeasy/common/inpaint/sse'
-import type { InpaintGlobalState } from '@reelmakeeasy/common/inpaint/state'
-import { deriveInpaintTimelineEvents } from '@reelmakeeasy/common/inpaint/timeline-events'
-import type { InpaintHistoryData, InpaintModelFamily } from '@reelmakeeasy/common/inpaint/types'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { SSEFactory } from '@reelmakeeasy/common/sse/factory'
+} from '@storytake/common/inpaint/public-state'
+import { inpaintDurableReferencePrefix } from '@storytake/common/inpaint/reference-path'
+import { inpaintSSEBusKey } from '@storytake/common/inpaint/sse'
+import type { InpaintGlobalState } from '@storytake/common/inpaint/state'
+import { deriveInpaintTimelineEvents } from '@storytake/common/inpaint/timeline-events'
+import type { InpaintHistoryData, InpaintModelFamily } from '@storytake/common/inpaint/types'
+import { Logger } from '@storytake/common/logger'
+import { SSEFactory } from '@storytake/common/sse/factory'
 import {
   copyStoredFile,
   keyIsUnder,
   parseStoreUri,
   storeUri,
-} from '@reelmakeeasy/common/storage/stored-files'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
-import { hexToUuidV4 } from '@reelmakeeasy/common/utils/uuid'
-import { createClient } from '@reelmakeeasy/common/workflow/client'
-import { resolveTaskQueueForClient } from '@reelmakeeasy/common/workflow/task-queue'
-import { getWorkflowId } from '@reelmakeeasy/common/workflow/workflow-id'
-import { withWorkflowRevival } from '@reelmakeeasy/common/workflow/workflow-revival'
+} from '@storytake/common/storage/stored-files'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
+import { hexToUuidV4 } from '@storytake/common/utils/uuid'
+import { createClient } from '@storytake/common/workflow/client'
+import { resolveTaskQueueForClient } from '@storytake/common/workflow/task-queue'
+import { getWorkflowId } from '@storytake/common/workflow/workflow-id'
+import { withWorkflowRevival } from '@storytake/common/workflow/workflow-revival'
 import {
   WorkflowExecutionAlreadyStartedError,
   WorkflowUpdateFailedError,
-} from '@reelmakeeasy/workflow-engine/client'
-import { ApplicationFailure, WorkflowNotFoundError } from '@reelmakeeasy/workflow-engine/common'
+} from '@storytake/workflow-engine/client'
+import { ApplicationFailure, WorkflowNotFoundError } from '@storytake/workflow-engine/common'
 import { BadRequestException, Injectable, UnauthorizedException } from '@nestjs/common'
 import type { InpaintTimelineEventsResponse } from '@shared/types/api/long-take'
 import type { ProjectForBackend } from '@shared/types/api/project'

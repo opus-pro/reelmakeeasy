@@ -1,11 +1,11 @@
 'use client'
 
-import type { RankingFonts } from '@reelmakeeasy/common/ranking/ranking-overlay'
+import type { RankingFonts } from '@storytake/common/ranking/ranking-overlay'
 import {
   RANKING_FONT_FACES,
   RANKING_FONT_IDS,
   rankingFontFamily,
-} from '@reelmakeeasy/common/ranking/ranking-type'
+} from '@storytake/common/ranking/ranking-type'
 
 /** The family name the studio loads Montserrat under (its own, so nothing else is affected). */
 const FAMILY = 'RME Ranking'

@@ -28,8 +28,8 @@
 
 import { createHash } from 'node:crypto'
 
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import { logger } from '@reelmakeeasy/common/logger'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import { logger } from '@storytake/common/logger'
 import { Readability } from '@mozilla/readability'
 import { JSDOM, VirtualConsole } from 'jsdom'
 import { type BrowserContext, chromium } from 'playwright'

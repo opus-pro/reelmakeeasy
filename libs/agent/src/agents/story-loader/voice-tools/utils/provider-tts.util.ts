@@ -1,20 +1,20 @@
 import { readFile, rm } from 'node:fs/promises'
 import os from 'node:os'
 
-import { elevenLabsTtsModelId } from '@reelmakeeasy/common/asr/elevenlabs'
-import { hasElevenLabsKey, NEEDS_ELEVENLABS_KEY } from '@reelmakeeasy/common/elevenlabs/key'
-import { logger } from '@reelmakeeasy/common/logger'
-import { defaultVoice } from '@reelmakeeasy/common/tts/default-voice'
-import { stripDeliveryMarkup } from '@reelmakeeasy/common/tts/delivery-markup'
+import { elevenLabsTtsModelId } from '@storytake/common/asr/elevenlabs'
+import { hasElevenLabsKey, NEEDS_ELEVENLABS_KEY } from '@storytake/common/elevenlabs/key'
+import { logger } from '@storytake/common/logger'
+import { defaultVoice } from '@storytake/common/tts/default-voice'
+import { stripDeliveryMarkup } from '@storytake/common/tts/delivery-markup'
 import {
   elevenLabsFalModelName,
   generateElevenLabsViaFal,
-} from '@reelmakeeasy/common/tts/elevenlabs-fal'
+} from '@storytake/common/tts/elevenlabs-fal'
 import {
   falMinimaxModelName,
   falMinimaxTtsEndpoint,
   textToSpeech as falMinimaxTextToSpeech,
-} from '@reelmakeeasy/common/tts/fal-minimax'
+} from '@storytake/common/tts/fal-minimax'
 import {
   falTtsModelName,
   falTtsProviderForVoiceId,
@@ -22,27 +22,27 @@ import {
   qwen3PresetSpeaker,
   type Qwen3Speaker,
   qwen3TextToSpeech,
-} from '@reelmakeeasy/common/tts/fal-tts'
-import { geminiTextToSpeech, geminiTtsModelName } from '@reelmakeeasy/common/tts/gemini-tts'
-import { geminiPresetIdForLegacyName, isGeminiVoiceId } from '@reelmakeeasy/common/tts/gemini-voices'
-import { resolveLanguageBoostFromScriptLanguage } from '@reelmakeeasy/common/tts/language-config'
+} from '@storytake/common/tts/fal-tts'
+import { geminiTextToSpeech, geminiTtsModelName } from '@storytake/common/tts/gemini-tts'
+import { geminiPresetIdForLegacyName, isGeminiVoiceId } from '@storytake/common/tts/gemini-voices'
+import { resolveLanguageBoostFromScriptLanguage } from '@storytake/common/tts/language-config'
 import {
   isBytePlusReferenceVoiceId,
   isGeminiPresetVoiceId,
   isRetiredVoiceId,
-} from '@reelmakeeasy/common/tts/legacy-voices'
-import { localTtsSupports } from '@reelmakeeasy/common/tts/local-tts'
-import { falElevenLabsVoice } from '@reelmakeeasy/common/tts/preset-voices'
-import { qwen3VoiceReference } from '@reelmakeeasy/common/tts/qwen3-voice'
-import { hasGeminiKey, NEEDS_GEMINI_KEY } from '@reelmakeeasy/common/tts/voice-engines'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { sanitizeForTts } from '@reelmakeeasy/common/utils/tts-sanitize'
-import { currentGenerationProvider } from '@reelmakeeasy/llm/registry'
+} from '@storytake/common/tts/legacy-voices'
+import { localTtsSupports } from '@storytake/common/tts/local-tts'
+import { falElevenLabsVoice } from '@storytake/common/tts/preset-voices'
+import { qwen3VoiceReference } from '@storytake/common/tts/qwen3-voice'
+import { hasGeminiKey, NEEDS_GEMINI_KEY } from '@storytake/common/tts/voice-engines'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { sanitizeForTts } from '@storytake/common/utils/tts-sanitize'
+import { currentGenerationProvider } from '@storytake/llm/registry'
 import { getUserVoiceCloneDataService } from '@shared/db-access-layer'
 
 import { generateTTSAudio as elevenLabsGenerateTTS } from './elevenlabs-audio-pipeline.util'
 
-export { isGeminiPresetVoiceId } from '@reelmakeeasy/common/tts/legacy-voices'
+export { isGeminiPresetVoiceId } from '@storytake/common/tts/legacy-voices'
 
 /**
  * Where speech is synthesized:

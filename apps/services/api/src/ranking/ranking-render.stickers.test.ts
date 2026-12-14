@@ -3,10 +3,10 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { stickerMotionExpr } from '@reelmakeeasy/common/ranking/ranking-motion'
+import { stickerMotionExpr } from '@storytake/common/ranking/ranking-motion'
 import type { RankingSticker } from '@shared/types/api/ranking'
 
-import { newRankingProject, rankingTimeline } from '@reelmakeeasy/common/ranking/ranking-project'
+import { newRankingProject, rankingTimeline } from '@storytake/common/ranking/ranking-project'
 
 import { run, segmentArgs } from './ranking-render'
 import { stickerLayers } from './ranking.service'

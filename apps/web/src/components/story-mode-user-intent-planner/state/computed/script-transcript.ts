@@ -1,5 +1,5 @@
-import { createMapFn, createWeakMapFn } from '@reelmakeeasy/common/utils/memo-fn'
-import { countWords } from '@reelmakeeasy/common/utils/text'
+import { createMapFn, createWeakMapFn } from '@storytake/common/utils/memo-fn'
+import { countWords } from '@storytake/common/utils/text'
 import { atom } from 'jotai'
 
 import {

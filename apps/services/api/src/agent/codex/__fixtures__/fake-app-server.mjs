@@ -122,7 +122,7 @@ function ask(threadId, turnId, turnDone) {
   pending.set(turnId, { askId: request.id, threadId, timer: null })
 }
 
-/** `--tool-call`: after turn/start, asks the client to run the `ping` tool (a ReelMakeEasy
+/** `--tool-call`: after turn/start, asks the client to run the `ping` tool (a Storytake
  *  dynamic tool), then finishes the turn with the tool's answer as the agent message. */
 function toolCall(threadId, turnId, turnDone) {
   const callId = 'exec-' + turnId

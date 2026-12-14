@@ -1,8 +1,8 @@
-import { SFX_DESCRIPTIONS, SFX_NAMES } from '@reelmakeeasy/common/motion-reel/sfx'
+import { SFX_DESCRIPTIONS, SFX_NAMES } from '@storytake/common/motion-reel/sfx'
 
 import { MUSIC_COMPOSER_SKILL_NAME } from './music-composer-skill'
 
-export const MOTION_REEL_SKILL_NAME = 'reelmakeeasy-motion-reel'
+export const MOTION_REEL_SKILL_NAME = 'storytake-motion-reel'
 
 /** The tools a Motion Reel chat has (agent-tools.ts implements them). */
 export const MOTION_STILL_TOOL = 'motion_still'
@@ -12,18 +12,18 @@ export const MOTION_SETUP_TOOL = 'motion_setup'
 export const MOTION_REVIEW_TOOL = 'motion_review'
 
 /**
- * The `reelmakeeasy-motion-reel` skill: the mechanics of a Motion Reel (what ReelMakeEasy sets up
+ * The `storytake-motion-reel` skill: the mechanics of a Motion Reel (what Storytake sets up
  * in `reel/`, its helpers, the tools and the hard technical rules) plus the owner's rules for pace,
  * how scenes join (depth as one tool, not the whole look), answering the music with new things (no
  * pulse on every beat or note), stall-free motion and the review loop. The look comes from the reel's type and
- * the user. ReelMakeEasy writes it into the agent's skills at every session start;
- * `skills/reelmakeeasy-motion-reel/SKILL.md` is the checked-in copy.
+ * the user. Storytake writes it into the agent's skills at every session start;
+ * `skills/storytake-motion-reel/SKILL.md` is the checked-in copy.
  */
 export function renderMotionReelSkill(): string {
   return [
     '---',
     `name: ${MOTION_REEL_SKILL_NAME}`,
-    'description: The mechanics of a ReelMakeEasy Motion Reel (a short motion-graphics video in Remotion, timed to its music), with its project files, helpers, tools, technical rules and its rules for pace, transitions and review. Use in every Motion Reel chat, before planning, writing scenes, rendering or changing a reel.',
+    'description: The mechanics of a Storytake Motion Reel (a short motion-graphics video in Remotion, timed to its music), with its project files, helpers, tools, technical rules and its rules for pace, transitions and review. Use in every Motion Reel chat, before planning, writing scenes, rendering or changing a reel.',
     '---',
     '',
     '# Motion Reels',
@@ -32,21 +32,21 @@ export function renderMotionReelSkill(): string {
     '',
     '## The project',
     '',
-    `ReelMakeEasy sets the project up in \`reel/\`: before your first turn when the user filled in the setup card, or when you call \`${MOTION_SETUP_TOOL}\` in an Advanced chat (call it with no arguments first to list the reel types, lengths, frames and music). Either way you get:`,
+    `Storytake sets the project up in \`reel/\`: before your first turn when the user filled in the setup card, or when you call \`${MOTION_SETUP_TOOL}\` in an Advanced chat (call it with no arguments first to list the reel types, lengths, frames and music). Either way you get:`,
     '- `reel/brief.md`: what the user asked for: the type (`launch`, a product launch, or `showreel`, a motion reel), subject, length, frame, music and reference.',
     '- `reel/music-map.md`: the music bar by bar, in beat numbers: its sections and energy, and where the kicks, snares, melody notes (accents marked) and chord changes fall.',
     "- `reel/public/reel.json`: size, frame rate, length in whole bars, tempo, the music's beats, bar starts and strongest hits, and its `events` (the music map's data), in seconds from the reel's first frame.",
     "- `reel/public/music.wav`: the music, already trimmed to the reel's bars (absent for a reel without music, which runs on a steady grid).",
     '- `reel/public/sfx/*.wav`: the sound pack (below).',
     "- `reel/public/reference/`: when the user gave a reference. A video: `contact-sheet.png` (16 frames of its opening) and `rhythm.json` (its cuts and how they sit on its beat); take its look and rhythm, never its content. A website: `site-1.png` to `site-3.png` (its home page, top to bottom) and `brand.json` (colours, fonts, headline); when it is the subject's own, its colours, words and screenshots may go in the reel (`<Img src={staticFile('reference/site-1.png')} />`).",
-    '- `reel/src/grid.ts`, `reel/src/kit.tsx` and `reel/src/transitions.tsx`: the helpers below. ReelMakeEasy owns them and refreshes them: use them, never edit them. `reel/src/Reel.tsx` is a starter you replace; put your scenes and own helpers in `reel/src/scenes/`.',
+    '- `reel/src/grid.ts`, `reel/src/kit.tsx` and `reel/src/transitions.tsx`: the helpers below. Storytake owns them and refreshes them: use them, never edit them. `reel/src/Reel.tsx` is a starter you replace; put your scenes and own helpers in `reel/src/scenes/`.',
     '- `reel/plan.md` is yours to write; the Tasks panel shows it to the user.',
     '',
     '## The plan',
     '',
     'Write `reel/plan.md` before you build, one short block per scene: its seconds and its beats or bars (`bar(2)` to `bar(4)`); the one idea it shows; what is on screen and where; its transition in and out and how each joins the neighbouring scene (and, for the one or two moments that use depth, what waits behind); and what keeps moving. Then write the plan in your reply text too, not only in your thinking (the user sees neither your thinking nor the file): one short line per scene with its beats or bars. Only then ask whether to build it, below the plan in the same reply; never ask "Build this plan?" without the plan above it. When the user changes something, update `plan.md` and show the new plan again.',
     '',
-    'Remotion is installed. Its own skills (`remotion-best-practices`, `remotion-markup`, `remotion-multimedia`) have its API in detail; where they differ, follow this skill (here ReelMakeEasy sets the project up and renders).',
+    'Remotion is installed. Its own skills (`remotion-best-practices`, `remotion-markup`, `remotion-multimedia`) have its API in detail; where they differ, follow this skill (here Storytake sets the project up and renders).',
     '',
     '## Pace',
     '',

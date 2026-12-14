@@ -13,8 +13,8 @@
 // auto_apply mapper exists for this tool, so the activity only produces the
 // descriptions artifact (no spec ops).
 
-import type { AssetDescriptionsArtifact } from '@reelmakeeasy/uip-planner-runtime'
-import { runDescribeUploadedImagesTool } from '@reelmakeeasy/uip-planner-runtime'
+import type { AssetDescriptionsArtifact } from '@storytake/uip-planner-runtime'
+import { runDescribeUploadedImagesTool } from '@storytake/uip-planner-runtime'
 
 import { prepareToolRuntime, toToolOutcome } from './runtime'
 import type { ToolActivityInput, ToolActivityResult } from './types'

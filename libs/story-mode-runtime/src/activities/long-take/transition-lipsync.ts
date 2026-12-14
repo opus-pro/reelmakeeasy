@@ -1,12 +1,12 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 
-import { reportFalDirectCost } from '@reelmakeeasy/common/llm/fal-direct-cost'
-import { runFfmpeg } from '@reelmakeeasy/common/utils/cmdline'
-import { downloadHttpResource } from '@reelmakeeasy/common/utils/download'
-import { fal } from '@reelmakeeasy/llm'
-import { klingLipsyncEndpoint } from '@reelmakeeasy/llm/adapters'
-import { type LipsyncCaps, resolveRole } from '@reelmakeeasy/llm/registry'
+import { reportFalDirectCost } from '@storytake/common/llm/fal-direct-cost'
+import { runFfmpeg } from '@storytake/common/utils/cmdline'
+import { downloadHttpResource } from '@storytake/common/utils/download'
+import { fal } from '@storytake/llm'
+import { klingLipsyncEndpoint } from '@storytake/llm/adapters'
+import { type LipsyncCaps, resolveRole } from '@storytake/llm/registry'
 
 import { downloadAssetToLocal, formatError, formatLogFields, logger } from './common'
 

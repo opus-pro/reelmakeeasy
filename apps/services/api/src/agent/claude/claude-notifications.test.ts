@@ -120,12 +120,12 @@ describe('ClaudeTurnTranslator', () => {
     ).toEqual([{ itemId: 'm2:0', text: 'Ok.', type: 'message' }])
   })
 
-  it('shows a ReelMakeEasy tool with its summary, then its outcome', () => {
+  it('shows a Storytake tool with its summary, then its outcome', () => {
     const t = new ClaudeTurnTranslator('turn-1')
     const input = { prompt: 'calmer', transitionId: 'transition_2' }
     const [started] = ui(
       t,
-      assistant([{ id: 'tu1', input, name: 'mcp__reelmakeeasy__regenerate_clip', type: 'tool_use' }]),
+      assistant([{ id: 'tu1', input, name: 'mcp__storytake__regenerate_clip', type: 'tool_use' }]),
     )
     expect(started).toEqual({
       itemId: 'tu1',
@@ -140,7 +140,7 @@ describe('ClaudeTurnTranslator', () => {
     ui(
       t,
       assistant([
-        { id: 'tu2', input: {}, name: 'mcp__reelmakeeasy__render_video', type: 'tool_use' },
+        { id: 'tu2', input: {}, name: 'mcp__storytake__render_video', type: 'tool_use' },
       ]),
     )
     expect(ui(t, toolResult('tu2', 'ok'))).toEqual([
@@ -157,7 +157,7 @@ describe('ClaudeTurnTranslator', () => {
           {
             id: 'g1',
             input: { prompt: 'fox' },
-            name: 'mcp__reelmakeeasy__generate_image',
+            name: 'mcp__storytake__generate_image',
             type: 'tool_use',
           },
         ]),
@@ -170,7 +170,7 @@ describe('ClaudeTurnTranslator', () => {
     ui(
       t2,
       assistant([
-        { id: 'g2', input: {}, name: 'mcp__reelmakeeasy__generate_image', type: 'tool_use' },
+        { id: 'g2', input: {}, name: 'mcp__storytake__generate_image', type: 'tool_use' },
       ]),
     )
     expect(ui(t2, toolResult('g2', "The image couldn't be made: x", true))).toEqual([

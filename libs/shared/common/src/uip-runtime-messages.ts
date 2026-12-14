@@ -1,12 +1,12 @@
 /**
  * UIP runtime-injected, user-facing messages shared between the two orchestrators:
- * V1 (`@reelmakeeasy/uip-planner-runtime` reply-vocab / planner-actions) and V2
+ * V1 (`@storytake/uip-planner-runtime` reply-vocab / planner-actions) and V2
  * (`story-mode-runtime` workflow execute-decision). These are runtime invariants,
  * not planner decisions, so both orchestrators must emit identical copy.
  *
  * This module is the single source of truth and is safe to import from workflow
  * code: V2's execute-decision is workflow code, which keeps clear of value imports
- * from `@reelmakeeasy/uip-planner-runtime` (to stay light) but may import `@reelmakeeasy/common`.
+ * from `@storytake/uip-planner-runtime` (to stay light) but may import `@storytake/common`.
  */
 
 /**

@@ -1,6 +1,6 @@
-import type { Content } from '@reelmakeeasy/common/llm'
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import type { Content } from '@storytake/common/llm'
+import { completion } from '@storytake/common/llm/completion'
+import { createSubLogger } from '@storytake/common/logger'
 import type { ModelSelectorAnalyticsTier } from '@shared/types/model-selector-analytics-tier'
 
 import { PLANNER_TOOL_MODELS } from '../model-config'

@@ -1,6 +1,6 @@
 'use client'
 
-import { AspectRatio, AssetState, GenerateAssetResult } from '@reelmakeeasy/common/media/types'
+import { AspectRatio, AssetState, GenerateAssetResult } from '@storytake/common/media/types'
 import { useMutation } from '@tanstack/react-query'
 import { useCallback, useEffect, useRef } from 'react'
 

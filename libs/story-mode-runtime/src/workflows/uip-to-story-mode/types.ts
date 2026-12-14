@@ -5,8 +5,8 @@
  * reusing existing story-mode stage functions and activities.
  */
 
-import type { GenerationResolution } from '@reelmakeeasy/common/media/types'
-import type { LongVideoAttemptSource } from '@reelmakeeasy/common/story-mode/long-video-attribution'
+import type { GenerationResolution } from '@storytake/common/media/types'
+import type { LongVideoAttemptSource } from '@storytake/common/story-mode/long-video-attribution'
 import type { ModelSelectorAnalyticsTier } from '@shared/types/model-selector-analytics-tier'
 import type { DebugSettings } from '@shared/types/project/debug-settings'
 

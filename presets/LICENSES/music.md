@@ -1,6 +1,6 @@
 # Music in the preset pack
 
-The music library (`music/`) ships these tracks, made for ReelMakeEasy on 2026-10-15 with
+The music library (`music/`) ships these tracks, made for Storytake on 2026-10-15 with
 ElevenLabs Music v2.5 through fal (`fal-ai/elevenlabs/music/v2.5`, instrumental only), each
 cut to 60 seconds, faded and levelled. They are AI-generated and used commercially under
 the fal and ElevenLabs terms; no credit is needed in videos that use them.
@@ -14,7 +14,7 @@ the fal and ElevenLabs terms; no credit is needed in videos that use them.
 
 ## Motion Reel music
 
-Motion Reels (`motion-reel/music/`) ship these tracks, made for ReelMakeEasy on 2026-10-17 with
+Motion Reels (`motion-reel/music/`) ship these tracks, made for Storytake on 2026-10-17 with
 ElevenLabs Music v2.5 through fal (`fal-ai/elevenlabs/music`, instrumental only), 60 seconds each.
 They are AI-generated and used commercially under the fal and ElevenLabs terms; no credit is needed
 in videos that use them. The tempo is the one measured on the track (the beat grid uses it).

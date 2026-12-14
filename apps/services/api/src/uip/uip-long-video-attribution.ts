@@ -4,7 +4,7 @@ import {
   isLongVideoScriptDuration,
   type LongVideoAttemptSource,
   textHasLongVideoDurationMention,
-} from '@reelmakeeasy/common/story-mode/long-video-attribution'
+} from '@storytake/common/story-mode/long-video-attribution'
 
 import { normalizeTimeline } from './uip-timeline-transformers'
 import type { AssistantMessageEvent, TimelineFile, UserMessageEvent } from './uip-timeline-types'

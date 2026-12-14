@@ -7,15 +7,15 @@ import { geminiForcedAlignment, geminiTranscribeFile, toTranscription } from './
 const mockCreateInteraction = jest.fn()
 const mockUpload = jest.fn()
 
-jest.mock('@reelmakeeasy/llm', () => ({
-  modelOutput: jest.requireActual('@reelmakeeasy/llm/google').modelOutput,
+jest.mock('@storytake/llm', () => ({
+  modelOutput: jest.requireActual('@storytake/llm/google').modelOutput,
   runGoogle: {
     createInteraction: (...args: unknown[]) => mockCreateInteraction(...args),
     upload: (...args: unknown[]) => mockUpload(...args),
   },
 }))
-jest.mock('@reelmakeeasy/llm/registry', () => ({
-  ...jest.requireActual('@reelmakeeasy/llm/registry'),
+jest.mock('@storytake/llm/registry', () => ({
+  ...jest.requireActual('@storytake/llm/registry'),
   resolveRole: (role: string) =>
     role === 'speech.align'
       ? {

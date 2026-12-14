@@ -1,6 +1,6 @@
-import { logger } from '@reelmakeeasy/common/logger'
-import { serveWorkers } from '@reelmakeeasy/common/workflow/worker'
-import { initLogConfig } from '@reelmakeeasy/story-mode-runtime'
+import { logger } from '@storytake/common/logger'
+import { serveWorkers } from '@storytake/common/workflow/worker'
+import { initLogConfig } from '@storytake/story-mode-runtime'
 
 import { getBrandExtractionWorkerConfig } from './workers/worker-brand-extraction'
 import { getImageApiWorkerConfig } from './workers/worker-image-api'

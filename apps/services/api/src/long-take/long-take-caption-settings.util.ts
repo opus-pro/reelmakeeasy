@@ -1,7 +1,7 @@
 import {
   CaptionStyleSettingsError,
   normalizeCaptionStyleSettings,
-} from '@reelmakeeasy/common/adapters/caption/caption-style'
+} from '@storytake/common/adapters/caption/caption-style'
 import { BadRequestException } from '@nestjs/common'
 import type { CaptionStyleSettings } from '@shared/types/api/caption-style'
 

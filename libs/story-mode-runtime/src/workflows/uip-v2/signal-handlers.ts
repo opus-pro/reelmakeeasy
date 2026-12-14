@@ -8,7 +8,7 @@
  * reset / persist trigger for the background loop) but does not wake the planner.
  * Dedup is by `actionId` against `state.seenActionIds`.
  *
- * Value imports are local pure modules + `@reelmakeeasy/workflow-engine/workflow`
+ * Value imports are local pure modules + `@storytake/workflow-engine/workflow`
  * only. Query handlers MUST NOT call foldSession (the API folds the raw events
  * into a SessionState on its side).
  *
@@ -16,8 +16,8 @@
  * handlers add the human-readable `timestamp` from the same clock.
  */
 
-import type { PatchOp, UipSessionWorkflowParams } from '@reelmakeeasy/uip-planner-runtime'
-import { setHandler, uuid4 } from '@reelmakeeasy/workflow-engine/workflow'
+import type { PatchOp, UipSessionWorkflowParams } from '@storytake/uip-planner-runtime'
+import { setHandler, uuid4 } from '@storytake/workflow-engine/workflow'
 
 import {
   brandBriefSubmitSignal,

@@ -5,14 +5,14 @@ import {
   rankingAdvice,
   rankingProblems,
   withRankCount,
-} from '@reelmakeeasy/common/ranking/ranking-project'
+} from '@storytake/common/ranking/ranking-project'
 import {
   applyRankingTemplate,
   missingTemplateSounds,
-} from '@reelmakeeasy/common/ranking/ranking-template'
-import { storeUri } from '@reelmakeeasy/common/storage/address'
-import { filePath, fileStore } from '@reelmakeeasy/common/storage/file-store'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/ranking/ranking-template'
+import { storeUri } from '@storytake/common/storage/address'
+import { filePath, fileStore } from '@storytake/common/storage/file-store'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import type { RankingProject, RankingTemplate } from '@shared/types/api/ranking'
 
 import type { SoundLibraryService } from '../sound-library/sound-library.service'

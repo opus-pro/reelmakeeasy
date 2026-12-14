@@ -1,5 +1,5 @@
-import type { Model } from '@reelmakeeasy/common/llm'
-import { completion } from '@reelmakeeasy/common/llm'
+import type { Model } from '@storytake/common/llm'
+import { completion } from '@storytake/common/llm'
 
 import type {
   GeminiVisionParams,

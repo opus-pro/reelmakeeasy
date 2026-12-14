@@ -232,7 +232,7 @@ interface FrameChecks {
 /** Run every meter on one clip. Throws only when ffmpeg can't read the clip. */
 export async function measureBeatLoopClip(input: BeatLoopClipQaInput): Promise<BeatLoopClipQa> {
   const workDir =
-    input.workDir ?? (await mkdtemp(path.join(os.tmpdir(), 'reelmakeeasy-beat-loop-qa-')))
+    input.workDir ?? (await mkdtemp(path.join(os.tmpdir(), 'storytake-beat-loop-qa-')))
   try {
     await mkdir(workDir, { recursive: true })
     const probe = await probeClip(input.clipPath)

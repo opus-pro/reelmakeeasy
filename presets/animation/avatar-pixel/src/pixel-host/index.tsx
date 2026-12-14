@@ -15,7 +15,7 @@ import { type Engine, type PixelEpisode, PixelStage, THREE } from '../pixel'
 /**
  * The Avatar explainer in Pixel art: the pixel stage with your world in it (built in `build`, as
  * the 8-bit skill builds an episode) and the avatar drawn into it on the same pixel grid, posed
- * from the voice and your cues (lip sync, blinks, gestures and their sounds). ReelMakeEasy owns
+ * from the voice and your cues (lip sync, blinks, gestures and their sounds). Storytake owns
  * it: use it, never edit it.
  *
  * - A 3D avatar stands in the scene: `build(E, host)` gets `host.root` (the waist at the origin,

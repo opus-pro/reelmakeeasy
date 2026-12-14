@@ -1,7 +1,7 @@
-import type { Spec } from '@reelmakeeasy/uip-planner-runtime'
-import { extractScriptFromSpec } from '@reelmakeeasy/uip-planner-runtime'
-import { createPlannerStorage } from '@reelmakeeasy/uip-planner-runtime/persistence'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/common'
+import type { Spec } from '@storytake/uip-planner-runtime'
+import { extractScriptFromSpec } from '@storytake/uip-planner-runtime'
+import { createPlannerStorage } from '@storytake/uip-planner-runtime/persistence'
+import { ApplicationFailure } from '@storytake/workflow-engine/common'
 
 import type {
   SeedV3PlaygroundShadowActivityParams,

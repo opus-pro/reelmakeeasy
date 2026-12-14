@@ -4,11 +4,11 @@ import * as os from 'node:os'
 import { join } from 'node:path'
 import * as path from 'node:path'
 
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { storeUriToUrl } from '@reelmakeeasy/common/storage/address'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { Logger } from '@storytake/common/logger'
+import { storeUriToUrl } from '@storytake/common/storage/address'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   copyStoredFile,
   deleteStoredFile,
@@ -24,7 +24,7 @@ import {
   uploadBufferToStore,
   uploadWorkspaceFile,
   workspaceUri,
-} from '@reelmakeeasy/common/storage/stored-files'
+} from '@storytake/common/storage/stored-files'
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
 
 import { PrismaService } from '../prisma/prisma.service'
@@ -42,7 +42,7 @@ import {
   resolveAttachmentCopySourceUri,
 } from './media-project-copy.util'
 import { resolveUploadedFileUri } from './uploaded-file-uri'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 
 const logger = new Logger('MediaService')
 

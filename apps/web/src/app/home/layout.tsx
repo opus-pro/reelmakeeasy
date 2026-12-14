@@ -1,4 +1,4 @@
-import { API_ORIGIN } from '@reelmakeeasy/common/constant/domain'
+import { API_ORIGIN } from '@storytake/common/constant/domain'
 
 /**
  * Home-scoped layout. Its only job (besides rendering children) is to emit a

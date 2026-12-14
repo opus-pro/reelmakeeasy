@@ -1,5 +1,5 @@
 /**
- * How a ReelMakeEasy video opens: proven short-video opener templates and the rules for filling
+ * How a Storytake video opens: proven short-video opener templates and the rules for filling
  * them. One source for the Easy flow's openings step (and, later, the
  * video-craft skill). The templates are the owner's list of the 30 openers most used in short
  * videos; Codex picks the ones that fit a video and fills in the brackets.

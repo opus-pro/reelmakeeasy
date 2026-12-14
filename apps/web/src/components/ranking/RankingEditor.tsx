@@ -14,8 +14,8 @@ import {
   rankingItemId,
   rankingTimeline,
   revealOrder,
-} from '@reelmakeeasy/common/ranking/ranking-project'
-import { RANKING_FONT_FACES, RANKING_FONT_IDS } from '@reelmakeeasy/common/ranking/ranking-type'
+} from '@storytake/common/ranking/ranking-project'
+import { RANKING_FONT_FACES, RANKING_FONT_IDS } from '@storytake/common/ranking/ranking-type'
 import type {
   RankingCue,
   RankingFontId,

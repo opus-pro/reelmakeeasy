@@ -1,4 +1,4 @@
-import { resetGenerationProviderForTesting, setGenerationProvider } from '@reelmakeeasy/llm/registry'
+import { resetGenerationProviderForTesting, setGenerationProvider } from '@storytake/llm/registry'
 
 import { isElevenLabsFalModel } from './elevenlabs-fal'
 

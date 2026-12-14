@@ -1,6 +1,6 @@
 'use client'
 
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
+import type { AspectRatio } from '@storytake/common/media/types'
 import { Button, cn, Popover } from '@shared/ui'
 import React, { useState } from 'react'
 

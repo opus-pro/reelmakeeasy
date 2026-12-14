@@ -8,7 +8,7 @@
  * intended action to the API, and the API returns the real decision.
  */
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 
 import { postToInternalApi } from './common'
 

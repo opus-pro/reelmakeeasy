@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 
-import { LLM } from '@reelmakeeasy/llm'
+import { LLM } from '@storytake/llm'
 import {
   fallbacksFor,
   type ResolvedModel,
@@ -9,7 +9,7 @@ import {
   type VideoCaps,
   videoModeForFrames,
   type VideoRole,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 
 import type { CircuitBreakerInstance } from '../circuit-breaker'
 import { resolveBreakerScope } from '../circuit-breaker'

@@ -1,4 +1,4 @@
-import { normalizeStyleInstruction } from '@reelmakeeasy/common/uip/normalization'
+import { normalizeStyleInstruction } from '@storytake/common/uip/normalization'
 
 import { GlobalConstraints, Meta, OpenQuestion, Shot, Spec, VisualScript } from './types'
 

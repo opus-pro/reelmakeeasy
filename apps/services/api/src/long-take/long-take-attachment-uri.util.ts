@@ -1,6 +1,6 @@
 import path from 'node:path/posix'
 
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
 
 export function buildProjectStorageUri(projectId: string, relativePath: string): string {
   return new ProjectStore(projectId).getFullPath(relativePath)

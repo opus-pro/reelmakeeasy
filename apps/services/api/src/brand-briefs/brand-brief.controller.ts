@@ -12,10 +12,10 @@ import {
   Sse,
   UseGuards,
 } from '@nestjs/common'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { SSEFactory } from '@reelmakeeasy/common/sse/factory'
-import { normalizeBrandUrl } from '@reelmakeeasy/common/utils/normalize-brand-url'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+import { Logger } from '@storytake/common/logger'
+import { SSEFactory } from '@storytake/common/sse/factory'
+import { normalizeBrandUrl } from '@storytake/common/utils/normalize-brand-url'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import type { Observable } from 'rxjs'
 
 

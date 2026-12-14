@@ -1,12 +1,12 @@
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { STORY_MODE_ADMISSION_TIER } from '@reelmakeeasy/common/long-take/queue-admission'
+import { createSubLogger } from '@storytake/common/logger'
+import { STORY_MODE_ADMISSION_TIER } from '@storytake/common/long-take/queue-admission'
 import type {
   LongTakeAnchorIndex,
   LongTakeVisualScriptItem,
-} from '@reelmakeeasy/common/long-take/types'
-import { runWithContext } from '@reelmakeeasy/common/utils/req-ctx'
-import { resolveTaskQueueForClient } from '@reelmakeeasy/common/workflow/task-queue'
-import { getWorkflowId } from '@reelmakeeasy/common/workflow/workflow-id'
+} from '@storytake/common/long-take/types'
+import { runWithContext } from '@storytake/common/utils/req-ctx'
+import { resolveTaskQueueForClient } from '@storytake/common/workflow/task-queue'
+import { getWorkflowId } from '@storytake/common/workflow/workflow-id'
 import {
   type AnchorAssetPlanArtifact,
   brandStagedAssetsToUploads,
@@ -17,8 +17,8 @@ import {
   resolveEffectivePromptRoute,
   type Spec,
   UIP_PROMPT_ROUTES,
-} from '@reelmakeeasy/uip-planner-runtime'
-import { Client } from '@reelmakeeasy/workflow-engine/client'
+} from '@storytake/uip-planner-runtime'
+import { Client } from '@storytake/workflow-engine/client'
 import { BadRequestException, NotFoundException } from '@nestjs/common'
 
 import { PrismaService } from '../prisma/prisma.service'
@@ -64,8 +64,8 @@ export {
   resolveOrGeneratePreviewVoiceoverHandoff,
   resolvePreviewVoiceoverHandoff,
 } from './uip-preview-voiceover-handoff'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
-import { storeUri } from '@reelmakeeasy/common/storage/stored-files'
+import { fileStore } from '@storytake/common/storage/file-store'
+import { storeUri } from '@storytake/common/storage/stored-files'
 // Re-exported from their own module (kept here so existing importers -- the fast
 // orchestration and the field-mapping regression test -- resolve unchanged).
 export { buildLongTakeGlobalConstraintsJson, buildStyleSourceJson, isStylizableStyleRef }
@@ -349,7 +349,7 @@ export async function executeConfirmOrchestration(params: {
 
     try {
       // Wrap the workflow.start in runWithContext so the ReqCtxClientInterceptor
-      // can inject org_id / user_id into the workflow's x-reelmakeeasy-req-ctx header.
+      // can inject org_id / user_id into the workflow's x-storytake-req-ctx header.
       // Without this, auto-confirm sessions (triggered via the internal
       // /deadline-expired callback) start the workflow with an empty ReqContext.
       const requestedDurationSeconds = spec.meta?.mode_state?.duration_seconds

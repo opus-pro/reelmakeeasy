@@ -1,4 +1,4 @@
-import { VIDEO_NOT_RENDERED_ERROR_CODE } from '@reelmakeeasy/common/long-take/video-not-rendered'
+import { VIDEO_NOT_RENDERED_ERROR_CODE } from '@storytake/common/long-take/video-not-rendered'
 import type { LongTakeRenderRequest, UpscaleOutcome } from '@shared/types/api/long-take'
 import type { ModelSelectorAnalyticsTier } from '@shared/types/model-selector-analytics-tier'
 import { toast } from '@shared/ui'

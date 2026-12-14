@@ -1,4 +1,4 @@
-import { buildLongTakeBeatSheetExpertPrompt as buildClassicLongTakeBeatSheetExpertPrompt } from '@reelmakeeasy/common/long-take/prompts/long-take-beat-sheet-expert-prompt'
+import { buildLongTakeBeatSheetExpertPrompt as buildClassicLongTakeBeatSheetExpertPrompt } from '@storytake/common/long-take/prompts/long-take-beat-sheet-expert-prompt'
 
 import type { Pacing, UipPromptRoute } from '../types'
 

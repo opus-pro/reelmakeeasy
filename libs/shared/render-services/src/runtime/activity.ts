@@ -1,4 +1,4 @@
-import { activityInfo, heartbeat } from '@reelmakeeasy/workflow-engine/activity'
+import { activityInfo, heartbeat } from '@storytake/workflow-engine/activity'
 
 import { parseCompatibleRequest } from './abstract'
 import type { BaseJobContext, CompatibleTaskRequest, CompatibleTaskResponse } from './types'

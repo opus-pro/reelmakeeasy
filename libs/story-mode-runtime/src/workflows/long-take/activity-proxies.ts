@@ -1,14 +1,14 @@
-import { MUSIC_ANALYSIS_BASE_TASK_QUEUE } from '@reelmakeeasy/common/long-take/music-analysis-routing-constants'
+import { MUSIC_ANALYSIS_BASE_TASK_QUEUE } from '@storytake/common/long-take/music-analysis-routing-constants'
 import {
   getStoryModeImageApiTaskQueue,
   getStoryModeVideoApiTaskQueue,
-} from '@reelmakeeasy/common/long-take/story-mode-routing-constants'
+} from '@storytake/common/long-take/story-mode-routing-constants'
 import {
   getWorkflowScopedContext,
   proxyActivitiesWrapper,
   proxyLocalActivitiesWrapper,
-} from '@reelmakeeasy/common/workflow-runtime/workflow-tracer'
-import { workflowInfo } from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/common/workflow-runtime/workflow-tracer'
+import { workflowInfo } from '@storytake/workflow-engine/workflow'
 
 import type { analyzeMusicBeatGrid as analyzeMusicBeatGridActivity } from '../../activities/long-take/music-beat-grid'
 
@@ -138,7 +138,7 @@ export const {
 // analyzeMusicBeatGrid runs librosa via a Python subprocess and is registered ONLY on the dedicated
 // music-analysis worker (its own queue), so it is intentionally absent from the `activities` barrel.
 // `import type` keeps the heavy activity out of workflow code; we still type the proxy against
-// its real signature. The queue name is the bare literal from @reelmakeeasy/common.
+// its real signature. The queue name is the bare literal from @storytake/common.
 export const { analyzeMusicBeatGrid } = proxyActivitiesWrapper<{
   analyzeMusicBeatGrid: typeof analyzeMusicBeatGridActivity
 }>({

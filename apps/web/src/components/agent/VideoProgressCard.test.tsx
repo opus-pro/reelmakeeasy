@@ -1,4 +1,4 @@
-import { VIDEO_STARTED_MESSAGE } from '@reelmakeeasy/common/codex-agent/agent-transcript'
+import { VIDEO_STARTED_MESSAGE } from '@storytake/common/codex-agent/agent-transcript'
 import type { LongTakeStatus } from '@shared/types/api/long-take'
 import { act, render, screen } from '@testing-library/react'
 
@@ -39,7 +39,7 @@ function loopStatus(status: Partial<LongTakeStatus>, videoUrl: null | string) {
   }
 }
 
-/** The loop's card and ReelMakeEasy's "being made" line under it, as the chat shows them. */
+/** The loop's card and Storytake's "being made" line under it, as the chat shows them. */
 function Chat() {
   return (
     <ProjectProgressProvider projectIds={['p1']}>

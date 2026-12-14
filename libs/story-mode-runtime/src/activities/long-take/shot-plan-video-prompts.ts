@@ -1,5 +1,5 @@
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import type { Model } from '@reelmakeeasy/common/llm'
+import { JobContext } from '@storytake/common/job-context'
+import type { Model } from '@storytake/common/llm'
 
 import { runLongTakeCompletionWithRecord } from '../long-take-generation-record'
 

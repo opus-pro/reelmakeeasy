@@ -1,7 +1,7 @@
-import { STORYBOARD_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { logger } from '@reelmakeeasy/common/logger'
-import { VideoScript } from '@reelmakeeasy/common/types/video-script'
+import { STORYBOARD_PATHS } from '@storytake/common/agent-v2/paths'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { logger } from '@storytake/common/logger'
+import { VideoScript } from '@storytake/common/types/video-script'
 import { HttpException, Injectable } from '@nestjs/common'
 
 @Injectable()

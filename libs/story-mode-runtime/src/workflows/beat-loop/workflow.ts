@@ -10,16 +10,16 @@
 // clips it kept and their last frames are stored, so Try again, or a start after an API
 // restart, renders from the first clip not kept yet.
 
-import { STORY_MODE_ADMISSION_START_SIGNAL } from '@reelmakeeasy/common/long-take/story-mode-routing-constants'
-import type { LongTakeAdmissionTier } from '@reelmakeeasy/common/long-take/types'
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-tracer'
+import { STORY_MODE_ADMISSION_START_SIGNAL } from '@storytake/common/long-take/story-mode-routing-constants'
+import type { LongTakeAdmissionTier } from '@storytake/common/long-take/types'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-tracer'
 import {
   ApplicationFailure,
   condition,
   defineSignal,
   setHandler,
   workflowInfo,
-} from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/workflow-engine/workflow'
 
 import type { BeatLoopKeyframeResult } from '../../activities/beat-loop'
 import { createWorkflowLogger } from '../../utilities/workflow-logger'

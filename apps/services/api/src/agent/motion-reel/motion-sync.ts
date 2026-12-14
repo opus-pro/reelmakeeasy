@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import type { MusicEvents } from '@reelmakeeasy/common/motion-reel/beat-grid'
-import type { ReelJson } from '@reelmakeeasy/common/motion-reel/reel-config'
+import type { MusicEvents } from '@storytake/common/motion-reel/beat-grid'
+import type { ReelJson } from '@storytake/common/motion-reel/reel-config'
 
 import { run } from './motion-runtime'
 

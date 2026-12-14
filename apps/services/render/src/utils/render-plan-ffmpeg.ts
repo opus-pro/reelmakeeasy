@@ -14,8 +14,8 @@ import {
   buildCaptionOverlay,
   type CaptionOverlay,
   type CaptionSegment,
-} from '@reelmakeeasy/common/adapters/caption/caption-painter'
-import { logger } from '@reelmakeeasy/common/logger'
+} from '@storytake/common/adapters/caption/caption-painter'
+import { logger } from '@storytake/common/logger'
 import {
   AssetType,
   type AudioSeg,
@@ -25,8 +25,8 @@ import {
   SegType,
   type VideoSeg,
   type VKF,
-} from '@reelmakeeasy/common/types/render-plan-struct'
-import { runFfmpeg } from '@reelmakeeasy/common/utils/cmdline'
+} from '@storytake/common/types/render-plan-struct'
+import { runFfmpeg } from '@storytake/common/utils/cmdline'
 
 const execFileAsync = promisify(execFile)
 

@@ -1,7 +1,7 @@
 import type { TraceInfo } from '@shared/types/api/req-ctx'
 
 /**
- * Distributed tracing is not wired in ReelMakeEasy. These keep the call sites of
+ * Distributed tracing is not wired in Storytake. These keep the call sites of
  * the former APM integration compiling and return empty trace data.
  */
 export type BaseTraceOptions = {

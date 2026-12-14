@@ -13,8 +13,8 @@
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
 
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { isAgentV2 } from '@reelmakeeasy/common/constant/agent-v2'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { isAgentV2 } from '@storytake/common/constant/agent-v2'
 
 import { getSandboxedPath } from './utils'
 

@@ -1,5 +1,5 @@
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import { completion } from '@reelmakeeasy/common/llm'
+import { JobContext } from '@storytake/common/job-context'
+import { completion } from '@storytake/common/llm'
 import { z } from 'zod'
 
 import type {

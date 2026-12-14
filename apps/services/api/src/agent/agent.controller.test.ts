@@ -853,7 +853,7 @@ describe('AgentController', () => {
       )
     })
 
-    it('answers 503, in plain words, while ReelMakeEasy shuts down', () => {
+    it('answers 503, in plain words, while Storytake shuts down', () => {
       const resumeFlow = jest.fn(() => {
         throw new ShuttingDownError(S1)
       })
@@ -870,7 +870,7 @@ describe('AgentController', () => {
       )
 
       expect(() => controller.resume(S1)).toThrow(
-        new ServiceUnavailableException('ReelMakeEasy is restarting. Try again in a moment.'),
+        new ServiceUnavailableException('Storytake is restarting. Try again in a moment.'),
       )
     })
 

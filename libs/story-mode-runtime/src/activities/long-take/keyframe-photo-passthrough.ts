@@ -14,7 +14,7 @@
 
 import * as fs from 'node:fs'
 
-import { downloadStoredFile } from '@reelmakeeasy/common/storage/stored-files'
+import { downloadStoredFile } from '@storytake/common/storage/stored-files'
 import sharp from 'sharp'
 
 import type { LongTakeAnchorMeta } from './anchor-meta'

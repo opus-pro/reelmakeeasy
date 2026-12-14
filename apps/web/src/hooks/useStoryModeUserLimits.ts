@@ -1,7 +1,7 @@
 import {
   EXPANDED_STORY_MODE_LIMITS,
   type StoryModeUserLimits,
-} from '@reelmakeeasy/common/story-mode/user-limits'
+} from '@storytake/common/story-mode/user-limits'
 
 /**
  * Returns the effective Story Mode product limits for the current user.

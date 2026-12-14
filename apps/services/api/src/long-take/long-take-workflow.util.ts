@@ -1,24 +1,24 @@
 import path from 'node:path/posix'
 
 import { BadRequestException } from '@nestjs/common'
-import { readCaptionStyleSettings } from '@reelmakeeasy/common/adapters/caption/caption-style'
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import { projectPathResolver } from '@reelmakeeasy/common/agent-v2/util/project-path-resolver'
-import { completion } from '@reelmakeeasy/common/llm'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { getLongTakeRequestKey, LONG_TAKE_STATUS_TTL_SECONDS } from '@reelmakeeasy/common/long-take'
-import { type CameraStyle, sanitizeCameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
+import { readCaptionStyleSettings } from '@storytake/common/adapters/caption/caption-style'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import { projectPathResolver } from '@storytake/common/agent-v2/util/project-path-resolver'
+import { completion } from '@storytake/common/llm'
+import { Logger } from '@storytake/common/logger'
+import { getLongTakeRequestKey, LONG_TAKE_STATUS_TTL_SECONDS } from '@storytake/common/long-take'
+import { type CameraStyle, sanitizeCameraStyle } from '@storytake/common/long-take/camera-craft'
 import {
   estimateLongTakeAdmissionWaitSeconds,
   getLongTakeAdmissionQueuePosition,
   getLongTakeAdmissionState,
   type LongTakeAdmissionPayload,
-} from '@reelmakeeasy/common/long-take/queue-admission'
-import { STORY_MODE_STANDALONE_TASK_QUEUE } from '@reelmakeeasy/common/long-take/story-mode-routing-constants'
-import type { AspectRatio, GenerationResolution } from '@reelmakeeasy/common/media/types'
-import { parseModelSelectorAnalyticsTier } from '@reelmakeeasy/common/model-config/model-selector-analytics-tier'
-import { asStoreUri, isStoreUri, toSavedAddress } from '@reelmakeeasy/common/storage/address'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+} from '@storytake/common/long-take/queue-admission'
+import { STORY_MODE_STANDALONE_TASK_QUEUE } from '@storytake/common/long-take/story-mode-routing-constants'
+import type { AspectRatio, GenerationResolution } from '@storytake/common/media/types'
+import { parseModelSelectorAnalyticsTier } from '@storytake/common/model-config/model-selector-analytics-tier'
+import { asStoreUri, isStoreUri, toSavedAddress } from '@storytake/common/storage/address'
+import { fileStore } from '@storytake/common/storage/file-store'
 import {
   copyStoredFile,
   keyIsUnder,
@@ -26,15 +26,15 @@ import {
   storedFileExists,
   storeKeyOf,
   uploadBufferToStore,
-} from '@reelmakeeasy/common/storage/stored-files'
-import type { UserInfo } from '@reelmakeeasy/common/types/user'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { resolveTaskQueueForClient } from '@reelmakeeasy/common/workflow/task-queue'
+} from '@storytake/common/storage/stored-files'
+import type { UserInfo } from '@storytake/common/types/user'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { resolveTaskQueueForClient } from '@storytake/common/workflow/task-queue'
 import {
   buildImageDescriptionPrompt,
   type ImageDescriptionFilename,
   imageDescriptionSchema,
-} from '@reelmakeeasy/uip-planner-runtime/tools/describe-uploaded-images'
+} from '@storytake/uip-planner-runtime/tools/describe-uploaded-images'
 import type {
   LongTakeRenderSettings,
   LongTakeScriptGeneratorPath,
@@ -654,13 +654,13 @@ export async function resolveStoryModeTaskQueue(): Promise<string> {
 }
 
 export async function resolveUploadedAudioUrl(
-  createStorageFn: typeof import('@reelmakeeasy/common/agent-v2/storage/storage').createStorage,
+  createStorageFn: typeof import('@storytake/common/agent-v2/storage/storage').createStorage,
   storeUriToUrlFn: (uri: string) => string,
   audioVoiceoverPath: string,
   audioPath: null | string | undefined,
   projectId: string,
   preCreatedStorage?: Awaited<
-    ReturnType<typeof import('@reelmakeeasy/common/agent-v2/storage/storage').createStorage>
+    ReturnType<typeof import('@storytake/common/agent-v2/storage/storage').createStorage>
   > | null,
 ): Promise<null | string> {
   const requestedAudioPath = audioPath?.trim()

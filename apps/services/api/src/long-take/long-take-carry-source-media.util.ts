@@ -1,4 +1,4 @@
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 import {
   copyStoredFile,
   keyIsUnder,
@@ -6,7 +6,7 @@ import {
   storeKeyOf,
   storeUri,
   toStoreUri,
-} from '@reelmakeeasy/common/storage/stored-files'
+} from '@storytake/common/storage/stored-files'
 
 const logger = createSubLogger('long-take-carry-source-media')
 

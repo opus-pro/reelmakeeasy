@@ -27,15 +27,15 @@
 // Restyling anchors properly means driving the UIP anchor pipeline with the new
 // style while preserving passthrough, tracked separately.
 
-import { resolveLongTakeGenerationPromptRoute } from '@reelmakeeasy/common/long-take/prompt-route-generation'
-import { STORY_MODE_ADMISSION_START_SIGNAL } from '@reelmakeeasy/common/long-take/story-mode-routing-constants'
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-tracer'
+import { resolveLongTakeGenerationPromptRoute } from '@storytake/common/long-take/prompt-route-generation'
+import { STORY_MODE_ADMISSION_START_SIGNAL } from '@storytake/common/long-take/story-mode-routing-constants'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-tracer'
 import {
   condition,
   defineSignal,
   setHandler,
   workflowInfo,
-} from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/workflow-engine/workflow'
 
 import type { LongTakePromptRoute } from '../../long-take-prompt-router'
 import { createWorkflowLogger } from '../../utilities/workflow-logger'

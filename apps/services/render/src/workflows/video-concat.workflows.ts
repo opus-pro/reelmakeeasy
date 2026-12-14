@@ -2,7 +2,7 @@ import type {
   ConcatContext,
   ConcatVideoParams,
   ConcatVideoResult,
-} from '@reelmakeeasy/common/workflow/workflow/render/types'
+} from '@storytake/common/workflow/workflow/render/types'
 import { VideoConcatService } from '@shared/render-services/render'
 
 // ============================================================================

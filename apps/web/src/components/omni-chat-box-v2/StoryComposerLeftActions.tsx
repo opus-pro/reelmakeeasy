@@ -1,6 +1,6 @@
 'use client'
 
-import { AspectRatio } from '@reelmakeeasy/common/media/types'
+import { AspectRatio } from '@storytake/common/media/types'
 import { useSetAtom } from 'jotai'
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 

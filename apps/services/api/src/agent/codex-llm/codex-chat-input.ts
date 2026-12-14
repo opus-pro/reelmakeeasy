@@ -1,4 +1,4 @@
-import type { ChatTransportRequest } from '@reelmakeeasy/llm'
+import type { ChatTransportRequest } from '@storytake/llm'
 
 /** Appended to every pipeline call's instructions: Codex answers, it does not act. */
 export const CODEX_LLM_RULES =
@@ -48,7 +48,7 @@ function userInputs(content: ChatMessage['content']): CodexInputItem[] {
  *  CodexUnsupportedInputError for input_audio, file, or a tools array. */
 export function toCodexTurnInput(request: ChatTransportRequest): CodexTurnInput {
   if (request.tools?.length)
-    throw new CodexUnsupportedInputError("Codex can't call ReelMakeEasy's function tools")
+    throw new CodexUnsupportedInputError("Codex can't call Storytake's function tools")
   const system: string[] = []
   const input: CodexInputItem[] = []
   for (const message of request.messages as ChatMessage[]) {

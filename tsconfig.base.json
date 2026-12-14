@@ -72,7 +72,7 @@
     "allowSyntheticDefaultImports": true,
 
     // What: Allow importing .json files as typed modules.
-    // Why: libs/llm bundles reelmakeeasy.models.json as the registry fallback; esbuild inlines it.
+    // Why: libs/llm bundles storytake.models.json as the registry fallback; esbuild inlines it.
     "resolveJsonModule": true,
 
     // What: Enforce case-sensitive file names in imports.
@@ -88,7 +88,7 @@
     "paths": {
       // What: Common shared utilities and domain logic.
       // Why: Reuse shared code across apps without deep relative paths.
-      "@reelmakeeasy/common/*": ["libs/shared/common/src/*"],
+      "@storytake/common/*": ["libs/shared/common/src/*"],
 
       // What: Shared design system components.
       // Why: Centralize styling and components for consistent look and feel.
@@ -109,29 +109,29 @@
       // Why: Allow all apps to depend on agent logic via a stable alias.
       "@agent-lib/*": ["libs/agent/src/*"],
 
-      "@reelmakeeasy/api-db": ["libs/api/db/src/index.ts"],
+      "@storytake/api-db": ["libs/api/db/src/index.ts"],
 
       // What: Shared Story Mode runtime used by the legacy and standalone workers.
       // Why: Keep the workflow/activity implementation in one reusable home.
-      "@reelmakeeasy/story-mode-runtime": ["libs/story-mode-runtime/src/index.ts"],
-      "@reelmakeeasy/story-mode-runtime/*": ["libs/story-mode-runtime/src/*"],
+      "@storytake/story-mode-runtime": ["libs/story-mode-runtime/src/index.ts"],
+      "@storytake/story-mode-runtime/*": ["libs/story-mode-runtime/src/*"],
 
       // What: UIP planner runtime — core logic for User Intent Planner (planner loop, tools, prompts).
       // Why: Shared between prototype (playground) and production (workflow activity).
-      "@reelmakeeasy/uip-planner-runtime": ["libs/uip-planner-runtime/src/index.ts"],
-      "@reelmakeeasy/uip-planner-runtime/*": ["libs/uip-planner-runtime/src/*"],
+      "@storytake/uip-planner-runtime": ["libs/uip-planner-runtime/src/index.ts"],
+      "@storytake/uip-planner-runtime/*": ["libs/uip-planner-runtime/src/*"],
 
       // What: Keyframe judge versions for Story Mode quality evaluation.
       // Why: Centralise judge strategies so eval and production share the same scoring logic.
-      "@reelmakeeasy/story-mode-judges": ["libs/story-mode-judges/src/index.ts"],
-      "@reelmakeeasy/llm": ["libs/llm/src/index.ts"],
-      "@reelmakeeasy/llm/types": ["libs/llm/src/types.ts"],
-      "@reelmakeeasy/llm/registry": ["libs/llm/src/registry/index.ts"],
-      "@reelmakeeasy/llm/*": ["libs/llm/src/*"],
-      "@reelmakeeasy/story-mode-workers": ["apps/services/story-mode/src/register.ts"],
-      "@reelmakeeasy/render-worker": ["apps/services/render/src/register.ts"],
-      "@reelmakeeasy/workflow-engine/*": ["libs/workflow-engine/src/*"],
-      "@reelmakeeasy/story-mode-judges/*": ["libs/story-mode-judges/src/*"],
+      "@storytake/story-mode-judges": ["libs/story-mode-judges/src/index.ts"],
+      "@storytake/llm": ["libs/llm/src/index.ts"],
+      "@storytake/llm/types": ["libs/llm/src/types.ts"],
+      "@storytake/llm/registry": ["libs/llm/src/registry/index.ts"],
+      "@storytake/llm/*": ["libs/llm/src/*"],
+      "@storytake/story-mode-workers": ["apps/services/story-mode/src/register.ts"],
+      "@storytake/render-worker": ["apps/services/render/src/register.ts"],
+      "@storytake/workflow-engine/*": ["libs/workflow-engine/src/*"],
+      "@storytake/story-mode-judges/*": ["libs/story-mode-judges/src/*"],
 
       // What: Build tooling.
       "@tools/bundler": ["tools/bundler/src/index.ts"],

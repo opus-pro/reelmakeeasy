@@ -19,8 +19,8 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-import { fal } from '@reelmakeeasy/llm'
-import { type ResolvedModel, resolveRole } from '@reelmakeeasy/llm/registry'
+import { fal } from '@storytake/llm'
+import { type ResolvedModel, resolveRole } from '@storytake/llm/registry'
 
 import { logger } from '../logger'
 import { runFfmpeg } from '../utils/cmdline'
@@ -120,7 +120,7 @@ export function qwen3Language(languageCode?: string): string {
 
 function resolveFalTtsModel(role: 'tts.kokoro' | 'tts.qwen3'): ResolvedModel {
   const model = resolveRole(role)
-  if (!model) throw new Error(`No model is configured for role ${role} in reelmakeeasy.models.json`)
+  if (!model) throw new Error(`No model is configured for role ${role} in storytake.models.json`)
   if (model.provider !== 'fal' || !model.endpoint) {
     throw new Error(`roles["${role}"] must be a fal model with endpoints.generate`)
   }

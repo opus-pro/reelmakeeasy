@@ -114,7 +114,7 @@ function Choices<T extends string>({
 }
 
 /**
- * "Get set up": the keys ReelMakeEasy found, Codex and Claude Code, which AI writes and plans,
+ * "Get set up": the keys Storytake found, Codex and Claude Code, which AI writes and plans,
  * and (with both fal and Gemini) who makes the videos. Keys stay in .env; this only picks.
  */
 export function SetupCard({
@@ -150,7 +150,7 @@ export function SetupCard({
           Get set up
         </h2>
         <p className="text-xs text-secondary">
-          ReelMakeEasy uses the keys in .env and the AI apps signed in on this computer. Pick who
+          Storytake uses the keys in .env and the AI apps signed in on this computer. Pick who
           does what.
         </p>
       </div>

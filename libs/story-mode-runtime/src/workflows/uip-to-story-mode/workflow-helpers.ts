@@ -5,14 +5,14 @@
  * UipToStoryModeFastWorkflow can reuse them without duplication.
  */
 
-import type { PipelineContextEntry } from '@reelmakeeasy/common/job-context'
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
-import type { LongVideoAttemptSource } from '@reelmakeeasy/common/story-mode/long-video-attribution'
+import type { PipelineContextEntry } from '@storytake/common/job-context'
+import type { AspectRatio } from '@storytake/common/media/types'
+import type { LongVideoAttemptSource } from '@storytake/common/story-mode/long-video-attribution'
 import {
   estimateScriptDurationSeconds,
   isLongVideoDuration,
   isLongVideoScriptDuration,
-} from '@reelmakeeasy/common/story-mode/long-video-attribution'
+} from '@storytake/common/story-mode/long-video-attribution'
 
 import { generateLongTakeBgmBed, persistLongTakeBgmBed } from '../long-take/activity-proxies'
 import { getShotPlanFallbackStatusMeta } from '../long-take/shot-plan-fallback-status'

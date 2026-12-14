@@ -8,7 +8,7 @@
  * single plain paragraph.
  */
 
-import type { ModelChain } from '@reelmakeeasy/common/llm/completion'
+import type { ModelChain } from '@storytake/common/llm/completion'
 import {
   buildDynamicTransitionRewritePrompt,
   cameraMoveFor,
@@ -17,7 +17,7 @@ import {
   cleanDynamicTransitionPrompt,
   hailuoGenerationSeconds,
   retimeMaxSpeedFor,
-} from '@reelmakeeasy/common/long-take/camera-craft'
+} from '@storytake/common/long-take/camera-craft'
 
 export interface HailuoTransitionPromptInput {
   durationSeconds: number

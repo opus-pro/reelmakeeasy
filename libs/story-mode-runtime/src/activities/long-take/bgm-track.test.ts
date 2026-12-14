@@ -12,7 +12,7 @@ jest.mock('./storage', () => ({
   ...jest.requireActual('./storage'),
   createLongTakeStorage: () => storage,
 }))
-jest.mock('@reelmakeeasy/common/long-take/bgm-mix', () => ({
+jest.mock('@storytake/common/long-take/bgm-mix', () => ({
   measureIntegratedLufs: jest.fn(async () => -20),
 }))
 jest.mock('./common', () => ({
@@ -31,8 +31,8 @@ jest.mock('./bgm/bgm-audio', () => ({
 const downloaded = jest.fn(async (_uri: string, dest: string) => {
   await writeFile(dest, 'uploaded-bytes')
 })
-jest.mock('@reelmakeeasy/common/storage/stored-files', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/storage/stored-files'),
+jest.mock('@storytake/common/storage/stored-files', () => ({
+  ...jest.requireActual('@storytake/common/storage/stored-files'),
   downloadStoredFile: (uri: string, dest: string) => downloaded(uri, dest),
 }))
 
@@ -47,8 +47,8 @@ const track = {
     { durationSec: 60, file: 'music/bright-steps-60s.mp3' },
   ],
 }
-jest.mock('@reelmakeeasy/common/long-take/music-library', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/long-take/music-library'),
+jest.mock('@storytake/common/long-take/music-library', () => ({
+  ...jest.requireActual('@storytake/common/long-take/music-library'),
   libraryTrackPath: (v: { file: string }) => path.join(libraryDir, path.basename(v.file)),
   readMusicLibrary: () => ({ tracks: [track], version: 1 }),
 }))

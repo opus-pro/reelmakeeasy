@@ -39,9 +39,9 @@ const nextConfig = {
     NEXT_PUBLIC_PRESET_PACK_URL: presetPackUrl,
     NEXT_PUBLIC_WASM_PATH: editorWasmPath,
   },
-  // `pnpm reelmakeeasy start` builds and serves the web app from its own folder (.next-prod), so a
+  // `pnpm storytake start` builds and serves the web app from its own folder (.next-prod), so a
   // production build never touches the `.next` that a running `pnpm dev` uses.
-  // The build folder `pnpm reelmakeeasy` picks (WEB_DIST_DIR).
+  // The build folder `pnpm storytake` picks (WEB_DIST_DIR).
   ...(process.env.WEB_DIST_DIR
     ? { distDir: process.env.WEB_DIST_DIR }
     : {}),
@@ -74,7 +74,7 @@ const nextConfig = {
     config.resolve.alias = {
       ...config.resolve.alias,
       '@shared/ui': path.resolve(__dirname, '../../libs/shared/ui/src'),
-      '@reelmakeeasy/common': path.resolve(__dirname, '../../libs/shared/common/src'),
+      '@storytake/common': path.resolve(__dirname, '../../libs/shared/common/src'),
       '@shared/types': path.resolve(__dirname, '../../libs/shared/types/src'),
     }
 

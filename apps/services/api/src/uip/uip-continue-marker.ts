@@ -7,14 +7,14 @@
  *
  * Separated from uip.service.ts to keep that file under the max-lines limit.
  */
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import type { Spec } from '@reelmakeeasy/uip-planner-runtime'
+import { createSubLogger } from '@storytake/common/logger'
+import type { Spec } from '@storytake/uip-planner-runtime'
 import { BadRequestException, NotFoundException } from '@nestjs/common'
 
 import type { PrismaService } from '../prisma/prisma.service'
 
 import { extractScriptFromSpec } from './uip-planner-utils'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 
 const logger = createSubLogger('uip-service')
 

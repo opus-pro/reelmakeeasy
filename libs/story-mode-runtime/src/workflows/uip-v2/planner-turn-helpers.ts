@@ -3,7 +3,7 @@
 // shared by the main loop: the workflow clock, the spec-version fold, and
 // the recovery_failure / give-up message appends.
 //
-// Workflow code: no value imports from `@reelmakeeasy/uip-planner-runtime`.
+// Workflow code: no value imports from `@storytake/uip-planner-runtime`.
 
 import { appendEvent } from './event-log'
 import { foldPhase } from './folds'

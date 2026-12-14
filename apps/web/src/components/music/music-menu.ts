@@ -5,7 +5,7 @@ import {
   type MusicMood,
   type MusicRequest,
   sanitizeMusicChoice,
-} from '@reelmakeeasy/common/long-take/music-craft'
+} from '@storytake/common/long-take/music-craft'
 import type { MusicLibraryTrackDto, UserMusicTrackDto } from '@shared/types/api/music'
 
 export type MusicMenuItem =

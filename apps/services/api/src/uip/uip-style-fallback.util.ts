@@ -1,8 +1,8 @@
-import { logger } from '@reelmakeeasy/common/logger'
-import type { Spec } from '@reelmakeeasy/uip-planner-runtime'
+import { logger } from '@storytake/common/logger'
+import type { Spec } from '@storytake/uip-planner-runtime'
 
 import { buildConfirmedProjectStyleUpdate } from './uip-confirm-orchestration'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 
 export interface UipSpecStyle {
   styleName?: string

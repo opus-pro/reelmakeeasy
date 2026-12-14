@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { dataDir } from '@reelmakeeasy/common/storage/file-store'
+import { dataDir } from '@storytake/common/storage/file-store'
 
 import { animationSkillName, renderAnimationSkill } from '../craft/animation-skill'
 import { BEAT_LOOP_SKILL_NAME, renderBeatLoopSkill } from '../craft/beat-loop-skill'
@@ -13,16 +13,16 @@ import { remotionSkillFolders } from '../motion-reel/motion-runtime'
 
 import { codexHome } from './codex-config'
 
-/** ReelMakeEasy owns this file: it is rewritten on every session start. */
+/** Storytake owns this file: it is rewritten on every session start. */
 export const AGENT_CODEX_CONFIG =
-  '# Written by ReelMakeEasy for agent-mode sessions. Changes here are overwritten.\n'
+  '# Written by Storytake for agent-mode sessions. Changes here are overwritten.\n'
 
 /** Agent sessions' own Codex home, apart from the user's ~/.codex. */
 export function agentCodexHome(root: string = dataDir()): string {
   return path.join(root, 'codex-home')
 }
 
-/** Skills ReelMakeEasy ships into agent mode's Codex home (and its Claude plugin), by folder name. */
+/** Skills Storytake ships into agent mode's Codex home (and its Claude plugin), by folder name. */
 const AGENT_SKILLS: Record<string, () => string> = {
   [CAMERA_SKILL_NAME]: renderCameraSkill,
   [BEAT_LOOP_SKILL_NAME]: renderBeatLoopSkill,
@@ -34,7 +34,7 @@ const AGENT_SKILLS: Record<string, () => string> = {
   [animationSkillName('avatar')]: () => renderAnimationSkill('avatar'),
 }
 
-/** Skills ReelMakeEasy ships as checked-in folders (a SKILL.md with its references), copied whole:
+/** Skills Storytake ships as checked-in folders (a SKILL.md with its references), copied whole:
  *  their folder in the repo, by name. */
 const AGENT_SKILL_FOLDERS: Record<string, () => string> = {
   [MUSIC_COMPOSER_SKILL_NAME]: () => musicComposerSkillDir(),
@@ -47,14 +47,14 @@ export const AGENT_SKILL_NAMES: readonly string[] = [
 ]
 
 /** Remotion's own agent skills a Motion Reel uses (downloaded with its runtime, copied in once
- *  there). Not its project-creating or rendering skills: ReelMakeEasy sets up and renders. */
+ *  there). Not its project-creating or rendering skills: Storytake sets up and renders. */
 export const REMOTION_SKILLS = [
   'remotion-best-practices',
   'remotion-markup',
   'remotion-multimedia',
 ] as const
 
-/** Every skill agent chats load now: ReelMakeEasy's, and Remotion's once downloaded. */
+/** Every skill agent chats load now: Storytake's, and Remotion's once downloaded. */
 export function agentSkillNames(): string[] {
   const remotion = new Set(remotionSkillFolders().map((folder) => folder.name))
   return [
@@ -77,14 +77,17 @@ function skillFolder(source: () => string): null | string {
 }
 
 /**
- * Writes ReelMakeEasy's skills into `<home>/skills/<name>/SKILL.md` and removes `reelmakeeasy-*`
- * folders it no longer ships. Codex's own `.system` skills and anything else are left alone.
+ * Writes Storytake's skills into `<home>/skills/<name>/SKILL.md` and removes `storytake-*`
+ * folders it no longer ships, plus `reelmakeeasy-*` ones left from before the rename. Codex's own `.system` skills and anything else are left alone.
  */
 export function syncAgentSkills(home: string): void {
   const root = path.join(home, 'skills')
   fs.mkdirSync(root, { recursive: true })
   for (const entry of fs.readdirSync(root)) {
-    if (entry.startsWith('reelmakeeasy-') && !AGENT_SKILL_NAMES.includes(entry)) {
+    if (
+      (entry.startsWith('storytake-') || entry.startsWith('reelmakeeasy-')) &&
+      !AGENT_SKILL_NAMES.includes(entry)
+    ) {
       fs.rmSync(path.join(root, entry), { force: true, recursive: true })
     }
   }
@@ -110,7 +113,7 @@ export function syncAgentSkills(home: string): void {
  * Creates (or repairs) the isolated Codex home that agent sessions run with.
  * Codex then loads none of the user's skills, MCP servers, plugins, hooks or
  * global AGENTS.md - only its own system skills (image generation included)
- * and ReelMakeEasy's (`reelmakeeasy-camera`, `reelmakeeasy-beat-loop`), rewritten here
+ * and Storytake's (`storytake-camera`, `storytake-beat-loop`), rewritten here
  * on every start.
  * `auth.json` is a symlink to the user's, so the ChatGPT login and its token
  * refreshes stay shared. Where symlinks aren't allowed (Windows without admin

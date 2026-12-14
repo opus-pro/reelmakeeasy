@@ -1,7 +1,7 @@
 import {
   initialTranscript,
   type Transcript,
-} from '@reelmakeeasy/common/codex-agent/agent-transcript'
+} from '@storytake/common/codex-agent/agent-transcript'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 
 import { MotionReelPanel } from './MotionReelPanel'

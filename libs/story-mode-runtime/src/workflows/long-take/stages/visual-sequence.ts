@@ -1,8 +1,8 @@
-import type { PipelineContextEntry } from '@reelmakeeasy/common/job-context'
-import type { CameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
-import type { LongTakeAdmissionTier } from '@reelmakeeasy/common/long-take/types'
-import type { AspectRatio, GenerationResolution } from '@reelmakeeasy/common/media/types'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/workflow'
+import type { PipelineContextEntry } from '@storytake/common/job-context'
+import type { CameraStyle } from '@storytake/common/long-take/camera-craft'
+import type { LongTakeAdmissionTier } from '@storytake/common/long-take/types'
+import type { AspectRatio, GenerationResolution } from '@storytake/common/media/types'
+import { ApplicationFailure } from '@storytake/workflow-engine/workflow'
 
 import type { LongTakePromptRoute } from '../../../long-take-prompt-router'
 import {

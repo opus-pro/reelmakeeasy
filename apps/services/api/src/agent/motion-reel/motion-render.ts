@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import type { ReelJson } from '@reelmakeeasy/common/motion-reel/reel-config'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import type { ReelJson } from '@storytake/common/motion-reel/reel-config'
+import { ensureError } from '@storytake/common/utils/error-handler'
 
 import { detectCuts, remotionBrowserPath } from './motion-reference'
 import { run, runtimeDir } from './motion-runtime'
@@ -29,7 +29,7 @@ export function readReelJson(projectDir: string): ReelJson {
  * runtime folder, so it resolves Remotion from there.
  */
 export function stillScript(): string {
-  return `// Written by ReelMakeEasy: renders stills of a Motion Reel or an animation from one bundle.
+  return `// Written by Storytake: renders stills of a Motion Reel or an animation from one bundle.
 import path from 'node:path'
 import { bundle } from '@remotion/bundler'
 import { renderStill, selectComposition } from '@remotion/renderer'
@@ -77,7 +77,7 @@ export async function typeCheck(projectDir: string): Promise<null | string> {
   }
 }
 
-/** ReelMakeEasy's own files under `src/` (the clock, the kit, the transitions, the root). */
+/** Storytake's own files under `src/` (the clock, the kit, the transitions, the root). */
 const OWNED_SOURCE = new Set(['grid.ts', 'index.ts', 'kit.tsx', 'Root.tsx', 'transitions.tsx'])
 /** A pulse on one of the music's whole event lists: a bump or flash on every kick, snare, hit,
  *  chord change or note. */
@@ -87,7 +87,7 @@ const PER_EVENT_PULSE = /\busePulse\(\s*(?:(?:kicks|snares|hitFrames|chordChange
  * Why the reel may not render (null: it may): a scene pulses on one of the music's whole event
  * lists (`usePulse(kicks())`, `usePulse(melody(0.8))`...). The owner rejected a card that scaled
  * and flashed on every melody note; the kit's `usePulse` also stops above a few accents. Reads the
- * reel's own sources (`src/` but ReelMakeEasy's files).
+ * reel's own sources (`src/` but Storytake's files).
  */
 export function pulseRefusal(projectDir: string): null | string {
   const src = path.join(projectDir, 'src')

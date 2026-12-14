@@ -1,5 +1,5 @@
-import { WorkflowUpdateRPCTimeoutOrCancelledError } from '@reelmakeeasy/workflow-engine/client'
-import { WorkflowNotFoundError } from '@reelmakeeasy/workflow-engine/common'
+import { WorkflowUpdateRPCTimeoutOrCancelledError } from '@storytake/workflow-engine/client'
+import { WorkflowNotFoundError } from '@storytake/workflow-engine/common'
 import {
   GatewayTimeoutException,
   InternalServerErrorException,

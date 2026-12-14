@@ -1,4 +1,4 @@
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
+import type { AspectRatio } from '@storytake/common/media/types'
 import { IsEnum, IsIn, IsNumber, IsOptional, IsString, IsUrl } from 'class-validator'
 
 export class GenerateAssetDto {

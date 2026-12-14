@@ -1,4 +1,4 @@
-import { motionReelTrack } from '@reelmakeeasy/common/motion-reel/music'
+import { motionReelTrack } from '@storytake/common/motion-reel/music'
 import {
   isMotionMusicEngine,
   MOTION_MUSIC_ENGINES,
@@ -9,10 +9,10 @@ import {
   type MotionReelLength,
   type MotionReelRatio,
   type MotionReelSetup,
-} from '@reelmakeeasy/common/motion-reel/reel-config'
-import { MOTION_REEL_TYPES, motionReelTypeOf } from '@reelmakeeasy/common/motion-reel/reel-type'
-import { isVideoDetail, VIDEO_DEFAULT_DETAIL } from '@reelmakeeasy/common/motion-reel/video-detail'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/motion-reel/reel-config'
+import { MOTION_REEL_TYPES, motionReelTypeOf } from '@storytake/common/motion-reel/reel-type'
+import { isVideoDetail, VIDEO_DEFAULT_DETAIL } from '@storytake/common/motion-reel/video-detail'
+import { ensureError } from '@storytake/common/utils/error-handler'
 
 import { checkReference } from './motion-reference'
 
@@ -126,7 +126,7 @@ export function comparableLink(raw: string): null | string {
  * An Advanced Motion Reel chat's `motion_setup` call, as the setup card's body (then checked by
  * `parseMotionSetup`): null when it names no type yet (it asks for the options). A reference
  * must be a link the user typed in this chat (`userTexts`): the agent has a shell, so it may
- * never send ReelMakeEasy to an address of its own making.
+ * never send Storytake to an address of its own making.
  */
 export function motionSetupFromTool(
   args: unknown,

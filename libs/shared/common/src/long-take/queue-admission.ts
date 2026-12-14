@@ -1,4 +1,4 @@
-import type { Duration } from '@reelmakeeasy/workflow-engine/common'
+import type { Duration } from '@storytake/workflow-engine/common'
 
 import type { KvStore } from '../kv/store'
 
@@ -145,7 +145,7 @@ export async function getLongTakeAdmissionState(
 }
 
 /**
- * The admission lane every Story Mode start rides. ReelMakeEasy has no plans, so
+ * The admission lane every Story Mode start rides. Storytake has no plans, so
  * there is one lane; the two-lane queue shape is kept for the shared key layout.
  */
 export const STORY_MODE_ADMISSION_TIER: LongTakeAdmissionTier = 'free'

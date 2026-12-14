@@ -1,6 +1,6 @@
 import { type GlobalConstraints } from '@agent-lib/agents/visual-script/visual-script-type'
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { JobContext } from '@reelmakeeasy/common/job-context'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import { JobContext } from '@storytake/common/job-context'
 import { z } from 'zod'
 
 import type {

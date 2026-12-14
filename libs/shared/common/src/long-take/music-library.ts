@@ -9,7 +9,7 @@ import { MUSIC_MOODS, MUSIC_TRACK_TYPES, type MusicMood, type MusicTrackType } f
 export { MUSIC_MOODS, type MusicMood, type MusicTrackType } from './music-craft'
 
 /**
- * The built-in music library: instrumental lo-fi tracks made for ReelMakeEasy, calm or
+ * The built-in music library: instrumental lo-fi tracks made for Storytake, calm or
  * dynamic, each a minute long, listed in `presets/music/library.json` beside the files. A track is applied
  * by fitting the variant that covers the video (trim + fade), never by generation.
  */

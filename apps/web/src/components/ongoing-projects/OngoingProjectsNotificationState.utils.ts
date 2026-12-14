@@ -1,9 +1,9 @@
-import { CoalescingQueue } from '@reelmakeeasy/common/utils/coalescing-queue'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { CoalescingQueue } from '@storytake/common/utils/coalescing-queue'
+import { Logger } from '@storytake/common/utils/logger'
 import type {
   ReadonlyBucket,
   TimelineItem,
-} from '@reelmakeeasy/common/utils/multi-source-timeline/types'
+} from '@storytake/common/utils/multi-source-timeline/types'
 import type { Project } from '@shared/types/api/project'
 import { PROJECT_SEEN_FILTER, PROJECT_STAGE_FILTER } from '@shared/types/api/project'
 import type {

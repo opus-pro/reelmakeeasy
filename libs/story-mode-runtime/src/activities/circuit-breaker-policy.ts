@@ -5,7 +5,7 @@
  * extend with per-lane or per-model policies later without touching the
  * breaker itself.
  */
-import type { CircuitBreakerConfig } from '@reelmakeeasy/common/circuit-breaker'
+import type { CircuitBreakerConfig } from '@storytake/common/circuit-breaker'
 
 // ---------------------------------------------------------------------------
 // Provider categories

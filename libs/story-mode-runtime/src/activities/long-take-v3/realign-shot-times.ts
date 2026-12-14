@@ -1,9 +1,9 @@
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { getMaxRecoverableSlotSeconds } from '@reelmakeeasy/common/long-take/transition-slot-feasibility'
-import type { LongTakeVisualScriptItem } from '@reelmakeeasy/common/long-take/types'
-import { getMaxSupportedVideoDurationSeconds } from '@reelmakeeasy/common/video-models/registry'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import { getMaxRecoverableSlotSeconds } from '@storytake/common/long-take/transition-slot-feasibility'
+import type { LongTakeVisualScriptItem } from '@storytake/common/long-take/types'
+import { getMaxSupportedVideoDurationSeconds } from '@storytake/common/video-models/registry'
 import type { TranscriptData } from '@shared/types/agent/transcript'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/common'
+import { ApplicationFailure } from '@storytake/workflow-engine/common'
 
 import type {
   LongTakeShotPlanItem,

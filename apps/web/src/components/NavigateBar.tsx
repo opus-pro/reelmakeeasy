@@ -2,7 +2,7 @@ import { cn } from '@shared/ui'
 import { useRouter } from 'next/navigation'
 import React, { memo } from 'react'
 
-import { LogoReelMakeEasy } from '@/components/icons/core'
+import { LogoStorytake } from '@/components/icons/core'
 
 type LogoWithTextProps = { className?: string; hideText?: boolean; showTextOnMobile?: boolean }
 
@@ -19,11 +19,11 @@ export const LogoWithText: React.FC<LogoWithTextProps> = memo((props) => {
         router.push('/')
       }}
     >
-      <LogoReelMakeEasy height={22} width={22} />
+      <LogoStorytake height={22} width={22} />
       <span
         className={cn('text-nowrap', !showTextOnMobile && 'max-md:hidden', hideText && 'hidden')}
       >
-        ReelMakeEasy
+        Storytake
       </span>
     </div>
   )

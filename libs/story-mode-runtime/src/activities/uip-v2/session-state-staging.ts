@@ -10,7 +10,7 @@ import type {
   CachedArtifacts,
   GlobalConstraints,
   Shot,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 import {
   extractPendingVsApply,

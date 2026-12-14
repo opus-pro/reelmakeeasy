@@ -8,7 +8,7 @@ Include what you found, how to reproduce it and what an attacker could do with i
 
 ## Deployment model
 
-ReelMakeEasy is a single-user app. Keep these in mind when you run it:
+Storytake is a single-user app. Keep these in mind when you run it:
 
 - **Anyone who can reach the API has full access.** There is no sign-in, token or other access control. The API and the web app listen on `127.0.0.1` unless you set `HOST`; if you do, keep them behind a firewall or an authenticating reverse proxy with TLS.
 - **The Docker database has no password.** `docker-compose.yml` publishes MongoDB on `127.0.0.1` only. Turn on MongoDB authentication before making it reachable from other machines.

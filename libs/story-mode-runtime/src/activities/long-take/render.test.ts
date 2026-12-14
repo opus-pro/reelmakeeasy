@@ -1,23 +1,23 @@
-import { resolveCaptionRenderPref } from '@reelmakeeasy/common/adapters/caption/caption-style'
-import { getDefaultCaptionRenderPref } from '@reelmakeeasy/common/adapters/caption/default-caption-render-pref'
-import { BGM_DEFAULT_VOLUME } from '@reelmakeeasy/common/long-take/bgm-volume'
-import type { RenderFinalTransitionVideo } from '@reelmakeeasy/common/long-take/render-final'
-import type { VideoScript } from '@reelmakeeasy/common/types/video-script'
+import { resolveCaptionRenderPref } from '@storytake/common/adapters/caption/caption-style'
+import { getDefaultCaptionRenderPref } from '@storytake/common/adapters/caption/default-caption-render-pref'
+import { BGM_DEFAULT_VOLUME } from '@storytake/common/long-take/bgm-volume'
+import type { RenderFinalTransitionVideo } from '@storytake/common/long-take/render-final'
+import type { VideoScript } from '@storytake/common/types/video-script'
 
 const renderFinal = jest.fn()
-jest.mock('@reelmakeeasy/common/long-take/render-final', () => ({
+jest.mock('@storytake/common/long-take/render-final', () => ({
   renderFinal: (...args: unknown[]) => renderFinal(...args),
 }))
 const renderBeatLoopFinal = jest.fn()
-jest.mock('@reelmakeeasy/common/long-take/beat-loop-render', () => ({
+jest.mock('@storytake/common/long-take/beat-loop-render', () => ({
   renderBeatLoopFinal: (...args: unknown[]) => renderBeatLoopFinal(...args),
 }))
 let beatLoop: unknown
-jest.mock('@reelmakeeasy/common/long-take/beat-loop-delivery', () => ({
+jest.mock('@storytake/common/long-take/beat-loop-delivery', () => ({
   readBeatLoopRenderSpec: async () => beatLoop,
 }))
 const getMediaDurationMs = jest.fn(async () => 24_050)
-jest.mock('@reelmakeeasy/common/utils/media', () => ({
+jest.mock('@storytake/common/utils/media', () => ({
   getMediaDurationMs: (...args: unknown[]) => getMediaDurationMs(...(args as [])),
 }))
 let watermark = false

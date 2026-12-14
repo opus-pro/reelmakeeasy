@@ -1,5 +1,5 @@
-import { ANIMATION_LOOKS } from '@reelmakeeasy/common/animation/looks'
-import { VIDEO_DETAILS } from '@reelmakeeasy/common/motion-reel/video-detail'
+import { ANIMATION_LOOKS } from '@storytake/common/animation/looks'
+import { VIDEO_DETAILS } from '@storytake/common/motion-reel/video-detail'
 
 import { animationDetailBrief as detailBrief } from './animation-detail'
 

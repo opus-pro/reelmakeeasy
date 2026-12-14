@@ -1,4 +1,4 @@
-import { beatLoopCostUsd } from '@reelmakeeasy/common/long-take/beat-loop-craft'
+import { beatLoopCostUsd } from '@storytake/common/long-take/beat-loop-craft'
 import {
   beatLoopVideoKeys,
   type GenerationProvider,
@@ -6,7 +6,7 @@ import {
   resetGenerationProviderForTesting,
   resetModelRegistryForTesting,
   setGenerationProvider,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 
 import * as briefs from './agent-brief'
 import {
@@ -59,7 +59,7 @@ describe('EDIT_BRIEF', () => {
       'render_video',
       'ffmpeg -ss',
       'startMs',
-      'reelmakeeasy-camera',
+      'storytake-camera',
     ])
       expect(EDIT_BRIEF).toContain(s)
     expect(EDIT_INTRO).toBe(
@@ -153,8 +153,8 @@ describe('Ranking chats', () => {
   it('walks an Easy ranking through its steps in order, one question at a time', () => {
     const easy = briefFor({ mode: 'ranking_easy' }, 'claude')
     // The Ranking brief first (the skill, the tools), then the steps.
-    expect(easy).toContain('read the `reelmakeeasy-ranking` skill')
-    expect(easy.indexOf('read the `reelmakeeasy-ranking` skill')).toBeLessThan(
+    expect(easy).toContain('read the `storytake-ranking` skill')
+    expect(easy.indexOf('read the `storytake-ranking` skill')).toBeLessThan(
       easy.indexOf('## Easy mode'),
     )
     const steps = [
@@ -267,7 +267,7 @@ describe('Loop shorts in the chat briefs', () => {
     expect(brief).toContain('## Loop shorts')
     expect(brief).toMatch(/fun fact, an explainer or a product moment/)
     expect(brief).toContain('16-32 s')
-    expect(brief).toContain('`reelmakeeasy-beat-loop` skill')
+    expect(brief).toContain('`storytake-beat-loop` skill')
     expect(brief).toContain('make_beat_loop')
     expect(brief).toMatch(/numbered lines and stamps/)
   })
@@ -312,7 +312,7 @@ describe('Loop shorts in the chat briefs', () => {
   })
 
   it("still briefs the chat when the registry can't be read, pointing at the tool's estimate", () => {
-    process.env[MODELS_FILE] = '/nonexistent/reelmakeeasy.models.json'
+    process.env[MODELS_FILE] = '/nonexistent/storytake.models.json'
     const brief = briefFor({ mode: 'free' }, 'codex')
     expect(brief).toContain('## Loop shorts')
     expect(brief).toContain("make_beat_loop's reply has the cost")
@@ -323,7 +323,7 @@ describe('Loop shorts in the chat briefs', () => {
 describe('an Advanced Motion Reel', () => {
   it('sets the reel up itself: the options first, cards for choices, references only from the user', () => {
     const brief = briefFor({ mode: 'motion_free' }, 'codex')
-    expect(brief).toContain('reelmakeeasy-motion-reel')
+    expect(brief).toContain('storytake-motion-reel')
     expect(brief).toMatch(/Call it with no arguments first/)
     expect(brief).toMatch(/as a card with request_user_input/)
     expect(brief).toMatch(/Only a link the user pasted in this chat can be a reference/)
@@ -335,7 +335,7 @@ describe('an Advanced Motion Reel', () => {
 
   it('opens by looking at the options and asking what the reel is for, nothing else', () => {
     const kickoff = motionReelFreeKickoff('codex')
-    expect(kickoff).toMatch(/^\[ReelMakeEasy\] The user chose Motion Reel, Advanced/)
+    expect(kickoff).toMatch(/^\[Storytake\] The user chose Motion Reel, Advanced/)
     expect(kickoff).toMatch(/call motion_setup with no arguments/)
     expect(kickoff).toMatch(/Nothing else yet\.$/)
   })
@@ -345,7 +345,7 @@ describe('an Advanced Motion Reel', () => {
       /"Composed by you \(Recommended\)".*"ElevenLabs Music".*"ACE-Step"/,
     )
     const kickoff = motionReelKickoff('codex', false, 'composer')
-    expect(kickoff).toMatch(/read the `reelmakeeasy-music-composer` skill/)
+    expect(kickoff).toMatch(/read the `storytake-music-composer` skill/)
     expect(kickoff).toMatch(
       /write `reel\/music\/music.mjs` and set its bpm in `reel\/music\/reel.config.mjs`/,
     )
@@ -376,7 +376,7 @@ describe('an Advanced Motion Reel', () => {
 
   it('opens an Easy reel by reading the brief and the music map, then planning', () => {
     expect(motionReelKickoff('codex', false)).toBe(
-      '[ReelMakeEasy] The user filled in the Motion Reel card and `reel/` is ready. Read the skill, then `reel/brief.md` (it says the type) and `reel/music-map.md`. Then write `reel/plan.md`, and write the plan in your reply too, not only in your thinking: one short line per scene (its beats or bars and what is on screen), so the user reads it in the chat. Only then, below the plan in the same reply, ask with request_user_input whether to build it (options: build it, or change something); never ask that without the plan above it. ' +
+      '[Storytake] The user filled in the Motion Reel card and `reel/` is ready. Read the skill, then `reel/brief.md` (it says the type) and `reel/music-map.md`. Then write `reel/plan.md`, and write the plan in your reply too, not only in your thinking: one short line per scene (its beats or bars and what is on screen), so the user reads it in the chat. Only then, below the plan in the same reply, ask with request_user_input whether to build it (options: build it, or change something); never ask that without the plan above it. ' +
         MOTION_PACE_SPACE_REVIEW_RULE,
     )
   })
@@ -458,8 +458,8 @@ describe('Claude Animation chats', () => {
 
   it("starts with the look's skill, the music to make, the script and the plan", () => {
     const kickoff = briefs.animationKickoff(view)
-    expect(kickoff).toMatch(/^\[ReelMakeEasy\] The user filled in the Claude Animation card/)
-    expect(kickoff).toContain('`reelmakeeasy-animation-2d`')
+    expect(kickoff).toMatch(/^\[Storytake\] The user filled in the Claude Animation card/)
+    expect(kickoff).toContain('`storytake-animation-2d`')
     expect(kickoff).toMatch(/animation_music \(engine "ace-step"\)/)
     // The script and plan go in animation/plan.md (the Tasks panel shows it) and in the reply,
     // then a clickable card asks to build it.
@@ -474,7 +474,7 @@ describe('Claude Animation chats', () => {
       ...view,
       music: { engine: 'composer', source: 'agent' },
     })
-    expect(kickoff).toContain('`reelmakeeasy-music-composer`')
+    expect(kickoff).toContain('`storytake-music-composer`')
     expect(kickoff).toContain('`cd animation/music && node tools/score.mjs --no-cues`')
     expect(kickoff).toMatch(/animation_music with engine "composer"/)
   })
@@ -489,7 +489,7 @@ describe('Claude Animation chats', () => {
     for (const mode of ['animation', 'animation_free'] as const) {
       const brief = briefs.briefFor({ mode }, 'claude')
       expect(brief).toContain('Work only inside `animation/`')
-      expect(brief).toContain('reelmakeeasy-animation-2d')
+      expect(brief).toContain('storytake-animation-2d')
     }
     expect(briefs.briefFor({ mode: 'animation_free' }, 'claude')).toMatch(/call animation_setup/)
     expect(briefs.briefFor({ mode: 'animation' }, 'claude')).toMatch(

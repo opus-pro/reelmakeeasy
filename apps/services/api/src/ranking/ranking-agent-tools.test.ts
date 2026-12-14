@@ -5,7 +5,7 @@ import path from 'node:path'
 import {
   DEFAULT_RANKING_TRANSITION,
   newRankingProject,
-} from '@reelmakeeasy/common/ranking/ranking-project'
+} from '@storytake/common/ranking/ranking-project'
 import type { RankingProject } from '@shared/types/api/ranking'
 
 import { RankingAgentTools } from './ranking-agent-tools'
@@ -86,7 +86,7 @@ describe('RankingAgentTools', () => {
     fs.mkdirSync(path.join(work, 'attachments'))
     fs.writeFileSync(path.join(work, 'attachments', 'boom.mp3'), 'mp3')
     jest
-      .spyOn(require('@reelmakeeasy/common/storage/file-store').fileStore, 'upload')
+      .spyOn(require('@storytake/common/storage/file-store').fileStore, 'upload')
       .mockResolvedValue(undefined)
     const r = await t.call('s', 'ranking_add_sound', {
       name: 'Vine boom',
@@ -121,7 +121,7 @@ describe('RankingAgentTools', () => {
     const { project, ranking, t, work } = tools()
     fs.writeFileSync(path.join(work, 'logo.png'), 'png')
     jest
-      .spyOn(require('@reelmakeeasy/common/storage/file-store').fileStore, 'upload')
+      .spyOn(require('@storytake/common/storage/file-store').fileStore, 'upload')
       .mockResolvedValue(undefined)
     const r = await t.call('s', 'ranking_add_sticker_image', { id: 'p', path: 'logo.png' })
     expect(r.success).toBe(true)
@@ -215,7 +215,7 @@ describe('RankingAgentTools', () => {
   it('makes AI clips in parallel, puts each under its rank, and points at their contact sheets', async () => {
     const { project, ranking, work } = tools()
     jest
-      .spyOn(require('@reelmakeeasy/common/storage/file-store').fileStore, 'upload')
+      .spyOn(require('@storytake/common/storage/file-store').fileStore, 'upload')
       .mockResolvedValue(undefined)
     const generate = jest.fn(
       async (o: { outputPath: string; prompt: string; resolution: string; seconds: number }) => {

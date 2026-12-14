@@ -1,12 +1,12 @@
-import { SafetyBlockError } from '@reelmakeeasy/common/llm'
-import { asStoreUri } from '@reelmakeeasy/common/storage/address'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { SafetyBlockError } from '@storytake/common/llm'
+import { asStoreUri } from '@storytake/common/storage/address'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   isReferenceFetchFailure,
   ProviderError,
   ReferenceFetchFailedError,
-} from '@reelmakeeasy/common/utils/provider-error'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+} from '@storytake/common/utils/provider-error'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 
 /**
  * A poisoned reference image (the provider cannot fetch it) is deterministic:

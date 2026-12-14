@@ -4,13 +4,13 @@
 
 import { randomUUID } from 'node:crypto'
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { toSavedAddress } from '@reelmakeeasy/common/storage/address'
+import { createSubLogger } from '@storytake/common/logger'
+import { toSavedAddress } from '@storytake/common/storage/address'
 import type {
   BrandBankEditSignalPayload,
   BrandBriefSubmitSignalPayload,
   ConfirmBrandReviewSignalPayload,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import { BadRequestException } from '@nestjs/common'
 
 import type { BrandBriefStyleRef, BriefSaveResult } from '../brand-briefs/brand-brief-save'

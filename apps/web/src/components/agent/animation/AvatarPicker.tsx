@@ -1,6 +1,6 @@
 'use client'
 
-import { AVATAR_STYLE_LABEL } from '@reelmakeeasy/common/animation/looks'
+import { AVATAR_STYLE_LABEL } from '@storytake/common/animation/looks'
 import type { AgentAnimationAvatar, AgentAvatar, AvatarStyle } from '@shared/types/api/agent'
 import { cn } from '@shared/ui'
 import { Pencil, Plus } from 'lucide-react'

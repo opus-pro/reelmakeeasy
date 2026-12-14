@@ -1,4 +1,4 @@
-import { AspectRatio } from '@reelmakeeasy/common/media/types'
+import { AspectRatio } from '@storytake/common/media/types'
 import { useMutation } from '@tanstack/react-query'
 import { useRef } from 'react'
 

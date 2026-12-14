@@ -1,5 +1,5 @@
-import { ANIMATION_LOOKS, animationLook } from '@reelmakeeasy/common/animation/looks'
-import { ANIMATION_SFX_DESCRIPTIONS, ANIMATION_SFX_NAMES } from '@reelmakeeasy/common/animation/sfx'
+import { ANIMATION_LOOKS, animationLook } from '@storytake/common/animation/looks'
+import { ANIMATION_SFX_DESCRIPTIONS, ANIMATION_SFX_NAMES } from '@storytake/common/animation/sfx'
 import type { AnimationLookId } from '@shared/types/api/agent'
 
 /** The tools a Claude Animation chat has (agent-tools.ts implements them). */
@@ -12,18 +12,18 @@ export const ANIMATION_REVIEW_TOOL = 'animation_review'
 export const AVATAR_CHECK_TOOL = 'avatar_check'
 export const AVATAR_SAVE_TOOL = 'avatar_save'
 
-export const animationSkillName = (look: AnimationLookId) => `reelmakeeasy-animation-${look}`
+export const animationSkillName = (look: AnimationLookId) => `storytake-animation-${look}`
 export const ANIMATION_SKILL_NAMES: readonly string[] = ANIMATION_LOOKS.map((l) =>
   animationSkillName(l.id),
 )
 
 const DESCRIPTION: Record<AnimationLookId, string> = {
-  '2d': 'How to write and build a ReelMakeEasy Claude Animation in the 2D look (two cartoon characters with faces chatting, lip-synced, drawn in code in Remotion). Use in every 2D Claude Animation chat, before writing the script, recording voices, building scenes, rendering or changing it.',
-  '3d': 'How to write and build a ReelMakeEasy Claude Animation in the 3D look (a narrated explainer around one detailed 3D object, drawn in code with three.js in Remotion). Use in every 3D Claude Animation chat, before writing the script, recording the voice, building scenes, rendering or changing it.',
+  '2d': 'How to write and build a Storytake Claude Animation in the 2D look (two cartoon characters with faces chatting, lip-synced, drawn in code in Remotion). Use in every 2D Claude Animation chat, before writing the script, recording voices, building scenes, rendering or changing it.',
+  '3d': 'How to write and build a Storytake Claude Animation in the 3D look (a narrated explainer around one detailed 3D object, drawn in code with three.js in Remotion). Use in every 3D Claude Animation chat, before writing the script, recording the voice, building scenes, rendering or changing it.',
   '8bit':
-    'How to write and build a ReelMakeEasy Claude Animation in the Pixel art look (8-bit, a narrated pixel-art explainer like an old video game, drawn in code with three.js in Remotion), and the pixel world an Avatar explainer in Pixel art stands in. Use in every Pixel art Claude Animation chat, before writing the script, recording the voice, building scenes, rendering or changing it.',
+    'How to write and build a Storytake Claude Animation in the Pixel art look (8-bit, a narrated pixel-art explainer like an old video game, drawn in code with three.js in Remotion), and the pixel world an Avatar explainer in Pixel art stands in. Use in every Pixel art Claude Animation chat, before writing the script, recording the voice, building scenes, rendering or changing it.',
   avatar:
-    "How to make a ReelMakeEasy Avatar explainer (draw the user's digital avatar from their photo (2D or 3D, a rig of moving parts), save it, and build a video where it talks to the camera, waist up, with gestures and pictures, in 2D, 3D or Pixel art). Use in every Avatar explainer Claude Animation chat, before drawing or changing the avatar, writing the script, recording, building, rendering or changing it.",
+    "How to make a Storytake Avatar explainer (draw the user's digital avatar from their photo (2D or 3D, a rig of moving parts), save it, and build a video where it talks to the camera, waist up, with gestures and pictures, in 2D, 3D or Pixel art). Use in every Avatar explainer Claude Animation chat, before drawing or changing the avatar, writing the script, recording, building, rendering or changing it.",
 }
 
 /** What each look's script and scenes are, and how its library is used. */
@@ -207,7 +207,7 @@ const LOOK_SECTION: Record<AnimationLookId, string[]> = {
     '',
     '### In Pixel art',
     '',
-    'When `look.md` says "in Pixel art", the host stands in a pixel world. Read the `reelmakeeasy-animation-8bit` skill for the world (the engine `E`, its helpers, the HUD and its layout) and build the world as it says, in `src/scenes/world.ts`. `Animation.tsx` then holds `<Voice />`, `<Music />` and `<PixelTalkingHead avatar={avatar} build={world} cues={cues} res={…} />` from `./pixel-host` (the pixel grid from the Detail in `brief.md`), and no `<Captions />`: call `narration(H, t)` at the end of the world\'s update, as the 8-bit skill does.',
+    'When `look.md` says "in Pixel art", the host stands in a pixel world. Read the `storytake-animation-8bit` skill for the world (the engine `E`, its helpers, the HUD and its layout) and build the world as it says, in `src/scenes/world.ts`. `Animation.tsx` then holds `<Voice />`, `<Music />` and `<PixelTalkingHead avatar={avatar} build={world} cues={cues} res={…} />` from `./pixel-host` (the pixel grid from the Detail in `brief.md`), and no `<Captions />`: call `narration(H, t)` at the end of the world\'s update, as the 8-bit skill does.',
     '',
     "- **A 3D avatar** stands in the scene: `build(E, host)` gets `host.root` (the waist at the origin, facing +z, the head about 0.72 m up). Stand it on your world's ground (`host.root.position`), face it to the camera, light it with the world's lights, and frame each line with `E.camera` (a close shot about 1.3 m from the head, a medium one about 3 m, a wide one that shows the world around it). It is drawn, dithered and lit with everything else.",
     "- **A 2D avatar** is drawn over the world, cut to the same pixel grid: `place={(t) => ({ x, y, s })}` puts its waist at (x, y) on the 1080×1920 screen, scaled (0.92 waist up at the bottom centre, 1.45 a close-up, 0.5 small in a corner). Move it between spots by easing x, y and s over a line's start. `build(E, null)` builds the world alone.",
@@ -237,9 +237,9 @@ const SOUND_SECTION = (lookId: AnimationLookId): string[] => [
 ]
 
 /**
- * A `reelmakeeasy-animation-<look>` skill: how a Claude Animation in that look is written and
- * built in Remotion. ReelMakeEasy writes them into the agent's skills at every session start;
- * `skills/reelmakeeasy-animation-<look>/SKILL.md` are the checked-in copies.
+ * A `storytake-animation-<look>` skill: how a Claude Animation in that look is written and
+ * built in Remotion. Storytake writes them into the agent's skills at every session start;
+ * `skills/storytake-animation-<look>/SKILL.md` are the checked-in copies.
  */
 export function renderAnimationSkill(lookId: AnimationLookId): string {
   const look = animationLook(lookId)
@@ -255,20 +255,20 @@ export function renderAnimationSkill(lookId: AnimationLookId): string {
     '',
     '## The project',
     '',
-    `ReelMakeEasy sets the project up in \`animation/\`: before your first turn when the user filled in the setup card, or when you call \`${ANIMATION_SETUP_TOOL}\` in an Advanced chat. You get:`,
+    `Storytake sets the project up in \`animation/\`: before your first turn when the user filled in the setup card, or when you call \`${ANIMATION_SETUP_TOOL}\` in an Advanced chat. You get:`,
     '- `animation/brief.md`: what the user asked for (what it is about, the look, the length, the music).',
     "- `animation/look.md`: the look's card (what it looks like, its palette, its voices). Stay inside its palette.",
-    "- `animation/src/clock.ts` (the size, length and the voice lines' timing), `animation/src/kit.tsx` (`<Voice />`, `<Music />`, `<Captions />`, the mouth and easing hooks), the look's library, and `animation/src/Animation.tsx` (a starter you replace). ReelMakeEasy owns all but `Animation.tsx` and refreshes them: use them, never edit them; put your own components in `src/scenes/`.",
+    "- `animation/src/clock.ts` (the size, length and the voice lines' timing), `animation/src/kit.tsx` (`<Voice />`, `<Music />`, `<Captions />`, the mouth and easing hooks), the look's library, and `animation/src/Animation.tsx` (a starter you replace). Storytake owns all but `Animation.tsx` and refreshes them: use them, never edit them; put your own components in `src/scenes/`.",
     '- `animation/public/voice/lines.json` and `public/voice.wav` once you record the voices; `public/music.wav` when there is music.',
     '',
-    'Remotion is installed. Its own skills (`remotion-best-practices`, `remotion-markup`, `remotion-multimedia`) have its API in detail; where they differ, follow this skill (here ReelMakeEasy sets the project up, records the voices and renders).',
+    'Remotion is installed. Its own skills (`remotion-best-practices`, `remotion-markup`, `remotion-multimedia`) have its API in detail; where they differ, follow this skill (here Storytake sets the project up, records the voices and renders).',
     '',
     '## How to work',
     '',
     "1. **Read** `brief.md`, `look.md` and the look's library (`index.ts`).",
     '2. **Write the script** the look asks for (below), and a plan of one short line per scene (what is said, what is on screen), into `animation/plan.md` ("## Script" with "Who: words" rows, "## Plan" with "Scene N: …" lines): the Tasks panel beside the chat shows it. Write both in your reply too (the user sees neither your thinking nor the file in the chat), then ask with a card whether to build it ("Build it (Recommended)" or "Change something"), unless they already said to go ahead.',
     `3. **Record the voices** with \`${ANIMATION_VOICE_TOOL}\`: \`lines\` one "Who: words" per row, in order, and \`voices\` one "Who: description" per speaker. It keeps takes that say your words and match each speaker; listen to the lines it warns about (ask the user). When the total is much longer than the length asked for, shorten the script and record again.`,
-    `4. **Make the music** only when the brief says you make it: composed by you (write \`animation/music/music.mjs\` with the \`reelmakeeasy-music-composer\` skill, run \`cd animation/music && node tools/score.mjs --no-cues\`, then \`${ANIMATION_MUSIC_TOOL}\` with engine "composer"), or a music model through \`${ANIMATION_MUSIC_TOOL}\` with a prompt. Keep it calm under the voice.`,
+    `4. **Make the music** only when the brief says you make it: composed by you (write \`animation/music/music.mjs\` with the \`storytake-music-composer\` skill, run \`cd animation/music && node tools/score.mjs --no-cues\`, then \`${ANIMATION_MUSIC_TOOL}\` with engine "composer"), or a music model through \`${ANIMATION_MUSIC_TOOL}\` with a prompt. Keep it calm under the voice.`,
     "5. **Build.** One component per scene in `src/scenes/`, placed in `Animation.tsx` with `<Sequence from={lineStart(i)}>` so every scene starts on its line. Keep `<Voice />`, `<Music />` and `<Captions />` in `Animation.tsx` (captions in the look's palette and font). `<Captions />` pages a phrase at a time as the app's captions do (1-3 words, a phrase ending after punctuation, the spoken word lit): use it as it is, move it with `bottom` (a share of the height) and add `box` over a face or a busy picture; never write captions of your own that slide a word at a time.",
     `6. **Look.** Call \`${ANIMATION_STILL_TOOL}\` on the important moments (each scene's start and its key word) and look at the images. Fix what is cut off, too small, crowded, off-palette or off-look before rendering.`,
     `7. **Render** with \`${ANIMATION_RENDER_TOOL}\`: it shows the video to the user. You can't hear it: say so and ask the user to listen to the voices.`,

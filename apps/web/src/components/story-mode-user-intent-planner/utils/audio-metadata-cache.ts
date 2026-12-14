@@ -1,5 +1,5 @@
-import { Fetcher } from '@reelmakeeasy/common/utils/fetcher'
-import { createWeakMapFn } from '@reelmakeeasy/common/utils/memo-fn'
+import { Fetcher } from '@storytake/common/utils/fetcher'
+import { createWeakMapFn } from '@storytake/common/utils/memo-fn'
 
 import type { AudioMetadataResult } from '@/util/media'
 import { getAudioMetadataFromUrl } from '@/util/media'

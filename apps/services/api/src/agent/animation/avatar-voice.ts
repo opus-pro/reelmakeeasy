@@ -5,8 +5,8 @@ import {
   resolveTtsModel,
   resolveVoiceRoute,
 } from '@agent-lib/agents/story-loader/voice-tools/utils/provider-tts.util'
-import { kokoroTextToSpeech, qwen3TextToSpeech } from '@reelmakeeasy/common/tts/fal-tts'
-import { PRESET_VOICES } from '@reelmakeeasy/common/tts/preset-voices'
+import { kokoroTextToSpeech, qwen3TextToSpeech } from '@storytake/common/tts/fal-tts'
+import { PRESET_VOICES } from '@storytake/common/tts/preset-voices'
 
 /**
  * An avatar's fixed voice: a voice library id (a preset, or one of the user's own voices) that

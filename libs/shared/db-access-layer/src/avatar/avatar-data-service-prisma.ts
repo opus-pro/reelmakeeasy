@@ -1,4 +1,4 @@
-import type { JsonValue, PrismaClient } from '@reelmakeeasy/api-db'
+import type { JsonValue, PrismaClient } from '@storytake/api-db'
 import {
   AvatarDataService,
   SharedAvatarDto,

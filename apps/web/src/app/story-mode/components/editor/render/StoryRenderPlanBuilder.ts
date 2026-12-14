@@ -1,15 +1,15 @@
-import { resolveCaptionLook } from '@reelmakeeasy/common/adapters/caption/caption-look'
-import type { CaptionRenderPref } from '@reelmakeeasy/common/adapters/caption/caption-style'
-import { transcriptToEditingScriptTextTrack } from '@reelmakeeasy/common/adapters/caption/caption-to-editing-script-text-track'
+import { resolveCaptionLook } from '@storytake/common/adapters/caption/caption-look'
+import type { CaptionRenderPref } from '@storytake/common/adapters/caption/caption-style'
+import { transcriptToEditingScriptTextTrack } from '@storytake/common/adapters/caption/caption-to-editing-script-text-track'
 import {
   factStampLabelOnStrip,
   type FactStampStripImage,
   factStampStripImage,
   factStampStripSeg,
-} from '@reelmakeeasy/common/adapters/caption/fact-stamps'
-import { TextAdapter } from '@reelmakeeasy/common/adapters/text-adapter'
-import { BGM_DEFAULT_VOLUME } from '@reelmakeeasy/common/long-take/bgm-volume'
-import { getDeliveryCanvasSize } from '@reelmakeeasy/common/long-take/render-frame-area'
+} from '@storytake/common/adapters/caption/fact-stamps'
+import { TextAdapter } from '@storytake/common/adapters/text-adapter'
+import { BGM_DEFAULT_VOLUME } from '@storytake/common/long-take/bgm-volume'
+import { getDeliveryCanvasSize } from '@storytake/common/long-take/render-frame-area'
 import type {
   AudioSeg,
   CaptionSeg,
@@ -17,9 +17,9 @@ import type {
   Seg,
   Track,
   VideoSeg,
-} from '@reelmakeeasy/common/types/render-plan-struct'
-import { AssetType, SegType, TrackType } from '@reelmakeeasy/common/types/render-plan-struct'
-import type { CaptionTrack, FactsTrack, VideoScript } from '@reelmakeeasy/common/types/video-script'
+} from '@storytake/common/types/render-plan-struct'
+import { AssetType, SegType, TrackType } from '@storytake/common/types/render-plan-struct'
+import type { CaptionTrack, FactsTrack, VideoScript } from '@storytake/common/types/video-script'
 import type { TranscriptData } from '@shared/types/agent/transcript'
 import type { CaptionStyleSettings } from '@shared/types/api/caption-style'
 

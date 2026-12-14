@@ -1,4 +1,4 @@
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import SparkMD5 from 'spark-md5'
 
 const nsLogger = Logger.get('file-md5')

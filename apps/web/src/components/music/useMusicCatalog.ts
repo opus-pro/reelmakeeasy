@@ -1,6 +1,6 @@
 'use client'
 
-import type { MusicCatalog } from '@reelmakeeasy/common/long-take/music-craft'
+import type { MusicCatalog } from '@storytake/common/long-take/music-craft'
 import type {
   MusicLibraryResponse,
   MusicLibraryTrackDto,

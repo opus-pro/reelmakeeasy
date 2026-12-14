@@ -1,4 +1,4 @@
-import type { PipelineContextEntry } from '@reelmakeeasy/common/job-context'
+import type { PipelineContextEntry } from '@storytake/common/job-context'
 
 import { applyUipStyleContext, resolveUipPromptRoute } from './workflow-helpers'
 

@@ -42,7 +42,7 @@ export function presetPackVersion(): string {
   return cachedPackVersion
 }
 
-/** Where `pnpm reelmakeeasy setup` unpacks the preset pack. */
+/** Where `pnpm storytake setup` unpacks the preset pack. */
 export function presetPackDir(): string {
   return path.join(dataDir(), PRESETS_DIR_NAME, presetPackVersion())
 }
@@ -67,7 +67,7 @@ export function presetPath(key: string): string {
  * A served preset key: `<pack version>/<path>` lives in the installed pack and
  * never changes; anything else lives in the repo's `presets/`. `file` is
  * relative to `root`, as `res.sendFile` wants it (it hides any absolute path
- * with a dot segment, and the pack lives under `.reelmakeeasy`).
+ * with a dot segment, and the pack lives under `.storytake`).
  */
 export function resolvePresetKey(key: string): { file: string; immutable: boolean; root: string } {
   const [first, ...rest] = key.split('/')

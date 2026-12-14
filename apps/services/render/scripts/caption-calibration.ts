@@ -40,15 +40,15 @@ import {
   type CaptionLayoutSegment,
   type CaptionSegmentLayout,
   layoutCaptionSegment,
-} from '@reelmakeeasy/common/adapters/caption/caption-layout'
-import { resolveCaptionLook } from '@reelmakeeasy/common/adapters/caption/caption-look'
+} from '@storytake/common/adapters/caption/caption-layout'
+import { resolveCaptionLook } from '@storytake/common/adapters/caption/caption-look'
 import {
   type CaptionPainter,
   createCaptionPainter,
   withoutZeroDurationWords,
-} from '@reelmakeeasy/common/adapters/caption/caption-painter'
-import { transcriptToEditingScriptTextTrack } from '@reelmakeeasy/common/adapters/caption/caption-to-editing-script-text-track'
-import { TextAdapter } from '@reelmakeeasy/common/adapters/text-adapter'
+} from '@storytake/common/adapters/caption/caption-painter'
+import { transcriptToEditingScriptTextTrack } from '@storytake/common/adapters/caption/caption-to-editing-script-text-track'
+import { TextAdapter } from '@storytake/common/adapters/text-adapter'
 import type { TranscriptData } from '@shared/types/agent/transcript'
 import { type Canvas, createCanvas, type Image, type ImageData, loadImage } from 'canvas'
 
@@ -102,14 +102,14 @@ async function readJson(source: string): Promise<unknown> {
 
 /** Unpacks the newest preset pack's render fonts once, into the temp folder. */
 function defaultFontsDir(): string {
-  const presets = path.join(REPO_ROOT, '.reelmakeeasy', 'presets')
+  const presets = path.join(REPO_ROOT, '.storytake', 'presets')
   const version = fs
     .readdirSync(presets)
     .filter((v) => fs.existsSync(path.join(presets, v, 'render', 'fonts.tar.gz')))
     .sort()
     .at(-1)
   if (!version) throw new Error(`No render/fonts.tar.gz under ${presets}; pass --fonts`)
-  const target = path.join(os.tmpdir(), `reelmakeeasy-caption-fonts-${version}`)
+  const target = path.join(os.tmpdir(), `storytake-caption-fonts-${version}`)
   if (!fs.existsSync(path.join(target, 'fonts'))) {
     fs.mkdirSync(target, { recursive: true })
     execFileSync('tar', [

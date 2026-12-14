@@ -1,4 +1,4 @@
-import type { PrismaClient } from '@reelmakeeasy/api-db'
+import type { PrismaClient } from '@storytake/api-db'
 import type {
   GenerationRecordCreateData,
   GenerationRecordDataService,

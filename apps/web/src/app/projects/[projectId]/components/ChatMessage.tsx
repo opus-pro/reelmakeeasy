@@ -1,5 +1,5 @@
 'use client'
-import { removeHeadingEndingQuotes } from '@reelmakeeasy/common/agent/remove-quote'
+import { removeHeadingEndingQuotes } from '@storytake/common/agent/remove-quote'
 import { AgentStreamMessage } from '@shared/types/chat/message'
 import { AGENT_NAMES } from '@shared/types/enums/agent-name'
 import { cn } from '@shared/ui'
@@ -7,7 +7,7 @@ import React, { memo } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
-import { LogoReelMakeEasy } from '@/components/icons/core'
+import { LogoStorytake } from '@/components/icons/core'
 import { META_TAG_REGEX, ResourceType } from '@/components/markdown-editor/custom-nodes/MetaTagNode'
 import { MetaTagPill } from '@/components/markdown-editor/custom-nodes/MetaTagPill'
 
@@ -188,7 +188,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           )}
         >
           {showLogo && isAgent && (
-            <LogoReelMakeEasy className="mb-4 cursor-default opacity-30" height={18} width={18} />
+            <LogoStorytake className="mb-4 cursor-default opacity-30" height={18} width={18} />
           )}
           {/* Message content */}
           <span className="w-full min-w-0 flex-1 [&>*]:text-sm [&>*]:leading-6">{content}</span>

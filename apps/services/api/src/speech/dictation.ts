@@ -54,7 +54,7 @@ function option(engine: DictationEngine, inputs: DictationInputs): SetupOption<D
         return {
           ...base,
           available: false,
-          reason: "Local caption timing isn't installed: run `pnpm reelmakeeasy setup`",
+          reason: "Local caption timing isn't installed: run `pnpm storytake setup`",
         }
       }
       return { ...base, available: true }

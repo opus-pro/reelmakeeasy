@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto'
 
-import type { Prisma } from '@reelmakeeasy/api-db'
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import type { Prisma } from '@storytake/api-db'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { createSubLogger } from '@storytake/common/logger'
 import { BadRequestException } from '@nestjs/common'
 
 import type { PrismaService } from '../prisma/prisma.service'
@@ -18,7 +18,7 @@ import {
 import { withSessionLock } from './uip-session-lock'
 import { buildStatePatch } from './uip-state-patch'
 import type { UipSessionState } from './uip-timeline-types'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 
 const logger = createSubLogger('uip-transcript-voice-preview')
 

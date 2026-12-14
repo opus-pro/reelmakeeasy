@@ -1,4 +1,4 @@
-import type { RenderPlan } from '@reelmakeeasy/common/types/render-plan-struct'
+import type { RenderPlan } from '@storytake/common/types/render-plan-struct'
 import { act, render } from '@testing-library/react'
 import { createStore, Provider } from 'jotai'
 

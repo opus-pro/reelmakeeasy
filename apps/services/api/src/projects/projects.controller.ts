@@ -1,8 +1,8 @@
 import { Asset } from '@agent-lib/types/storyloader'
-import { logger } from '@reelmakeeasy/common/logger'
-import { UserInfo } from '@reelmakeeasy/common/types/user'
-import { VideoScript } from '@reelmakeeasy/common/types/video-script'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+import { logger } from '@storytake/common/logger'
+import { UserInfo } from '@storytake/common/types/user'
+import { VideoScript } from '@storytake/common/types/video-script'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import {
   BadRequestException,
   Body,
@@ -113,7 +113,7 @@ export class ProjectController {
   @Get(':id')
   async getProject(
     @Param('id') id: string,
-    @Headers('x-reelmakeeasy-shared-id') headerShareId?: string,
+    @Headers('x-storytake-shared-id') headerShareId?: string,
   ): Promise<null | ProjectForBackend> {
     let project: null | ProjectForBackend = null
 
@@ -150,7 +150,7 @@ export class ProjectController {
   @Get(':id/metadata')
   async getProjectMetadata(
     @Param('id') id: string,
-    @Headers('x-reelmakeeasy-shared-id') headerShareId?: string,
+    @Headers('x-storytake-shared-id') headerShareId?: string,
   ) {
     // Verify project access
     let project: null | ProjectForBackend = null
@@ -183,7 +183,7 @@ export class ProjectController {
   @Get(':id/scene')
   async getSceneList(
     @Param('id') projectId: string,
-    @Headers('x-reelmakeeasy-shared-id') headerShareId?: string,
+    @Headers('x-storytake-shared-id') headerShareId?: string,
     @Query('shareId') shareId?: string,
   ) {
     if (!(await this.projectService.canVisitProject(projectId, headerShareId ?? shareId))) {
@@ -364,7 +364,7 @@ export class ProjectController {
   }
 
   /**
-   * Resolve project access for the current user. ReelMakeEasy is single-user, so
+   * Resolve project access for the current user. Storytake is single-user, so
    * every project on the instance is readable.
    */
   private async resolveProjectAccess(id: string): Promise<null | ProjectForBackend> {

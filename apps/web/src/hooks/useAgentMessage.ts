@@ -1,5 +1,5 @@
-import { removeHeadingEndingQuotes } from '@reelmakeeasy/common/agent/remove-quote'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { removeHeadingEndingQuotes } from '@storytake/common/agent/remove-quote'
+import { Logger } from '@storytake/common/utils/logger'
 import { ChatBoxMessage, RawAgentStreamMessage } from '@shared/types/chat/message'
 import { AGENT_NAMES, type AgentName } from '@shared/types/enums/agent-name'
 import { useAtomValue } from 'jotai'

@@ -11,10 +11,10 @@
 // waiting for the settings poll. Notify failures are non-fatal: a delivered
 // remux must never be failed by a telemetry push.
 
-import { ASSET_PROGRESS_QUERY_NAME, type AssetWorkflowProgress } from '@reelmakeeasy/common/media'
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-context'
-import { proxyActivitiesWrapper } from '@reelmakeeasy/common/workflow-runtime/workflow-tracer'
-import { defineQuery, setHandler } from '@reelmakeeasy/workflow-engine/workflow'
+import { ASSET_PROGRESS_QUERY_NAME, type AssetWorkflowProgress } from '@storytake/common/media'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-context'
+import { proxyActivitiesWrapper } from '@storytake/common/workflow-runtime/workflow-tracer'
+import { defineQuery, setHandler } from '@storytake/workflow-engine/workflow'
 
 import type * as activities from '../../activities/long-take'
 import { createWorkflowLogger } from '../../utilities/workflow-logger'

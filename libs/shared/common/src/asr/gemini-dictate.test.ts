@@ -1,7 +1,7 @@
 const createInteraction = jest.fn()
 
-jest.mock('@reelmakeeasy/llm', () => ({
-  modelOutput: jest.requireActual('@reelmakeeasy/llm/google').modelOutput,
+jest.mock('@storytake/llm', () => ({
+  modelOutput: jest.requireActual('@storytake/llm/google').modelOutput,
   runGoogle: { createInteraction: (...args: unknown[]) => createInteraction(...args) },
 }))
 jest.mock('../utils/cmdline', () => ({

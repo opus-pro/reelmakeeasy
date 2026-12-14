@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { LLM } from '@reelmakeeasy/llm'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { LLM } from '@storytake/llm'
 
 import { resolveImageUnder } from '../agent-files'
 

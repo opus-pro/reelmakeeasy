@@ -1,4 +1,4 @@
-import type { ChatTransportRequest } from '@reelmakeeasy/llm'
+import type { ChatTransportRequest } from '@storytake/llm'
 
 import type { RunQuery } from './claude-app-server'
 import { ClaudeLlmService } from './claude-llm.service'
