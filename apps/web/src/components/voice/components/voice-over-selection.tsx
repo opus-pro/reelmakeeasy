@@ -1,7 +1,7 @@
 'use client'
 
-import { DEFAULT_VOICE_ID } from '@reelmakeeasy/common/tts/preset-voices'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { DEFAULT_VOICE_ID } from '@storytake/common/tts/preset-voices'
+import { Logger } from '@storytake/common/utils/logger'
 import { ProjectVoiceOverJson } from '@shared/types/api/project'
 import { type VoiceOverOptionsResponse, type VoiceSpeed } from '@shared/types/api/voice-over'
 import { useQuery } from '@tanstack/react-query'

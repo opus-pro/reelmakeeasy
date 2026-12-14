@@ -1,24 +1,24 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import { logger } from '@reelmakeeasy/common/logger'
-import { assertDeliveredVideoPlayable } from '@reelmakeeasy/common/long-take/validate-delivered-video'
-import { runCommand } from '@reelmakeeasy/common/utils/cmdline'
-import { isDev } from '@reelmakeeasy/common/utils/env'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { JobContext } from '@storytake/common/job-context'
+import { logger } from '@storytake/common/logger'
+import { assertDeliveredVideoPlayable } from '@storytake/common/long-take/validate-delivered-video'
+import { runCommand } from '@storytake/common/utils/cmdline'
+import { isDev } from '@storytake/common/utils/env'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   downloadStoredFile,
   workspaceUri,
   uploadToStore,
-} from '@reelmakeeasy/common/storage/stored-files'
-import type { TaskRequest } from '@reelmakeeasy/common/workflow/types'
+} from '@storytake/common/storage/stored-files'
+import type { TaskRequest } from '@storytake/common/workflow/types'
 import type {
   ConcatContext,
   ConcatVideoParams,
   ConcatVideoResult,
-} from '@reelmakeeasy/common/workflow/workflow/render/types'
-import { heartbeat } from '@reelmakeeasy/workflow-engine/activity'
+} from '@storytake/common/workflow/workflow/render/types'
+import { heartbeat } from '@storytake/workflow-engine/activity'
 import { VideoConcatService } from '@shared/render-services/render'
 
 import { resolveConcatTmpDir } from './concat-tmp-dir'

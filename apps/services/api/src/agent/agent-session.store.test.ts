@@ -198,7 +198,7 @@ describe('AgentSessionStore', () => {
       reelSec: 15,
       styleId: 'product-ui-launch',
       styleLabel: 'Product UI Launch',
-      subject: 'ReelMakeEasy',
+      subject: 'Storytake',
     }
     const saved = {
       createdAt: '2026-10-01T00:00:00.000Z',
@@ -207,7 +207,7 @@ describe('AgentSessionStore', () => {
       motionReel: oldSetup,
       projectId: null,
       status: 'idle',
-      title: 'ReelMakeEasy',
+      title: 'Storytake',
       updatedAt: '2026-10-01T00:00:00.000Z',
     }
     fs.writeFileSync(path.join(dir, 'sessions.json'), JSON.stringify({ [id]: saved }))

@@ -1,1 +1,1 @@
-export const X_REELMAKEEASY_REQ_CTX = 'x-reelmakeeasy-req-ctx'
+export const X_STORYTAKE_REQ_CTX = 'x-storytake-req-ctx'

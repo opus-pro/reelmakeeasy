@@ -1,5 +1,5 @@
-import { resolveBgmLiveBedGain } from '@reelmakeeasy/common/long-take/bgm-volume'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { resolveBgmLiveBedGain } from '@storytake/common/long-take/bgm-volume'
+import { Logger } from '@storytake/common/utils/logger'
 import { useEffect, useRef } from 'react'
 
 const nsLogger = Logger.get('story-editor.bgm-bed', 'story-editor')

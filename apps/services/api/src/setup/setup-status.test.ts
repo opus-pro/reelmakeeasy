@@ -1,4 +1,4 @@
-import { LLM_NOT_SET_UP_MESSAGE } from '@reelmakeeasy/llm'
+import { LLM_NOT_SET_UP_MESSAGE } from '@storytake/llm'
 import type { AgentStatusResponse, HarnessStatus } from '@shared/types/api/agent'
 import type { SetupKeys } from '@shared/types/api/setup'
 

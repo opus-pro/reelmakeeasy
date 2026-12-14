@@ -1,4 +1,4 @@
-import type { CancellableToolName } from '@reelmakeeasy/common/workflow/uip-v2-signal-names'
+import type { CancellableToolName } from '@storytake/common/workflow/uip-v2-signal-names'
 import { MaybePromiseLike } from '@shared/types/api/common/type-util'
 import type { ProjectVoiceOverJson } from '@shared/types/api/project'
 

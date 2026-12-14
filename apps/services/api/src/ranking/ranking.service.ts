@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { Logger } from '@reelmakeeasy/common/logger'
+import { Logger } from '@storytake/common/logger'
 import {
   newRankingProject,
   RANKING_DEFAULT_CLIP_SEC,
@@ -14,23 +14,23 @@ import {
   type RankingTimelinePart,
   soundsOf,
   transitionOf,
-} from '@reelmakeeasy/common/ranking/ranking-project'
+} from '@storytake/common/ranking/ranking-project'
 import {
   animationOf,
   isMovingSticker,
   STICKER_OUT_SEC,
   stickerMotionExpr,
   stickerWindow,
-} from '@reelmakeeasy/common/ranking/ranking-motion'
+} from '@storytake/common/ranking/ranking-motion'
 import {
   RANKING_COVER_HEIGHT,
   RANKING_COVER_WIDTH,
   rankingCoverKey,
   rankingCoverShot,
-} from '@reelmakeeasy/common/ranking/ranking-cover'
-import { keyIsUnder, parseStoreUri, storeUri, toSavedAddress } from '@reelmakeeasy/common/storage/address'
-import { dataDir, filePath, fileStore } from '@reelmakeeasy/common/storage/file-store'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/ranking/ranking-cover'
+import { keyIsUnder, parseStoreUri, storeUri, toSavedAddress } from '@storytake/common/storage/address'
+import { dataDir, filePath, fileStore } from '@storytake/common/storage/file-store'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import type {
   RankingClip,
   RankingProject,

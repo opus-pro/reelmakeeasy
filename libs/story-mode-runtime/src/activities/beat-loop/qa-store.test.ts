@@ -1,4 +1,4 @@
-import type { BeatLoopClipQa } from '@reelmakeeasy/common/long-take/beat-loop-qa'
+import type { BeatLoopClipQa } from '@storytake/common/long-take/beat-loop-qa'
 
 // An in-memory project folder. A file set to CORRUPT reads as JSON cut short.
 const files = new Map<string, unknown>()

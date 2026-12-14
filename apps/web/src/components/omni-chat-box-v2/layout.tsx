@@ -1,6 +1,6 @@
 'use client'
 
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import { Attachment } from '@shared/types/assets/attachment'
 import { cn } from '@shared/ui'
 import { useCallback, useRef, useState } from 'react'

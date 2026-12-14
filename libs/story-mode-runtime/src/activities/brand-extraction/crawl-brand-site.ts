@@ -28,15 +28,15 @@
 
 import { createHash } from 'node:crypto'
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { validateOutboundUrl } from '@reelmakeeasy/common/utils/outbound-url'
-import type { StagedAssetCategory, StagedAssetRef } from '@reelmakeeasy/uip-planner-runtime'
+import { createSubLogger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { validateOutboundUrl } from '@storytake/common/utils/outbound-url'
+import type { StagedAssetCategory, StagedAssetRef } from '@storytake/uip-planner-runtime'
 import {
   FALLBACK_MIME,
   inferContentTypeFromSourceUrl,
   resolveProxiedImageUrl,
-} from '@reelmakeeasy/uip-planner-runtime/tool-internals/brand-staged-assets-to-uploads'
+} from '@storytake/uip-planner-runtime/tool-internals/brand-staged-assets-to-uploads'
 import { type BrowserContext, chromium, type Page } from 'playwright'
 
 import { withActivityHeartbeat, withLongTakeContext } from '../long-take/common'

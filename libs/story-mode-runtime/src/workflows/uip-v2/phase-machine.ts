@@ -9,14 +9,14 @@
  * strictly forward-only and has no `refinement` case.
  *
  * Imports (workflow code, kept light):
- *   - `@reelmakeeasy/uip-planner-runtime` is imported via `import type` ONLY.
+ *   - `@storytake/uip-planner-runtime` is imported via `import type` ONLY.
  *   - VALUE imports only from local pure modules (`./folds`, `./event-log`).
- *   - `uuid4` from `@reelmakeeasy/workflow-engine/workflow` mints review-gate tokens.
+ *   - `uuid4` from `@storytake/workflow-engine/workflow` mints review-gate tokens.
  *   - Time via the global `Date.now()`.
  */
 
-import type { PatchOp, PlannerPhase, PlannerToolCall } from '@reelmakeeasy/uip-planner-runtime'
-import { uuid4 } from '@reelmakeeasy/workflow-engine/workflow'
+import type { PatchOp, PlannerPhase, PlannerToolCall } from '@storytake/uip-planner-runtime'
+import { uuid4 } from '@storytake/workflow-engine/workflow'
 
 import {
   autoStyleSelectionPending,
@@ -46,7 +46,7 @@ import type { AgentEvent, WorkflowState } from './types'
 type ToolName = PlannerToolCall['tool']
 
 /**
- * Mirror of `ANIMATION_ID` from @reelmakeeasy/uip-planner-runtime's style-catalog.ts.
+ * Mirror of `ANIMATION_ID` from @storytake/uip-planner-runtime's style-catalog.ts.
  * The module docstring keeps VALUE imports from the planner runtime out of
  * this file, so the constant is re-declared here as a local literal. The
  * fallback-default seeding at bootstrap_visual entry skips this preset (see

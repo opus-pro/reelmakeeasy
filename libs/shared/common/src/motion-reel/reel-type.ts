@@ -1,5 +1,5 @@
 /**
- * The kinds of reel the setup card and `motion_setup` offer: a plain choice. ReelMakeEasy gives no
+ * The kinds of reel the setup card and `motion_setup` offer: a plain choice. Storytake gives no
  * look, palette or fonts with it; the agent decides the look from the type and the user.
  */
 export const MOTION_REEL_TYPES = ['launch', 'showreel'] as const

@@ -12,8 +12,8 @@
  * Local activity = runs on the workflow worker, short-lived, no heartbeat.
  */
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { buildResponse, type SessionState } from '@reelmakeeasy/uip-planner-runtime'
+import { createSubLogger } from '@storytake/common/logger'
+import { buildResponse, type SessionState } from '@storytake/uip-planner-runtime'
 
 import { postToInternalApi } from './common'
 

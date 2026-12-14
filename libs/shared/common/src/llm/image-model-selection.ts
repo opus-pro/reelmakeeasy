@@ -1,4 +1,4 @@
-import { fallbacksFor, type ImageRole, resolveModel, resolveRole } from '@reelmakeeasy/llm/registry'
+import { fallbacksFor, type ImageRole, resolveModel, resolveRole } from '@storytake/llm/registry'
 
 export function getDefaultImageModelId(): string {
   return imageModelForRole('image.generate')
@@ -19,7 +19,7 @@ export function getImageModelMultiplier(_modelId: null | string | undefined): nu
 }
 
 /**
- * The registry key serving an image role (`reelmakeeasy.models.json`). Throws
+ * The registry key serving an image role (`storytake.models.json`). Throws
  * when the role is disabled (`null`), since every image call site needs one.
  */
 export function imageModelForRole(role: ImageRole): string {

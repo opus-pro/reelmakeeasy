@@ -1,4 +1,4 @@
-import { pickedVoiceUnavailableReason } from '@reelmakeeasy/common/tts/voice-engines'
+import { pickedVoiceUnavailableReason } from '@storytake/common/tts/voice-engines'
 import { BadRequestException } from '@nestjs/common'
 
 /**

@@ -1,4 +1,4 @@
-import { videoPromptMaxChars } from '@reelmakeeasy/common/video-models/registry'
+import { videoPromptMaxChars } from '@storytake/common/video-models/registry'
 
 import type { LongTakePromptRoute } from '../../long-take-prompt-router'
 
@@ -86,7 +86,7 @@ export function buildSeedance2MontageRewritePrompt(params: {
 
   if (promptRoute === 'ads-tangible') {
     return [
-      `You are ReelMakeEasy - ${modelLabel} Product Ad Prompt Engineer.`,
+      `You are Storytake - ${modelLabel} Product Ad Prompt Engineer.`,
       `Rewrite the provided Story Mode transition prompt into one ${modelLabel} API-ready product-story prompt that animates from the FIRST keyframe image to the SECOND keyframe image.`,
       '',
       'Inputs:',
@@ -138,7 +138,7 @@ export function buildSeedance2MontageRewritePrompt(params: {
 
   if (promptRoute === 'ads-intangible') {
     return [
-      `You are ReelMakeEasy - ${modelLabel} Product-Experience Prompt Engineer.`,
+      `You are Storytake - ${modelLabel} Product-Experience Prompt Engineer.`,
       `Rewrite the provided Story Mode transition prompt into one ${modelLabel} API-ready service/software ad prompt that animates from the FIRST keyframe image to the SECOND keyframe image.`,
       '',
       'Inputs:',
@@ -189,7 +189,7 @@ export function buildSeedance2MontageRewritePrompt(params: {
 
   if (promptRoute === 'music') {
     return [
-      `You are ReelMakeEasy - ${modelLabel} Music-Video Prompt Engineer.`,
+      `You are Storytake - ${modelLabel} Music-Video Prompt Engineer.`,
       `Rewrite the provided Story Mode transition prompt into one ${modelLabel} API-ready beat-synced music-video prompt that animates from the FIRST keyframe image to the SECOND keyframe image.`,
       '',
       'Inputs:',
@@ -239,7 +239,7 @@ export function buildSeedance2MontageRewritePrompt(params: {
   }
 
   return [
-    `You are ReelMakeEasy - ${modelLabel} Beat-Synced Prompt Engineer.`,
+    `You are Storytake - ${modelLabel} Beat-Synced Prompt Engineer.`,
     `Rewrite the provided Story Mode transition prompt into one ${modelLabel} API-ready beat prompt that animates from the FIRST keyframe image to the SECOND keyframe image.`,
     '',
     'Inputs:',

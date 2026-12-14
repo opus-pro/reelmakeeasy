@@ -8,11 +8,11 @@ import type { OngoingProjectsNotificationItem } from './OngoingProjectsNotificat
 // and can be manually overridden (e.g. for debugging). Only applied as a
 // baseline when the localStorage value is non-empty - clear it to disable.
 const FEATURE_LAUNCH_TIME = new Date('2026-03-17T00:00:00.000Z').getTime()
-const FEATURE_LAUNCH_STORAGE_KEY = 'reelmakeeasy:ongoing-notification:feature-launch-time'
+const FEATURE_LAUNCH_STORAGE_KEY = 'storytake:ongoing-notification:feature-launch-time'
 const ONGOING_PROJECTS_NOTIFICATION_ENABLED_STORAGE_KEY =
-  'reelmakeeasy:feature:enable_ongoing_projects_notification'
+  'storytake:feature:enable_ongoing_projects_notification'
 const ONGOING_CONNECTED_FALLBACK_POLLING_STORAGE_KEY =
-  'reelmakeeasy:feature:enable_ongoing_projects_notification_connected_fallback_polling'
+  'storytake:feature:enable_ongoing_projects_notification_connected_fallback_polling'
 
 // Module-level cache - reset on every page refresh (module reload).
 let _cachedBaseline: number | undefined

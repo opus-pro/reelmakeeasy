@@ -1,6 +1,6 @@
-import type { PipelineContextEntry } from '@reelmakeeasy/common/job-context'
-import type { LongTakeAdmissionTier } from '@reelmakeeasy/common/long-take/types'
-import type { AspectRatio, GenerationResolution } from '@reelmakeeasy/common/media/types'
+import type { PipelineContextEntry } from '@storytake/common/job-context'
+import type { LongTakeAdmissionTier } from '@storytake/common/long-take/types'
+import type { AspectRatio, GenerationResolution } from '@storytake/common/media/types'
 import type { DebugSettings } from '@shared/types/project/debug-settings'
 
 import { generateLongTakeTransitionVideo } from '../../long-take/activity-proxies'

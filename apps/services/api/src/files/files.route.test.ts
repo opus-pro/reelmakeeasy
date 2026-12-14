@@ -4,12 +4,12 @@ import type { AddressInfo } from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
 
-import { HOSTILE_KEYS } from '@reelmakeeasy/common/storage/address.cases'
+import { HOSTILE_KEYS } from '@storytake/common/storage/address.cases'
 import { HttpException } from '@nestjs/common'
 import express from 'express'
 import nock from 'nock'
 
-type FileStoreModule = typeof import('@reelmakeeasy/common/storage/file-store')
+type FileStoreModule = typeof import('@storytake/common/storage/file-store')
 type ControllerModule = typeof import('./files.controller')
 
 /** A plain HTTP request to this test's own server (fetch is stubbed out in tests). */
@@ -48,7 +48,7 @@ describe('the files route', () => {
     fs.writeFileSync(path.join(dataDir, 'kv.json'), SECRET)
     let controllerModule: ControllerModule | undefined
     jest.isolateModules(() => {
-      files = jest.requireActual<FileStoreModule>('@reelmakeeasy/common/storage/file-store')
+      files = jest.requireActual<FileStoreModule>('@storytake/common/storage/file-store')
       controllerModule = jest.requireActual<ControllerModule>('./files.controller')
     })
     const controller = new controllerModule!.FilesController()

@@ -23,8 +23,8 @@ import type {
   PlannerStructureEdit,
   PromptRouteArtifact,
   Shot,
-} from '@reelmakeeasy/uip-planner-runtime'
-import { runGenerateVisualScriptTool } from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
+import { runGenerateVisualScriptTool } from '@storytake/uip-planner-runtime'
 
 import { normalizeToolParams, prepareToolRuntime, toToolOutcome } from './runtime'
 import type { ToolActivityInput, ToolActivityResult } from './types'

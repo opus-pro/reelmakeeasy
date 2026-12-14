@@ -9,8 +9,8 @@ import {
   replaySnapshots as replaySnapshotsImpl,
   resolveKeyframeIdForFrameRole,
   type TransitionTopology,
-} from '@reelmakeeasy/common/long-take/editor-history-replay'
-import { storeUriToUrl } from '@reelmakeeasy/common/storage/address'
+} from '@storytake/common/long-take/editor-history-replay'
+import { storeUriToUrl } from '@storytake/common/storage/address'
 import type {
   LongTakeEditorState,
   LongTakeTransition,
@@ -18,7 +18,7 @@ import type {
 } from '@shared/types/api/long-take'
 
 // The patch/snapshot types and the pure replay primitives now live in
-// @reelmakeeasy/common so the backend can replay a stored draft. Re-export them here so
+// @storytake/common so the backend can replay a stored draft. Re-export them here so
 // existing in-app imports from this module keep resolving unchanged.
 export { applyPatchToState, buildTransitionTopology }
 export type { TransitionTopology }

@@ -4,11 +4,11 @@
  * under the file-length cap; both helpers are pure-ish (a log line, no event-log
  * mutation) and are called from every exit path.
  *
- * `@reelmakeeasy/uip-planner-runtime` is imported via `import type` ONLY (no value
+ * `@storytake/uip-planner-runtime` is imported via `import type` ONLY (no value
  * import dragged into workflow code).
  */
 
-import type { UipSessionWorkflowParams } from '@reelmakeeasy/uip-planner-runtime'
+import type { UipSessionWorkflowParams } from '@storytake/uip-planner-runtime'
 
 import { createWorkflowLogger } from '../../utilities/workflow-logger'
 

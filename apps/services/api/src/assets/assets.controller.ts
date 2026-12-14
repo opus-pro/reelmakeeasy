@@ -11,15 +11,15 @@ import {
   Post,
   Sse,
 } from '@nestjs/common'
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import { Logger } from '@reelmakeeasy/common/logger'
-import type { AssetState, AssetWorkflowProgress } from '@reelmakeeasy/common/media'
-import { ASSET_PROGRESS_QUERY_NAME, getAssetSSEChannelKey } from '@reelmakeeasy/common/media'
-import { SSEFactory } from '@reelmakeeasy/common/sse/factory'
-import { createClient } from '@reelmakeeasy/common/workflow/client'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
-import { WorkflowNotFoundError } from '@reelmakeeasy/workflow-engine/common'
+import { JobContext } from '@storytake/common/job-context'
+import { Logger } from '@storytake/common/logger'
+import type { AssetState, AssetWorkflowProgress } from '@storytake/common/media'
+import { ASSET_PROGRESS_QUERY_NAME, getAssetSSEChannelKey } from '@storytake/common/media'
+import { SSEFactory } from '@storytake/common/sse/factory'
+import { createClient } from '@storytake/common/workflow/client'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
+import { WorkflowNotFoundError } from '@storytake/workflow-engine/common'
 import { Observable } from 'rxjs'
 
 import {

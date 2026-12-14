@@ -13,12 +13,12 @@
 // Activity-side only (does storage I/O); foldSession itself stays pure and just
 // receives the resolved snapshot.
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import type { CachedArtifacts, Spec } from '@reelmakeeasy/uip-planner-runtime'
+import { createSubLogger } from '@storytake/common/logger'
+import type { CachedArtifacts, Spec } from '@storytake/uip-planner-runtime'
 
 import { latestCompactionCheckpoint } from '../../workflows/uip-v2/compaction'
 import type { AgentEvent, SessionInitializedEvent } from '../../workflows/uip-v2/types'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 
 const logger = createSubLogger('uip-v2:spec-checkpoint')
 

@@ -1,6 +1,6 @@
-import type { Prisma } from '@reelmakeeasy/api-db'
-import { sanitizeGenerationResolution } from '@reelmakeeasy/common/model-config/story-mode-generation-resolution-config.zod'
-import type { Spec } from '@reelmakeeasy/uip-planner-runtime'
+import type { Prisma } from '@storytake/api-db'
+import { sanitizeGenerationResolution } from '@storytake/common/model-config/story-mode-generation-resolution-config.zod'
+import type { Spec } from '@storytake/uip-planner-runtime'
 
 import { extractBrandDomain } from './uip-confirm-orchestration'
 import { extractDebugModelSwitch } from './uip-debug-settings'

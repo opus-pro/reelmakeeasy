@@ -1,5 +1,5 @@
-import { KvModule } from '@reelmakeeasy/common/kv'
-import { RequestContextMiddleware } from '@reelmakeeasy/common/middleware/request-context.middleware'
+import { KvModule } from '@storytake/common/kv'
+import { RequestContextMiddleware } from '@storytake/common/middleware/request-context.middleware'
 import { MiddlewareConsumer, Module, NestModule, RequestMethod } from '@nestjs/common'
 import { APP_INTERCEPTOR } from '@nestjs/core'
 import { EventEmitterModule } from '@nestjs/event-emitter'

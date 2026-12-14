@@ -1,9 +1,9 @@
 import {
   MODEL_SELECTOR_ANALYTICS_TIERS,
   type ModelSelectorAnalyticsTier,
-} from '@reelmakeeasy/common/model-config/model-selector-analytics-tier'
-import { CANCELLABLE_TOOL_NAMES } from '@reelmakeeasy/common/workflow/uip-v2-signal-names'
-import { ACTIVE_MODAL_KIND_VALUES, type ActiveModalKind } from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/common/model-config/model-selector-analytics-tier'
+import { CANCELLABLE_TOOL_NAMES } from '@storytake/common/workflow/uip-v2-signal-names'
+import { ACTIVE_MODAL_KIND_VALUES, type ActiveModalKind } from '@storytake/uip-planner-runtime'
 import type { ProjectVoiceOverJson } from '@shared/types/api/project'
 import { Type } from 'class-transformer'
 import {

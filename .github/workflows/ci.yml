@@ -62,7 +62,7 @@ jobs:
           pnpm exec jest -c apps/web/jest.config.mjs apps/web/src/components/setup apps/web/src/components/dictation apps/web/src/components/voice apps/web/src/components/agent apps/web/src/components/captions apps/web/src/components/omni-chat-box-v2/video-choices.test.ts apps/web/src/app/story-mode/components/LongTakeViewer apps/web/src/app/story-mode/components/editor/render apps/web/src/app/story-mode/components/editor/index.test.tsx apps/web/src/app/long-take/hooks/useLongTakeArtifacts.test.ts apps/web/src/app/dashboard-v2 apps/web/src/util/media.test.ts editor/utils/extract-prefetch-tasks.test.ts render-engine-sdk/engine-plan-json.test.ts
           pnpm exec jest -c apps/services/render/jest.config.mjs
           pnpm exec jest -c libs/shared/ui/jest.config.mjs libs/shared/ui/src/tokens
-          node --test scripts/reelmakeeasy-onboarding.test.mjs scripts/reelmakeeasy-setup-ui.test.mjs scripts/reelmakeeasy-build.test.mjs scripts/reelmakeeasy-docs.test.mjs scripts/repo-hygiene.test.mjs
+          node --test scripts/storytake-onboarding.test.mjs scripts/storytake-setup-ui.test.mjs scripts/storytake-build.test.mjs scripts/storytake-docs.test.mjs scripts/repo-hygiene.test.mjs
       # The local voice server's Python tests use fake models: numpy, and FastAPI with httpx for
       # the HTTP routes, are all they need (a few seconds of pip, not the voice venv).
       - uses: actions/setup-python@v5
@@ -118,4 +118,4 @@ jobs:
         run: pnpm exec nx run-many -t test -p workflow-engine llm common
       - name: Script tests
         if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
-        run: node --test scripts/reelmakeeasy-onboarding.test.mjs scripts/reelmakeeasy-setup-ui.test.mjs scripts/reelmakeeasy-build.test.mjs scripts/reelmakeeasy-docs.test.mjs scripts/repo-hygiene.test.mjs
+        run: node --test scripts/storytake-onboarding.test.mjs scripts/storytake-setup-ui.test.mjs scripts/storytake-build.test.mjs scripts/storytake-docs.test.mjs scripts/repo-hygiene.test.mjs

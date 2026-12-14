@@ -1,4 +1,4 @@
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
+import type { AspectRatio } from '@storytake/common/media/types'
 
 import type { ApplyLongTakeTemplatePayload, ApplyQuickStartTemplatePayload } from '@/atom/home'
 import type { CreateUseCaseKey } from '@/constants/create-use-cases'

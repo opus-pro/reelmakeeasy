@@ -1,6 +1,6 @@
-import { Logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { generateUploadSignedUrl } from '@reelmakeeasy/common/storage/stored-files'
+import { Logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { generateUploadSignedUrl } from '@storytake/common/storage/stored-files'
 import { Body, Controller, Get, HttpException, HttpStatus, Param, Post } from '@nestjs/common'
 
 import { StyleService } from './style.service'

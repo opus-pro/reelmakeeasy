@@ -1,4 +1,4 @@
-import type { TranscriptEntry } from '@reelmakeeasy/common/codex-agent/agent-transcript'
+import type { TranscriptEntry } from '@storytake/common/codex-agent/agent-transcript'
 import type { AgentSession } from '@shared/types/api/agent'
 
 import {
@@ -24,7 +24,7 @@ const SESSION: AgentSession = {
 /** The camera card, expired by the restart. */
 const EXPIRED: TranscriptEntry[] = [
   { id: 'autonomous-camera-3', kind: 'question', questions: [], server: true, state: 'expired' },
-  { id: 'n201', kind: 'notice', text: 'ReelMakeEasy is shutting down' },
+  { id: 'n201', kind: 'notice', text: 'Storytake is shutting down' },
 ]
 
 describe('canPickUp', () => {
@@ -87,8 +87,8 @@ describe('resumeRefusedNotice', () => {
     expect(
       resumeRefusedNotice(409, 'You stopped this chat. Start a new chat to make a video.'),
     ).toBe('You stopped this chat. Start a new chat to make a video.')
-    expect(resumeRefusedNotice(503, 'ReelMakeEasy is restarting. Try again in a moment.')).toBe(
-      'ReelMakeEasy is restarting. Try again in a moment.',
+    expect(resumeRefusedNotice(503, 'Storytake is restarting. Try again in a moment.')).toBe(
+      'Storytake is restarting. Try again in a moment.',
     )
   })
 

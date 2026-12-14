@@ -26,8 +26,8 @@ const LLM_DIRS = [
   path.join(ROOT, 'libs', 'shared', 'common', 'src', 'llm'),
 ]
 const LLM_ALIASES = [
-  /^@reelmakeeasy\/llm(\/|$)/,
-  /^@reelmakeeasy\/common\/llm(\/|$)/,
+  /^@storytake\/llm(\/|$)/,
+  /^@storytake\/common\/llm(\/|$)/,
   /(^|\/)libs\/llm(\/|$)/,
 ]
 const SPECIFIER = /(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|^\s*import\s+)['"]([^'"]+)['"]/gm
@@ -56,19 +56,19 @@ describe('story-mode workflow bodies', () => {
   it('detects every way of importing an LLM client (self-check)', () => {
     const file = path.join(WORKFLOWS, 'long-take', 'workflow.ts')
     const source = [
-      "import { LLM } from '@reelmakeeasy/llm'",
-      "import type { Model } from '@reelmakeeasy/llm/types'",
-      "import { completion } from '@reelmakeeasy/common/llm/completion'",
+      "import { LLM } from '@storytake/llm'",
+      "import type { Model } from '@storytake/llm/types'",
+      "import { completion } from '@storytake/common/llm/completion'",
       "const m = await import('../../../../llm/src/index')",
       "const r = require('../../../../shared/common/src/llm')",
       "import '../../../../llm/src/chat'",
-      "import { ok } from '@reelmakeeasy/common/logger'",
+      "import { ok } from '@storytake/common/logger'",
       "import { llmish } from './llm-helpers'",
     ].join('\n')
     expect(llmImports(file, source)).toEqual([
-      '@reelmakeeasy/llm',
-      '@reelmakeeasy/llm/types',
-      '@reelmakeeasy/common/llm/completion',
+      '@storytake/llm',
+      '@storytake/llm/types',
+      '@storytake/common/llm/completion',
       '../../../../llm/src/index',
       '../../../../shared/common/src/llm',
       '../../../../llm/src/chat',

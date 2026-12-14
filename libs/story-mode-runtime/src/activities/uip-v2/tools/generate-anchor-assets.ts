@@ -31,8 +31,8 @@ import type {
   AnchorAssetPlanArtifact,
   AnchorAssetsSummary,
   PatchOp,
-} from '@reelmakeeasy/uip-planner-runtime'
-import { runGenerateAnchorAssetsTool } from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
+import { runGenerateAnchorAssetsTool } from '@storytake/uip-planner-runtime'
 
 import {
   buildAnchorRemovalCleanupOps,

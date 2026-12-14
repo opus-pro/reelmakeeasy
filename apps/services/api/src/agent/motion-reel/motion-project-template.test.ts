@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import type { MotionReelSetup } from '@reelmakeeasy/common/motion-reel/reel-config'
+import type { MotionReelSetup } from '@storytake/common/motion-reel/reel-config'
 
 import { prepareReelProject, REEL_DIR } from './motion-project'
 
@@ -11,7 +11,7 @@ const setup: MotionReelSetup = {
   music: { source: 'none' },
   ratio: '16:9',
   type: 'showreel',
-  subject: 'ReelMakeEasy',
+  subject: 'Storytake',
 }
 
 describe('prepareReelProject (the template)', () => {
@@ -22,7 +22,7 @@ describe('prepareReelProject (the template)', () => {
     workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'motion-template-'))
     src = path.join(workspace, REEL_DIR, 'src')
     fs.mkdirSync(path.join(src, 'scenes'), { recursive: true })
-    // A reel set up before the current helpers: stale ReelMakeEasy files, and the agent's own work.
+    // A reel set up before the current helpers: stale Storytake files, and the agent's own work.
     fs.writeFileSync(path.join(src, 'grid.ts'), '// old clock\n')
     fs.writeFileSync(path.join(src, 'kit.tsx'), '// old kit\n')
     fs.writeFileSync(path.join(src, 'Reel.tsx'), "// the agent's reel\n")

@@ -156,7 +156,7 @@ test('no storage buckets', () => {
   // One folder of stored files, addressed by key: no bucket names, constants or routes.
   assert.deepEqual(
     findHits(
-      /\bWORKSPACE_BUCKET|\bbucketV2\b|\bBUCKET_NAME\b|\.bucket\(|getStorage\(\)|files\/:bucket|toCurrentWorkspaceBucket|api\/files\/reelmakeeasy\//,
+      /\bWORKSPACE_BUCKET|\bbucketV2\b|\bBUCKET_NAME\b|\.bucket\(|getStorage\(\)|files\/:bucket|toCurrentWorkspaceBucket|api\/files\/storytake\//,
     ),
     [],
   )

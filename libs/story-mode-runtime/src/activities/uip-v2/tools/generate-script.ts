@@ -19,8 +19,8 @@
 // lost (VS regenerated from the old shots' audio_vo). foldSession.applyToolOutput
 // re-stages all four.
 
-import type { PlannerScopeSpec, ScriptShotEdit } from '@reelmakeeasy/uip-planner-runtime'
-import { runGenerateScriptTool } from '@reelmakeeasy/uip-planner-runtime'
+import type { PlannerScopeSpec, ScriptShotEdit } from '@storytake/uip-planner-runtime'
+import { runGenerateScriptTool } from '@storytake/uip-planner-runtime'
 
 import { normalizeToolParams, prepareToolRuntime, toToolOutcome } from './runtime'
 import type { ToolActivityInput, ToolActivityResult } from './types'

@@ -5,10 +5,10 @@
  * anchor-generation.ts; reuses its AnchorAssetManagerOutputSchema.
  */
 
-import type { Content, Model } from '@reelmakeeasy/common/llm'
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import type { Content, Model } from '@storytake/common/llm'
+import { completion } from '@storytake/common/llm/completion'
+import { createSubLogger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import type { ModelSelectorAnalyticsTier } from '@shared/types/model-selector-analytics-tier'
 import { z } from 'zod'
 

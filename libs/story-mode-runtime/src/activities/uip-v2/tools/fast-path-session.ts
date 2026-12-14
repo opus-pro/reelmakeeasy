@@ -20,7 +20,7 @@ import {
   type SessionState,
   type Spec,
   type UploadedAsset,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import type { ModelSelectorAnalyticsTier } from '@shared/types/model-selector-analytics-tier'
 
 export interface BuildFastPathSessionStateInput {

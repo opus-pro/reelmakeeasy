@@ -1,6 +1,6 @@
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { validateShotPlanTranscriptCoverage } from '@reelmakeeasy/common/long-take/shot-plan-coverage'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import { validateShotPlanTranscriptCoverage } from '@storytake/common/long-take/shot-plan-coverage'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 import type { TranscriptData, TranscriptWord } from '@shared/types/agent/transcript'
 
 import type {

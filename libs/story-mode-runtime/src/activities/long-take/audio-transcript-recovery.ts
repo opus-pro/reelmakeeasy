@@ -8,7 +8,7 @@ import {
   timeScriptWords,
   timeScriptWordsLocally,
 } from '@agent-lib/agents/story-loader/voice-tools/utils/forced-alignment-transcription.util'
-import { generateASRTranscription } from '@reelmakeeasy/common/asr/elevenlabs'
+import { generateASRTranscription } from '@storytake/common/asr/elevenlabs'
 import type { TranscriptData } from '@shared/types/agent/transcript'
 
 import { formatError, formatLogFields, logger } from './common'

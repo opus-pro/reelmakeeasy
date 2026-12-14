@@ -10,8 +10,8 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-import { type GoogleInteraction, modelOutput, runGoogle } from '@reelmakeeasy/llm'
-import { resolveRole } from '@reelmakeeasy/llm/registry'
+import { type GoogleInteraction, modelOutput, runGoogle } from '@storytake/llm'
+import { resolveRole } from '@storytake/llm/registry'
 
 import type {
   ForcedAlignmentResponseModel,
@@ -79,7 +79,7 @@ export function geminiTranscribeModel(): string {
   const model = resolveRole('speech.align')
   if (model?.provider !== 'google' || !model.model)
     throw new Error(
-      'providerRoles.google["speech.align"] in reelmakeeasy.models.json must point at a Gemini transcription model (gemini-transcribe)',
+      'providerRoles.google["speech.align"] in storytake.models.json must point at a Gemini transcription model (gemini-transcribe)',
     )
   return model.model
 }

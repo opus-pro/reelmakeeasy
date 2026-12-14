@@ -11,8 +11,8 @@
  *   - fast path      -> convertUipFastToLongTakeArtifactsActivity (worker)
  */
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import type { LongTakeVisualScriptItem } from '@reelmakeeasy/common/long-take/types'
+import { createSubLogger } from '@storytake/common/logger'
+import type { LongTakeVisualScriptItem } from '@storytake/common/long-take/types'
 
 import type {
   AnchorAssetCandidate,
@@ -20,7 +20,7 @@ import type {
   AnchorAssetSummaryItem,
 } from '../anchor-types'
 import type { Spec, UploadedAsset } from '../types'
-import { isStoreUri, storeUri } from '@reelmakeeasy/common/storage/stored-files'
+import { isStoreUri, storeUri } from '@storytake/common/storage/stored-files'
 
 const logger = createSubLogger('uip-story-mode-handoff')
 

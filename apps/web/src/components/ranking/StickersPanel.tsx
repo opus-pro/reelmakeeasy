@@ -4,18 +4,18 @@ import {
   animationOf,
   STICKER_LOOPS,
   STICKER_OUTS,
-} from '@reelmakeeasy/common/ranking/ranking-motion'
+} from '@storytake/common/ranking/ranking-motion'
 import {
   RANKING_STICKER_TEXT_MAX,
   RANKING_STICKERS_MAX,
   rankingItemId,
   rankingTimeline,
-} from '@reelmakeeasy/common/ranking/ranking-project'
+} from '@storytake/common/ranking/ranking-project'
 import {
   RANKING_FONT_FACES,
   RANKING_FONT_IDS,
   rankingFontFamily,
-} from '@reelmakeeasy/common/ranking/ranking-type'
+} from '@storytake/common/ranking/ranking-type'
 import type {
   RankingFontId,
   RankingProject,

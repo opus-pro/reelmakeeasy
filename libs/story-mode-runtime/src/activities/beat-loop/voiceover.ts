@@ -23,17 +23,17 @@ import {
   speakBeatLoopLine,
 } from '@agent-lib/agents/story-loader/voice-tools/utils/beat-loop-lines.util'
 import { resolveTtsModel } from '@agent-lib/agents/story-loader/voice-tools/utils/provider-tts.util'
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { alignTextToWords, type TimedWord } from '@reelmakeeasy/common/asr/align-text'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import { alignTextToWords, type TimedWord } from '@storytake/common/asr/align-text'
 import {
   type CaptionTiming,
   timeCaptionWordsFromAudio,
-} from '@reelmakeeasy/common/asr/caption-timing'
-import { generateForcedAlignment } from '@reelmakeeasy/common/asr/elevenlabs'
+} from '@storytake/common/asr/caption-timing'
+import { generateForcedAlignment } from '@storytake/common/asr/elevenlabs'
 import {
   type BeatCaptionChunk,
   beatLoopCaptionChunks,
-} from '@reelmakeeasy/common/long-take/beat-loop-captions'
+} from '@storytake/common/long-take/beat-loop-captions'
 import {
   BEAT_CLIP_SECONDS,
   BEAT_LINE_OFFSET_SECONDS,
@@ -41,10 +41,10 @@ import {
   BEAT_MAX_SPEEDUP,
   fitBeatLoopLine,
   narrationTarget,
-} from '@reelmakeeasy/common/long-take/beat-loop-craft'
-import { stripDeliveryMarkup } from '@reelmakeeasy/common/tts/delivery-markup'
-import { measureClipLoudness } from '@reelmakeeasy/common/utils/beat-lock'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+} from '@storytake/common/long-take/beat-loop-craft'
+import { stripDeliveryMarkup } from '@storytake/common/tts/delivery-markup'
+import { measureClipLoudness } from '@storytake/common/utils/beat-lock'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 import type { TranscriptData } from '@shared/types/agent/transcript'
 import type { BeatLoopStoryboard } from '@shared/types/api/agent'
 
@@ -61,7 +61,7 @@ import { createLongTakeStorage } from '../long-take/storage'
 const execFileAsync = promisify(execFile)
 
 /** The fit rule, shared with `make_beat_loop`'s check (beat-loop-craft). */
-export { BEAT_LINE_SECONDS, fitBeatLoopLine } from '@reelmakeeasy/common/long-take/beat-loop-craft'
+export { BEAT_LINE_SECONDS, fitBeatLoopLine } from '@storytake/common/long-take/beat-loop-craft'
 /** The voice track's level before the mix (the broadcast reference the finish pass mixes at). */
 const VOICE_LUFS = -23
 /** Kept under full scale when levelling. */

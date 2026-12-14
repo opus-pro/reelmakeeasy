@@ -1,4 +1,4 @@
-import { resetGenerationProviderForTesting, setGenerationProvider } from '@reelmakeeasy/llm/registry'
+import { resetGenerationProviderForTesting, setGenerationProvider } from '@storytake/llm/registry'
 import { BadRequestException } from '@nestjs/common'
 
 import { standardCloneBackend } from './voice-clones.backend'
@@ -11,8 +11,8 @@ jest.mock('./voice-clones.qwen3', () => ({
   createQwen3VoiceFromSample: (...args: unknown[]) => mockCreateQwen3VoiceFromSample(...args),
 }))
 // Development: on fal, "standard" clones would run on MiniMax.
-jest.mock('@reelmakeeasy/common/utils/env', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/utils/env'),
+jest.mock('@storytake/common/utils/env', () => ({
+  ...jest.requireActual('@storytake/common/utils/env'),
   isDev: () => true,
 }))
 
@@ -54,7 +54,7 @@ describe('Qwen3 clones', () => {
     setGenerationProvider('google')
     const clone = new VoiceClonesService({} as never).createTemporaryQwen3VoiceClone('file-1', 'u1')
     await expect(clone).rejects.toBeInstanceOf(BadRequestException)
-    await expect(clone).rejects.toThrow(/Needs the free local voices: run pnpm reelmakeeasy setup/)
+    await expect(clone).rejects.toThrow(/Needs the free local voices: run pnpm storytake setup/)
     expect(mockCreateQwen3VoiceFromSample).not.toHaveBeenCalled()
   })
 

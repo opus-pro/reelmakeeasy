@@ -1,12 +1,12 @@
 import path from 'node:path'
 
-import { BGM_DEFAULT_VOLUME } from '@reelmakeeasy/common/long-take/bgm-volume'
-import { filesRoot } from '@reelmakeeasy/common/storage/file-store'
+import { BGM_DEFAULT_VOLUME } from '@storytake/common/long-take/bgm-volume'
+import { filesRoot } from '@storytake/common/storage/file-store'
 import {
   ActivityFailure,
   ApplicationFailure,
   WorkflowFailedError,
-} from '@reelmakeeasy/workflow-engine/common'
+} from '@storytake/workflow-engine/common'
 
 import { AgentEditService, EditNotReadyError } from './agent-edit.service'
 

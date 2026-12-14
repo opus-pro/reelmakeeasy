@@ -5,7 +5,7 @@ let health: LocalTtsHealth | null = null
 jest.mock('./local-tts', () => ({ localTtsHealth: async () => health }))
 /** Who makes the videos, as Setup picked (the registry is mocked: common doesn't import it). */
 let provider: 'fal' | 'google' = 'fal'
-jest.mock('@reelmakeeasy/llm/registry', () => ({ currentGenerationProvider: () => provider }))
+jest.mock('@storytake/llm/registry', () => ({ currentGenerationProvider: () => provider }))
 const setGenerationProvider = (next: 'fal' | 'google') => {
   provider = next
 }

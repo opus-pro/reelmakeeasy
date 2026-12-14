@@ -1,10 +1,10 @@
 'use client'
 
-import type { Transcript } from '@reelmakeeasy/common/codex-agent/agent-transcript'
+import type { Transcript } from '@storytake/common/codex-agent/agent-transcript'
 import {
   waitingAnimationTasks,
   waitingMotionTasks,
-} from '@reelmakeeasy/common/motion-reel/motion-tasks'
+} from '@storytake/common/motion-reel/motion-tasks'
 import type { AgentMotionPlan, AgentMotionTask } from '@shared/types/api/agent'
 import { cn } from '@shared/ui'
 import { useState } from 'react'
@@ -13,7 +13,7 @@ import { AgentMarkdown } from '../AgentMarkdown'
 import { AgentPlan } from '../AgentPlan'
 import { Spinner } from '../Spinner'
 
-/** The phases to show: ReelMakeEasy's last list, else every phase to come (the setup done once
+/** The phases to show: Storytake's last list, else every phase to come (the setup done once
  *  the card is chosen). A list saved before a phase existed (the Review after the Sync check)
  *  shows that phase as waiting, in its place. */
 export function shownMotionTasks(transcript: Transcript): AgentMotionTask[] {
@@ -41,7 +41,7 @@ export function motionActivityLine(transcript: Transcript): null | string {
 
 /**
  * A Motion Reel chat's Tasks: what the agent is doing right now, the reel's phases (from facts
- * ReelMakeEasy reads, not from the agent's words), its plan (`reel/plan.md`) and the agent's own
+ * Storytake reads, not from the agent's words), its plan (`reel/plan.md`) and the agent's own
  * to-do list. On a narrow window it folds into one line that opens it.
  */
 export function MotionTasksPanel({ transcript }: { transcript: Transcript }) {

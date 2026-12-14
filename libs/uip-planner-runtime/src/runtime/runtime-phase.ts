@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { BRAND_REVIEW_READY_MESSAGE } from '@reelmakeeasy/common/uip-runtime-messages'
+import { createSubLogger } from '@storytake/common/logger'
+import { BRAND_REVIEW_READY_MESSAGE } from '@storytake/common/uip-runtime-messages'
 
 import type { QueuedUserItem, ReviewGate, SessionState } from '../types'
 

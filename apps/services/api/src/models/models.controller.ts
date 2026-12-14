@@ -1,4 +1,4 @@
-import { publicRegistry } from '@reelmakeeasy/llm/registry'
+import { publicRegistry } from '@storytake/llm/registry'
 import { Controller, Get } from '@nestjs/common'
 import type { ModelsResponse } from '@shared/types/api/models'
 

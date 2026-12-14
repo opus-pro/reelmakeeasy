@@ -1,7 +1,7 @@
 'use client'
 
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { Logger } from '@storytake/common/utils/logger'
 import { cn, toast } from '@shared/ui'
 import { useMutation } from '@tanstack/react-query'
 import { AxiosError } from 'axios'

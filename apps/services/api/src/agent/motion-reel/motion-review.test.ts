@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import type { ReelJson } from '@reelmakeeasy/common/motion-reel/reel-config'
+import type { ReelJson } from '@storytake/common/motion-reel/reel-config'
 
 import {
   frameSize,

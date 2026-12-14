@@ -1,4 +1,4 @@
-import { newRankingProject } from '@reelmakeeasy/common/ranking/ranking-project'
+import { newRankingProject } from '@storytake/common/ranking/ranking-project'
 import type { RankingProject } from '@shared/types/api/ranking'
 
 import { applyRankingPatch, RankingPatchError } from './ranking-patch'

@@ -6,13 +6,13 @@ jest.mock('./long-take-regenerate.util', () => ({
   resolveLongTakeRetryEligibility: (...args: unknown[]) => retryEligibility(...args),
 }))
 const start = jest.fn(async () => undefined)
-jest.mock('@reelmakeeasy/common/workflow/client', () => ({
+jest.mock('@storytake/common/workflow/client', () => ({
   createClient: async () => ({ workflow: { start } }),
 }))
 /** The project's stored JSON files, by path; any other read fails as a missing object would. */
 const files = new Map<string, unknown>()
-jest.mock('@reelmakeeasy/common/agent-v2/storage/storage', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/agent-v2/storage/storage'),
+jest.mock('@storytake/common/agent-v2/storage/storage', () => ({
+  ...jest.requireActual('@storytake/common/agent-v2/storage/storage'),
   createStorage: async () => ({
     readJsonFile: async (path: string) => {
       if (!files.has(path)) throw Object.assign(new Error(`No such object: ${path}`), { code: 404 })
@@ -20,8 +20,8 @@ jest.mock('@reelmakeeasy/common/agent-v2/storage/storage', () => ({
     },
   }),
 }))
-jest.mock('@reelmakeeasy/common/inpaint/state-store', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/inpaint/state-store'),
+jest.mock('@storytake/common/inpaint/state-store', () => ({
+  ...jest.requireActual('@storytake/common/inpaint/state-store'),
   readInpaintState: async () => null,
 }))
 
@@ -29,12 +29,12 @@ import {
   resetGenerationProviderForTesting,
   setGenerationProvider,
   setGenerationUnavailable,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 import { BadRequestException, ConflictException } from '@nestjs/common'
 
 import { LongTakeService } from './long-take.service'
 
-const USER = { email: 'you@reelmakeeasy.local', orgId: 'o', sub: 'u', userId: 'u' }
+const USER = { email: 'you@storytake.local', orgId: 'o', sub: 'u', userId: 'u' }
 
 function makeService(
   createUseCase: null | string = 'beat-loop',

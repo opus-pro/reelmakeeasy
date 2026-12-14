@@ -28,7 +28,7 @@ export const MOTION_REEL_SUBJECT_MAX = 600
 
 /**
  * How the agent makes a reel's own music (`motion_music`): composed note by note by the agent
- * itself (the `reelmakeeasy-music-composer` skill and the composer in `tools/motion-composer`,
+ * itself (the `storytake-music-composer` skill and the composer in `tools/motion-composer`,
  * run in its own shell; free, every hit exactly where it wrote it), or by a music model on fal
  * (ElevenLabs Music, or the cheaper ACE-Step). The recommended first.
  */

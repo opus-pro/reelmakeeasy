@@ -8,10 +8,10 @@
 // connect; a render finishing after that reaches the page only through the
 // final push to the workflow's SSE channel below.
 
-import { ASSET_PROGRESS_QUERY_NAME, type AssetWorkflowProgress } from '@reelmakeeasy/common/media'
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-context'
-import { proxyActivitiesWrapper } from '@reelmakeeasy/common/workflow-runtime/workflow-tracer'
-import { defineQuery, setHandler } from '@reelmakeeasy/workflow-engine/workflow'
+import { ASSET_PROGRESS_QUERY_NAME, type AssetWorkflowProgress } from '@storytake/common/media'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-context'
+import { proxyActivitiesWrapper } from '@storytake/common/workflow-runtime/workflow-tracer'
+import { defineQuery, setHandler } from '@storytake/workflow-engine/workflow'
 
 import type * as activities from '../../activities/long-take'
 

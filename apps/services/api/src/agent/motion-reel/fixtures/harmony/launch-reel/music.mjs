@@ -1,5 +1,5 @@
 // Test fixture (composer-harmony.test.ts): the dissonant launch-reel score that led to the harmony check. Must FAIL.
-// ReelMakeEasy launch reel: score for THIS reel (PLAN.md ## Sound). Liquid drum & bass (M02, synth-native) at 176 BPM,
+// Storytake launch reel: score for THIS reel (PLAN.md ## Sound). Liquid drum & bass (M02, synth-native) at 176 BPM,
 // felt 88 half-time, 22 bars = 30.0 s, Eb: aeolian cold open, lydian from the drop.
 // The world: a glassy, fast groove that grows out of someone typing. The keyboard is the first drum (keycap clicks =
 // the one foreign element, the product's own input), the screen's glass is every UI sound (one material palette:

@@ -1,11 +1,11 @@
 'use client'
 
-import { resolveTransitionRenderVideoUri } from '@reelmakeeasy/common/long-take/render-transition-video-uri'
-import type { VideoScript } from '@reelmakeeasy/common/types/video-script'
+import { resolveTransitionRenderVideoUri } from '@storytake/common/long-take/render-transition-video-uri'
+import type { VideoScript } from '@storytake/common/types/video-script'
 import type { LongTakeStatus, LongTakeTransition } from '@shared/types/api/long-take'
 
 import { useBgmBedPlayback } from './useBgmBedPlayback'
-import { isStoreUri, storeKeyOf } from '@reelmakeeasy/common/storage/address'
+import { isStoreUri, storeKeyOf } from '@storytake/common/storage/address'
 
 /** What a loop short's live preview plays besides its voice-over, captions and stamps. */
 export interface LoopPreviewMedia {

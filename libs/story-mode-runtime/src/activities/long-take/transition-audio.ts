@@ -1,7 +1,7 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 
-import { emitsNativeAudio } from '@reelmakeeasy/common/video-models/registry'
+import { emitsNativeAudio } from '@storytake/common/video-models/registry'
 import { v4 as uuidV4 } from 'uuid'
 
 import { formatLogFields, logger } from './common'

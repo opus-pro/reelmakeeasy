@@ -13,8 +13,8 @@ jest.mock('../long-take/storage', () => ({
     getFullPath: (relative: string) => path.join(root, relative),
   }),
 }))
-jest.mock('@reelmakeeasy/common/storage/stored-files', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/storage/stored-files'),
+jest.mock('@storytake/common/storage/stored-files', () => ({
+  ...jest.requireActual('@storytake/common/storage/stored-files'),
   uploadToStore: async (local: string, target: string) => {
     fs.mkdirSync(path.dirname(target), { recursive: true })
     fs.copyFileSync(local, target)
@@ -41,8 +41,8 @@ jest.mock('../long-take-generation-record', () => ({
   generateTransitionVideoClipWithRecord: (input: unknown) => classicClip(input),
 }))
 const retime = jest.fn()
-jest.mock('@reelmakeeasy/common/utils/media', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/utils/media'),
+jest.mock('@storytake/common/utils/media', () => ({
+  ...jest.requireActual('@storytake/common/utils/media'),
   retimeTransitionVideoIfNeeded: (input: unknown) => retime(input),
 }))
 let clipSeconds = 107 / 24

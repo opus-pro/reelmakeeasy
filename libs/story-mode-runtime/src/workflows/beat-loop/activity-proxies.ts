@@ -1,4 +1,4 @@
-import { proxyActivitiesWrapper } from '@reelmakeeasy/common/workflow-runtime/workflow-tracer'
+import { proxyActivitiesWrapper } from '@storytake/common/workflow-runtime/workflow-tracer'
 
 import type * as activities from '../../activities/beat-loop'
 

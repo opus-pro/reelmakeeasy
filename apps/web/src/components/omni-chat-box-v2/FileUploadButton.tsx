@@ -1,6 +1,6 @@
 'use client'
 
-import { getGptAcceptAttribute } from '@reelmakeeasy/common/constant/gpt-file-types'
+import { getGptAcceptAttribute } from '@storytake/common/constant/gpt-file-types'
 import { Button, cn, toast, Tooltip } from '@shared/ui'
 import { useAtomValue } from 'jotai'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'

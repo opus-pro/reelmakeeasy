@@ -3,14 +3,14 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import type { Storage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { getVideoDuration } from '@reelmakeeasy/common/utils/media'
+import type { Storage } from '@storytake/common/agent-v2/storage/storage'
+import { logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { getVideoDuration } from '@storytake/common/utils/media'
 
 import { execFileAsync } from '../../common/child-process'
 import { resolveVideoPath } from '../../common/media/resolve-video-path'
-import { isStoreUri } from '@reelmakeeasy/common/storage/stored-files'
+import { isStoreUri } from '@storytake/common/storage/stored-files'
 
 /**
  * Extract a frame from video at specified time
@@ -34,7 +34,7 @@ export async function extractVideoFrame(
   let localFramePath = framePath
 
   if (useStorageForVideo && storage) {
-    const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'reelmakeeasy_video_'))
+    const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'storytake_video_'))
     // Set cleanup immediately after creating temp dir to ensure cleanup even if downloadFile fails
     cleanup = async () => {
       await fs.promises.rm(tempDir, { force: true, recursive: true })
@@ -48,7 +48,7 @@ export async function extractVideoFrame(
   }
 
   if (useStorageForFrame) {
-    const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'reelmakeeasy_frame_'))
+    const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'storytake_frame_'))
     // Set cleanup immediately after creating temp dir to ensure cleanup on any error
     cleanupFrame = async () => {
       await fs.promises.rm(tempDir, { force: true, recursive: true })

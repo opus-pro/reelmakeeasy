@@ -1,17 +1,17 @@
-import type { CaptionKind } from '@reelmakeeasy/common/adapters/caption/caption-look'
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
+import type { CaptionKind } from '@storytake/common/adapters/caption/caption-look'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
 import {
   BEAT_LOOP_CONCAT_PATH,
   BEAT_LOOP_STORYBOARD_PATH,
   parseBeatLoopRenderSpec,
-} from '@reelmakeeasy/common/long-take/beat-loop-delivery'
+} from '@storytake/common/long-take/beat-loop-delivery'
 import {
   BEAT_LOOP_SFX_BED_PATH,
   readBeatLoopSfxBed,
   rebuildBeatLoopSfxBed,
-} from '@reelmakeeasy/common/long-take/beat-loop-sfx-bed'
-import { BEAT_CLIP_SECONDS } from '@reelmakeeasy/common/long-take/beat-loop-timing'
-import { storeUriToUrl } from '@reelmakeeasy/common/storage/address'
+} from '@storytake/common/long-take/beat-loop-sfx-bed'
+import { BEAT_CLIP_SECONDS } from '@storytake/common/long-take/beat-loop-timing'
+import { storeUriToUrl } from '@storytake/common/storage/address'
 import type { LongTakeStatus } from '@shared/types/api/long-take'
 
 /**

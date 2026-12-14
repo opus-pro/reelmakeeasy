@@ -1,5 +1,5 @@
-import { JobContext, SharedJobContext } from '@reelmakeeasy/common/job-context'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+import { JobContext, SharedJobContext } from '@storytake/common/job-context'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from '@nestjs/common'
 import { Observable } from 'rxjs'
 

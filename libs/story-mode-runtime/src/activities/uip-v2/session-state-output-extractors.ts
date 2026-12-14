@@ -7,7 +7,7 @@ import type {
   PromptRouteArtifact,
   ScriptShotEdit,
   Shot,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 export function extractPendingVsApply(output: unknown): boolean | undefined {
   if (output && typeof output === 'object' && 'pending_vs_apply' in output) {

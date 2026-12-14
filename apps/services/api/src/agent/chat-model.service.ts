@@ -2,9 +2,9 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { Logger } from '@reelmakeeasy/common/logger'
-import { dataDir } from '@reelmakeeasy/common/storage/file-store'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { Logger } from '@storytake/common/logger'
+import { dataDir } from '@storytake/common/storage/file-store'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import type {
   AgentHarnessName,
   ChatModelChoice,
@@ -257,7 +257,7 @@ async function probeCodex(): Promise<ChatModelCatalog> {
   try {
     await client.request('initialize', {
       capabilities: null,
-      clientInfo: { name: 'reelmakeeasy', title: 'ReelMakeEasy', version: '1' },
+      clientInfo: { name: 'storytake', title: 'Storytake', version: '1' },
     })
     client.notify('initialized')
     const account = await client

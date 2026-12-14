@@ -1,6 +1,6 @@
-import { MediaTrack, VideoScript } from '@reelmakeeasy/common/types/video-script'
-import { getPublicStoreUri } from '@reelmakeeasy/common/storage/stored-files'
-import { genNanoId } from '@reelmakeeasy/common/utils/gen-nano-id'
+import { MediaTrack, VideoScript } from '@storytake/common/types/video-script'
+import { getPublicStoreUri } from '@storytake/common/storage/stored-files'
+import { genNanoId } from '@storytake/common/utils/gen-nano-id'
 import { cloneDeep } from 'lodash-es'
 
 const WATERMARK_DURATION = 4000

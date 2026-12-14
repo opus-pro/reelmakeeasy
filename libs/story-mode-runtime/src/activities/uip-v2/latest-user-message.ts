@@ -1,5 +1,5 @@
-import type { QueuedUserItem } from '@reelmakeeasy/uip-planner-runtime'
-import { buildQueuedDrainMessage } from '@reelmakeeasy/uip-planner-runtime'
+import type { QueuedUserItem } from '@storytake/uip-planner-runtime'
+import { buildQueuedDrainMessage } from '@storytake/uip-planner-runtime'
 
 import type { AgentEvent, UserMessageEvent } from '../../workflows/uip-v2/types'
 

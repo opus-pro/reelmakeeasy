@@ -1,8 +1,8 @@
 /**
  * UIP Workflow signal payload types.
  *
- * Defined here in @reelmakeeasy/uip-planner-runtime so the API layer can import
- * them without depending on @reelmakeeasy/story-mode-runtime (module boundary).
+ * Defined here in @storytake/uip-planner-runtime so the API layer can import
+ * them without depending on @storytake/story-mode-runtime (module boundary).
  * The story-mode-runtime workflow re-exports from here.
  */
 

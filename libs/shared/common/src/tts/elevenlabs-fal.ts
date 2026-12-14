@@ -11,8 +11,8 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-import { download, fal } from '@reelmakeeasy/llm/fal'
-import { modelRegistry, resolveRole, roleKeyFor } from '@reelmakeeasy/llm/registry'
+import { download, fal } from '@storytake/llm/fal'
+import { modelRegistry, resolveRole, roleKeyFor } from '@storytake/llm/registry'
 
 import { NEEDS_ELEVENLABS_KEY } from '../elevenlabs/key'
 import { logger } from '../logger'
@@ -111,7 +111,7 @@ function elevenLabsFalModel(): { endpoint: string; input: Record<string, unknown
   const model = resolveRole('tts.elevenlabs')
   if (model?.provider !== 'fal' || !model.endpoint) {
     throw new Error(
-      'roles["tts.elevenlabs"] in reelmakeeasy.models.json must be a fal model with endpoints.generate: without ELEVENLABS_API_KEY, ElevenLabs voices run on fal',
+      'roles["tts.elevenlabs"] in storytake.models.json must be a fal model with endpoints.generate: without ELEVENLABS_API_KEY, ElevenLabs voices run on fal',
     )
   }
   return { endpoint: model.endpoint, input: model.input, key: model.key }

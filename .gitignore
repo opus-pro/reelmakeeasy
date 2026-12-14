@@ -37,7 +37,7 @@ nx
 
 # Frontend build outputs
 .next/
-# The production web build `pnpm reelmakeeasy start` runs (apps/web/.next-prod)
+# The production web build `pnpm storytake start` runs (apps/web/.next-prod)
 .next-prod/
 out/
 **/dist/**/*
@@ -99,4 +99,6 @@ worktrees
 docs/superpowers/
 
 # Local runtime data (embedded MongoDB, uploads, signing key)
+.storytake/
+# The data folder from before the rename; installs that have it keep using it.
 .reelmakeeasy/

@@ -4,13 +4,13 @@
 // accepts the service instance as its first arg and delegates to its public
 // helpers (assertUipAccess, loadSession, signalWorkflow).
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { UIP_INBOUND_SIGNALS } from '@reelmakeeasy/common/workflow/uip-v2-signal-names'
+import { createSubLogger } from '@storytake/common/logger'
+import { UIP_INBOUND_SIGNALS } from '@storytake/common/workflow/uip-v2-signal-names'
 import { BadRequestException, ConflictException } from '@nestjs/common'
 
 import type { UipService } from './uip.service'
 import { PHASE_RANK } from './uip-constants'
-import { toSavedAddress } from '@reelmakeeasy/common/storage/address'
+import { toSavedAddress } from '@storytake/common/storage/address'
 
 const logger = createSubLogger('uip-set-style')
 

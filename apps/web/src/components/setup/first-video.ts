@@ -4,7 +4,7 @@ import type { GenerationProvider, SetupStatus } from '@shared/types/api/setup'
 import { agentPickerRows } from '../agent/agent-harness'
 
 /** Set once "Make your first video?" is answered in this browser (Start, Not now, or closed). */
-export const FIRST_VIDEO_ANSWERED_KEY = 'reelmakeeasy.first-video.answered'
+export const FIRST_VIDEO_ANSWERED_KEY = 'storytake.first-video.answered'
 
 /** About what a 30-second video costs on each video service. The one place for these numbers. */
 export const VIDEO_COST: Record<GenerationProvider, string> = { fal: '$0.70', google: '$3' }

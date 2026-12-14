@@ -1,4 +1,4 @@
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import type { Shot } from '@shared/types/api'
 import { toast } from '@shared/ui'
 import { useState } from 'react'

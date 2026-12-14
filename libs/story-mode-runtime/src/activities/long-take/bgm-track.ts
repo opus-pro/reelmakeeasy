@@ -7,8 +7,8 @@ import {
   libraryTrackPath,
   pickLibraryVariant,
   readMusicLibrary,
-} from '@reelmakeeasy/common/long-take/music-library'
-import { downloadStoredFile, projectUri } from '@reelmakeeasy/common/storage/stored-files'
+} from '@storytake/common/long-take/music-library'
+import { downloadStoredFile, projectUri } from '@storytake/common/storage/stored-files'
 
 import type {
   FitLongTakeBgmTrackActivityParams,

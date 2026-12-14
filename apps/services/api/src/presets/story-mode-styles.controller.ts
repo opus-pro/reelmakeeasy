@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 
-import { presetPackUrl, presetPath } from '@reelmakeeasy/common/storage/presets'
+import { presetPackUrl, presetPath } from '@storytake/common/storage/presets'
 import { Controller, Get } from '@nestjs/common'
 
 const STYLES_FILE = 'story-mode/styles.json'

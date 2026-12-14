@@ -1,4 +1,4 @@
-import { RenderPlan } from '@reelmakeeasy/common/types/render-plan-struct'
+import { RenderPlan } from '@storytake/common/types/render-plan-struct'
 import { useAtomValue } from 'jotai'
 import React from 'react'
 

@@ -1,4 +1,4 @@
-import { resetGenerationProviderForTesting, setGenerationProvider } from '@reelmakeeasy/llm/registry'
+import { resetGenerationProviderForTesting, setGenerationProvider } from '@storytake/llm/registry'
 import { BadRequestException } from '@nestjs/common'
 
 import { defaultVoiceOption } from './voice-over'
@@ -10,13 +10,13 @@ const mockViaFal = jest.fn()
 jest.mock('@shared/db-access-layer', () => ({
   getUserVoiceCloneDataService: () => ({ getProviderByVoiceId: async () => null }),
 }))
-jest.mock('@reelmakeeasy/common/tts/gemini-tts', () => ({
+jest.mock('@storytake/common/tts/gemini-tts', () => ({
   geminiTextToSpeech: (...args: unknown[]) => mockGeminiTextToSpeech(...args),
   geminiTtsModelName: () => 'gemini-tts',
 }))
 // Phase 2's Eleven v3 on fal. The model name is mocked so a missing guard shows up as a call
 // to fal, not as the registry error that `tts.elevenlabs: null` would throw on google.
-jest.mock('@reelmakeeasy/common/tts/elevenlabs-fal', () => ({
+jest.mock('@storytake/common/tts/elevenlabs-fal', () => ({
   elevenLabsFalModelName: () => 'eleven-v3-fal',
   generateElevenLabsViaFal: (...args: unknown[]) => mockViaFal(...args),
   isElevenLabsFalModel: (name: string) => name === 'eleven-v3-fal',
@@ -128,7 +128,7 @@ describe('voices on Gemini', () => {
     expect(engines.engines.gemini).toEqual({ free: false, runsOn: 'google' })
     expect(engines.qwen3Clone).toEqual({
       available: false,
-      reason: 'Needs the free local voices: run pnpm reelmakeeasy setup',
+      reason: 'Needs the free local voices: run pnpm storytake setup',
     })
   })
 

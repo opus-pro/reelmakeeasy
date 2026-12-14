@@ -12,22 +12,22 @@
 // artifact shape foldSession.applyToolOutput re-stages -- and avoids depending on
 // the store's onUpdate timing.
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { getWorkflowClient } from '@reelmakeeasy/common/workflow/client'
-import { UIPV2_TOOL_SIGNALS } from '@reelmakeeasy/common/workflow/uip-v2-signal-names'
-import type { SubstepReporter } from '@reelmakeeasy/common/utils/tool-step-timing'
+import { createSubLogger } from '@storytake/common/logger'
+import { getWorkflowClient } from '@storytake/common/workflow/client'
+import { UIPV2_TOOL_SIGNALS } from '@storytake/common/workflow/uip-v2-signal-names'
+import type { SubstepReporter } from '@storytake/common/utils/tool-step-timing'
 import type {
   Message,
   PatchOp,
   PlannerToolCall,
   PlannerToolParams,
   SessionState,
-} from '@reelmakeeasy/uip-planner-runtime'
-import { withDefaultToolParams } from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
+import { withDefaultToolParams } from '@storytake/uip-planner-runtime'
 // Deep import: ToolCallResult is not in the package barrel (same pattern as
 // planner-step.ts importing CheckClarifyScopeDeps). Type-only -- no runtime cost.
-import type { ToolCallResult } from '@reelmakeeasy/uip-planner-runtime/runtime/runtime.types'
-import { heartbeat } from '@reelmakeeasy/workflow-engine/activity'
+import type { ToolCallResult } from '@storytake/uip-planner-runtime/runtime/runtime.types'
+import { heartbeat } from '@storytake/workflow-engine/activity'
 
 import { buildPlannerDeps } from '../activity-deps-factory'
 import { createInMemorySessionStore } from '../in-memory-session-store'

@@ -1,4 +1,4 @@
-import { TemplateAssetContent, TemplateAssetTrack } from '@reelmakeeasy/common/types/video-script'
+import { TemplateAssetContent, TemplateAssetTrack } from '@storytake/common/types/video-script'
 import { ShotVideoScript } from '@shared/types/chat/message-patch-event'
 
 import { TrackDel } from '../common'

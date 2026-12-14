@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { completion } from '@storytake/common/llm/completion'
+import { createSubLogger } from '@storytake/common/logger'
 import type { ModelSelectorAnalyticsTier } from '@shared/types/model-selector-analytics-tier'
 import { z } from 'zod'
 

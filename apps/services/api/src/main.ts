@@ -3,17 +3,17 @@ import 'dotenv/config'
 
 import path from 'node:path'
 
-import { setChunkSink } from '@reelmakeeasy/common/agent-v2/util/push-chunks'
-import { initKvStore } from '@reelmakeeasy/common/kv'
-import { initLLM } from '@reelmakeeasy/common/llm'
-import { Logger, logger } from '@reelmakeeasy/common/logger'
-import { SSEFactory } from '@reelmakeeasy/common/sse/factory'
-import { dataDir } from '@reelmakeeasy/common/storage/file-store'
-import { initTracer } from '@reelmakeeasy/common/tracer'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { startRenderWorker } from '@reelmakeeasy/render-worker'
-import { startStoryModeWorkers } from '@reelmakeeasy/story-mode-workers'
-import { configureEngine, takeInterruptedRuns } from '@reelmakeeasy/workflow-engine/worker'
+import { setChunkSink } from '@storytake/common/agent-v2/util/push-chunks'
+import { initKvStore } from '@storytake/common/kv'
+import { initLLM } from '@storytake/common/llm'
+import { Logger, logger } from '@storytake/common/logger'
+import { SSEFactory } from '@storytake/common/sse/factory'
+import { dataDir } from '@storytake/common/storage/file-store'
+import { initTracer } from '@storytake/common/tracer'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { startRenderWorker } from '@storytake/render-worker'
+import { startStoryModeWorkers } from '@storytake/story-mode-workers'
+import { configureEngine, takeInterruptedRuns } from '@storytake/workflow-engine/worker'
 import { NestFactory } from '@nestjs/core'
 import { json, type NextFunction, type Request, type Response } from 'express'
 
@@ -32,7 +32,7 @@ async function bootstrap() {
   // Load persisted state (finished runs' status) before anything reads it.
   const kv = initKvStore({ file: path.join(dataDir(), 'kv.json') })
   SSEFactory.init(serviceName)
-  initLLM({ serviceName, biz: 'ReelMakeEasy' })
+  initLLM({ serviceName, biz: 'Storytake' })
   // Workflows run in this process, so the workers register alongside the API.
   // Read the previous process's journal before any new run can overwrite it.
   configureEngine({ journalPath: path.join(dataDir(), 'workflow-runs.json') })

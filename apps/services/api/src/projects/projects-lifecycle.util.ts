@@ -3,14 +3,14 @@ import { readFile, rm } from 'node:fs/promises'
 import * as path from 'node:path'
 
 import { FileHub } from '@agent-lib/agents/common/file-hub'
-import { Prisma } from '@reelmakeeasy/api-db'
-import { MemoryStorage } from '@reelmakeeasy/common/agent/memory/storage'
-import { STORYBOARD_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { logger } from '@reelmakeeasy/common/logger'
-import { pushOrgProjectEvent } from '@reelmakeeasy/common/sse/org-project-event'
-import { toSavedAddresses } from '@reelmakeeasy/common/storage/address'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { Prisma } from '@storytake/api-db'
+import { MemoryStorage } from '@storytake/common/agent/memory/storage'
+import { STORYBOARD_PATHS } from '@storytake/common/agent-v2/paths'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { logger } from '@storytake/common/logger'
+import { pushOrgProjectEvent } from '@storytake/common/sse/org-project-event'
+import { toSavedAddresses } from '@storytake/common/storage/address'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   downloadStoredFile,
   storedFileExists,
@@ -18,8 +18,8 @@ import {
   storeUri,
   workspaceUri,
   workspaceUrl,
-} from '@reelmakeeasy/common/storage/stored-files'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+} from '@storytake/common/storage/stored-files'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import { BadRequestException, NotFoundException, UnauthorizedException } from '@nestjs/common'
 import {
   PROJECT_SEEN_FILTER,

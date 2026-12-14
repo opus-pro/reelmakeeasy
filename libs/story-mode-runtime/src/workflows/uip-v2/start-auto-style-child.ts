@@ -1,4 +1,4 @@
-// Do NOT import VALUES from @reelmakeeasy/uip-planner-runtime here -- this file is part
+// Do NOT import VALUES from @storytake/uip-planner-runtime here -- this file is part
 // of the v2 workflow code (types-only imports from the planner runtime).
 //
 // Auto Style Selection runtime dispatch (preset-only): the
@@ -9,13 +9,13 @@
 // and starts an ABANDON tool-runner child. Kept in its own file (like
 // start-pre-voiceover-child.ts) so workflow.ts stays under the max-lines cap.
 
-import type { PatchOp, UipSessionWorkflowParams } from '@reelmakeeasy/uip-planner-runtime'
+import type { PatchOp, UipSessionWorkflowParams } from '@storytake/uip-planner-runtime'
 import {
   ParentClosePolicy,
   startChild,
   uuid4,
   workflowInfo,
-} from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/workflow-engine/workflow'
 
 import { UipV2ToolRunnerWorkflow } from '../uip-v2-tool-runner/workflow'
 

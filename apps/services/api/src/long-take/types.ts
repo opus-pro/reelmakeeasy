@@ -1,6 +1,6 @@
-import type { KvStore } from '@reelmakeeasy/common/kv/store'
-import type { Logger } from '@reelmakeeasy/common/logger'
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
+import type { KvStore } from '@storytake/common/kv/store'
+import type { Logger } from '@storytake/common/logger'
+import type { AspectRatio } from '@storytake/common/media/types'
 
 export type LongTakeStartWorkflowContext = {
   longTakeMetadata: {

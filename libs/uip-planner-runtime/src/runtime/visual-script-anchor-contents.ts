@@ -1,5 +1,5 @@
-import type { Content } from '@reelmakeeasy/common/llm'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import type { Content } from '@storytake/common/llm'
+import { createSubLogger } from '@storytake/common/logger'
 
 import { createPlannerStorage } from '../persistence'
 import { mapWithConcurrency, uploadedAssetToContent } from '../tool-internals/anchor-utils'

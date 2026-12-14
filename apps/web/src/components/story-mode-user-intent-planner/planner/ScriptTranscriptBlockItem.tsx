@@ -1,6 +1,6 @@
 'use client'
 
-import { countWords, estimateDuration } from '@reelmakeeasy/common/utils/text'
+import { countWords, estimateDuration } from '@storytake/common/utils/text'
 import { cn } from '@shared/ui'
 import {
   OutdatedCollapsedHeader,

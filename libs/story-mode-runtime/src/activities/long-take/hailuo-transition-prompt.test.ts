@@ -1,4 +1,4 @@
-import { cameraMoveFor, cameraSeed } from '@reelmakeeasy/common/long-take/camera-craft'
+import { cameraMoveFor, cameraSeed } from '@storytake/common/long-take/camera-craft'
 
 import {
   buildHailuoTransitionRewritePrompt,

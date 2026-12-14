@@ -2,13 +2,13 @@ import { existsSync } from 'node:fs'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 
-import { isAgentV2 } from '@reelmakeeasy/common/constant/agent-v2'
-import { getEvalSandboxId } from '@reelmakeeasy/common/job-context'
-import { logger } from '@reelmakeeasy/common/logger'
-import { isEval } from '@reelmakeeasy/common/utils/env'
-import { storeUri, uploadToStore } from '@reelmakeeasy/common/storage/stored-files'
-import { getNodeLocalScratchRoot } from '@reelmakeeasy/common/utils/path.util'
-import typedPathResolver from '@reelmakeeasy/common/utils/path-resolver'
+import { isAgentV2 } from '@storytake/common/constant/agent-v2'
+import { getEvalSandboxId } from '@storytake/common/job-context'
+import { logger } from '@storytake/common/logger'
+import { isEval } from '@storytake/common/utils/env'
+import { storeUri, uploadToStore } from '@storytake/common/storage/stored-files'
+import { getNodeLocalScratchRoot } from '@storytake/common/utils/path.util'
+import typedPathResolver from '@storytake/common/utils/path-resolver'
 import fg from 'fast-glob'
 import { mergeWith, unset } from 'lodash-es'
 
@@ -129,7 +129,7 @@ export async function getReferenceImageParts(
   return referenceImageParts
 }
 
-/** @deprecated Use `import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'` instead */
+/** @deprecated Use `import { createStorage } from '@storytake/common/agent-v2/storage/storage'` instead */
 export function getSandboxedPath({
   targetPath,
   projectId,

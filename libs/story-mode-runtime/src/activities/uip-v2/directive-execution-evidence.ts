@@ -1,4 +1,4 @@
-import type { PlannerTodoItem } from '@reelmakeeasy/uip-planner-runtime'
+import type { PlannerTodoItem } from '@storytake/uip-planner-runtime'
 
 import type { AgentEvent } from '../../workflows/uip-v2/types'
 

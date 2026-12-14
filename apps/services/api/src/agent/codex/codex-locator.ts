@@ -2,8 +2,8 @@ import { execFile } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { Logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { Logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import type { CodexStatus } from '@shared/types/api/agent'
 
 import { scrubCodexEnv } from './codex-config'
@@ -171,7 +171,7 @@ export async function getCodexStatus(
   if (!options.refresh && cached && Date.now() - cached.at < 30_000) return cached.status
   const find =
     deps.find ?? (() => findCodexBinary({ env: process.env, exists: (p) => fs.existsSync(p) }))
-  // Probe with the env sessions get (agent Codex home, no ReelMakeEasy secrets), so
+  // Probe with the env sessions get (agent Codex home, no Storytake secrets), so
   // `login status` answers for the login those sessions will actually use.
   const home =
     deps.home ?? (() => ensureAgentCodexHome({ warn: (msg: string) => logger.warn(msg) }))

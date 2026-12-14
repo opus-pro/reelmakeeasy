@@ -6,10 +6,10 @@
 // the asset-progress query's `results`. The workflow type is the one the removed
 // upstream editor service registered, so the API's start call is unchanged.
 
-import { ASSET_PROGRESS_QUERY_NAME, type AssetWorkflowProgress } from '@reelmakeeasy/common/media'
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-context'
-import { proxyActivitiesWrapper } from '@reelmakeeasy/common/workflow-runtime/workflow-tracer'
-import { defineQuery, setHandler } from '@reelmakeeasy/workflow-engine/workflow'
+import { ASSET_PROGRESS_QUERY_NAME, type AssetWorkflowProgress } from '@storytake/common/media'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-context'
+import { proxyActivitiesWrapper } from '@storytake/common/workflow-runtime/workflow-tracer'
+import { defineQuery, setHandler } from '@storytake/workflow-engine/workflow'
 
 import type * as activities from '../../activities/long-take'
 

@@ -1,5 +1,5 @@
 /**
- * The 2D look's library: two cartoon characters talking, drawn as SVG. ReelMakeEasy owns it and
+ * The 2D look's library: two cartoon characters talking, drawn as SVG. Storytake owns it and
  * refreshes it on every setup: use it, never edit it; put your own scenes in `src/scenes/`.
  *
  * - `ToonStage` (Stage.tsx): draws line i's `scene(t, i)` (or `diagram(t, i)` for the 'diagram'

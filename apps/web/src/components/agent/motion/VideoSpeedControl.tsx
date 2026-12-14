@@ -1,7 +1,7 @@
 'use client'
 
 import * as SliderPrimitive from '@radix-ui/react-slider'
-import { VIDEO_SPEED, videoSpeedLabel } from '@reelmakeeasy/common/motion-reel/video-speed'
+import { VIDEO_SPEED, videoSpeedLabel } from '@storytake/common/motion-reel/video-speed'
 import { cn, toast } from '@shared/ui'
 import { useState } from 'react'
 

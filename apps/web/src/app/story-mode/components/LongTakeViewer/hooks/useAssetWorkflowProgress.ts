@@ -1,6 +1,6 @@
 'use client'
 
-import type { AssetState } from '@reelmakeeasy/common/media/types'
+import type { AssetState } from '@storytake/common/media/types'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { useRefCallback } from '@/hooks/use-ref-callback'

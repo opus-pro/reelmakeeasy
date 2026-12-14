@@ -17,8 +17,8 @@
 
 import { randomUUID } from 'node:crypto'
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import type { Message, SessionState } from '@reelmakeeasy/uip-planner-runtime'
+import { createSubLogger } from '@storytake/common/logger'
+import type { Message, SessionState } from '@storytake/uip-planner-runtime'
 
 const logger = createSubLogger('uip-in-memory-session-store')
 

@@ -1,15 +1,15 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { ANIMATION_SFX_NAMES, synthesiseAnimationSfx } from '@reelmakeeasy/common/animation/sfx'
+import { ANIMATION_SFX_NAMES, synthesiseAnimationSfx } from '@storytake/common/animation/sfx'
 import {
   analyseBeatGrid,
   ANALYSIS_SAMPLE_RATE,
   type BeatGrid,
-} from '@reelmakeeasy/common/motion-reel/beat-grid'
-import { decodeAudioMono } from '@reelmakeeasy/common/motion-reel/decode-audio'
-import { analyseMusicEvents } from '@reelmakeeasy/common/motion-reel/music-events'
-import { encodeWav } from '@reelmakeeasy/common/motion-reel/sfx'
+} from '@storytake/common/motion-reel/beat-grid'
+import { decodeAudioMono } from '@storytake/common/motion-reel/decode-audio'
+import { analyseMusicEvents } from '@storytake/common/motion-reel/music-events'
+import { encodeWav } from '@storytake/common/motion-reel/sfx'
 
 import { sfxDir } from '../motion-reel/motion-runtime'
 

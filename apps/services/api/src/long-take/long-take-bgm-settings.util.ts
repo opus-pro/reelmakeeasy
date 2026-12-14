@@ -1,9 +1,9 @@
-import { BGM_DEFAULT_VOLUME } from '@reelmakeeasy/common/long-take/bgm-volume'
+import { BGM_DEFAULT_VOLUME } from '@storytake/common/long-take/bgm-volume'
 import {
   MUSIC_NOTE_MAX_LENGTH,
   MUSIC_TRACK_ID_MAX_LENGTH,
   type MusicTrackRef,
-} from '@reelmakeeasy/common/long-take/music-craft'
+} from '@storytake/common/long-take/music-craft'
 import { BadRequestException } from '@nestjs/common'
 import type { BgmRemuxOutcome } from '@shared/types/api/long-take'
 

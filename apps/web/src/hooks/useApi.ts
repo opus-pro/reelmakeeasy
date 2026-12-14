@@ -1,6 +1,6 @@
 'use client'
 
-import { createWeakMapFn } from '@reelmakeeasy/common/utils/memo-fn'
+import { createWeakMapFn } from '@storytake/common/utils/memo-fn'
 import axios from 'axios'
 import { useAtomValue, useStore } from 'jotai'
 import { useCallback } from 'react'
@@ -200,7 +200,7 @@ function buildMergedApiHeaders(
   // Build base headers (defaults).
   const baseHeaders: Record<string, string | undefined> = {
     'Content-Type': 'application/json',
-    'X-REELMAKEEASY-SHARED-ID': runtime.shareId,
+    'X-STORYTAKE-SHARED-ID': runtime.shareId,
   }
 
   // Merge raw headers so callers can override defaults (e.g. unset Content-Type).

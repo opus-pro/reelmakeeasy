@@ -1,4 +1,4 @@
-import { storedFileUrl } from '@reelmakeeasy/common/storage/stored-files'
+import { storedFileUrl } from '@storytake/common/storage/stored-files'
 
 /**
  * The Story Mode voice-over track for a project, as a stored-file URL.

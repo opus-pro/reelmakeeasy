@@ -1,4 +1,4 @@
-import { USER_OPERATION_COUNTDOWN_DELAY_MS } from '@reelmakeeasy/common/workflow/uip-v2-deadline-policy'
+import { USER_OPERATION_COUNTDOWN_DELAY_MS } from '@storytake/common/workflow/uip-v2-deadline-policy'
 
 export { USER_OPERATION_COUNTDOWN_DELAY_MS }
 

@@ -21,10 +21,10 @@ import {
   beatLoopDialect,
   buildBeatClipPrompt,
   buildBeatKeyframePrompt,
-} from '@reelmakeeasy/common/long-take/beat-loop-craft'
-import { isMissingObjectError } from '@reelmakeeasy/common/storage/missing'
-import { resolveRole } from '@reelmakeeasy/llm/registry'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+} from '@storytake/common/long-take/beat-loop-craft'
+import { isMissingObjectError } from '@storytake/common/storage/missing'
+import { resolveRole } from '@storytake/llm/registry'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 import type { BeatLoopStoryboard } from '@shared/types/api/agent'
 
 import type { LongTakeKeyframeItem, LongTakeShotPlanItem } from '../../workflows/long-take/types'

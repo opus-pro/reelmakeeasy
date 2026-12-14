@@ -1,11 +1,11 @@
 'use client'
 
-import { BGM_DEFAULT_VOLUME } from '@reelmakeeasy/common/long-take/bgm-volume'
+import { BGM_DEFAULT_VOLUME } from '@storytake/common/long-take/bgm-volume'
 import {
   musicNoteFor,
   type MusicRequest,
   sanitizeMusicChoice,
-} from '@reelmakeeasy/common/long-take/music-craft'
+} from '@storytake/common/long-take/music-craft'
 import { toast } from '@shared/ui'
 import { atom, useAtomValue, useSetAtom, useStore } from 'jotai'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'

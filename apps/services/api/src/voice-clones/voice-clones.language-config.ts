@@ -1,18 +1,18 @@
 import { readFile } from 'node:fs/promises'
 
-import { DEFAULT_ASR_MODEL_ID, speechToText } from '@reelmakeeasy/common/asr/elevenlabs'
-import { logger } from '@reelmakeeasy/common/logger'
+import { DEFAULT_ASR_MODEL_ID, speechToText } from '@storytake/common/asr/elevenlabs'
+import { logger } from '@storytake/common/logger'
 import {
   classifyLanguageCode,
   DEFAULT_LANGUAGE_CONFIG,
   type VoiceLanguageDetection,
-} from '@reelmakeeasy/common/tts/language-config'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/tts/language-config'
+import { ensureError } from '@storytake/common/utils/error-handler'
 
-// The language tables + pure resolvers moved to @reelmakeeasy/common/tts/language-config
+// The language tables + pure resolvers moved to @storytake/common/tts/language-config
 // so both this api path (voice-clone preview) and the story-mode render path (libs/agent)
 // share one authoritative mapping. Re-exported here so existing importers are unchanged.
-export * from '@reelmakeeasy/common/tts/language-config'
+export * from '@storytake/common/tts/language-config'
 
 /**
  * Detects the spoken language in an audio file via ElevenLabs ASR and classifies it

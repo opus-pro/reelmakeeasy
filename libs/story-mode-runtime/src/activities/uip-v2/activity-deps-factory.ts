@@ -19,7 +19,7 @@ import type {
   SessionControlCommand,
   SessionState,
   SharedArtifactBatchContext,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import {
   activateBootstrapScript,
   appendAgentReply,
@@ -65,16 +65,16 @@ import {
   setSharedArtifactBatchContext,
   syncPostSpecMutation,
   withDefaultToolParams,
-} from '@reelmakeeasy/uip-planner-runtime'
-import type { CheckClarifyScopeDeps } from '@reelmakeeasy/uip-planner-runtime/runtime/runtime.types'
-import type { GuardUndescribedAssetsDeps } from '@reelmakeeasy/uip-planner-runtime/runtime/runtime.types'
+} from '@storytake/uip-planner-runtime'
+import type { CheckClarifyScopeDeps } from '@storytake/uip-planner-runtime/runtime/runtime.types'
+import type { GuardUndescribedAssetsDeps } from '@storytake/uip-planner-runtime/runtime/runtime.types'
 import {
   buildPlannerStepPrompt as buildPlannerStepPromptFn,
   callPlanner as callPlannerFn,
   isSessionLocked as isSessionLockedFn,
   transitionToBrandReview as transitionToBrandReviewFn,
   transitionToScriptReview as transitionToScriptReviewFn,
-} from '@reelmakeeasy/uip-planner-runtime/runtime/runtime-phase'
+} from '@storytake/uip-planner-runtime/runtime/runtime-phase'
 
 import type { SessionStoreLike } from './in-memory-session-store'
 
@@ -93,7 +93,7 @@ function bindDeps<TArgs extends unknown[], TReturn>(
 /**
  * Build a deps object that mirrors the shape of UserIntentPlannerRuntime.
  *
- * Every sub-module in `@reelmakeeasy/uip-planner-runtime` does:
+ * Every sub-module in `@storytake/uip-planner-runtime` does:
  *   `const deps = runtime as SomeDeps`
  * so we need an object with all the methods those interfaces expect.
  */

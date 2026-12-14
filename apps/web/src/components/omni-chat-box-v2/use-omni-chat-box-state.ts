@@ -1,5 +1,5 @@
 /** Consolidates all hook calls for OmniChatBoxImpl into a single hook. */
-import { countWords } from '@reelmakeeasy/common/utils/text'
+import { countWords } from '@storytake/common/utils/text'
 import { toast } from '@shared/ui'
 import { useAtom, useAtomValue, useStore } from 'jotai'
 import { useRouter } from 'next/navigation'

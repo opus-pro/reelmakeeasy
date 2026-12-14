@@ -1,4 +1,4 @@
-import { countWords as countWordsShared } from '@reelmakeeasy/common/utils/text'
+import { countWords as countWordsShared } from '@storytake/common/utils/text'
 
 export interface WordCountBudget {
   allowed_max: number
@@ -32,7 +32,7 @@ export function computeWordCountBudget(lines: string[]): null | WordCountBudget 
 /**
  * Count words in a script, stripping Unicode punctuation before splitting.
  *
- * Delegates to the shared `@reelmakeeasy/common/utils/text#countWords` so that the
+ * Delegates to the shared `@storytake/common/utils/text#countWords` so that the
  * backend word-cap audit (`syncScriptWordCapAudit`) and the frontend
  * Transcript card (`ScriptTranscriptBlockItem`) both report the same number.
  *

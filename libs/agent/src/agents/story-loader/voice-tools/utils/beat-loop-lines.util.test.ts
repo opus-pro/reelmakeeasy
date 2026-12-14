@@ -30,11 +30,11 @@ jest.mock('./provider-tts.util', () => ({
   resolveTtsModel: (provider: string) => `${provider}-model`,
   resolveVoiceRoute: async (voiceId: string) => routes.get(voiceId) ?? route,
 }))
-jest.mock('@reelmakeeasy/common/tts/default-voice', () => ({
+jest.mock('@storytake/common/tts/default-voice', () => ({
   defaultLoopVoiceId: async () => loopDefault,
 }))
 const localEngines = { kokoro: true, qwen3: false }
-jest.mock('@reelmakeeasy/common/tts/local-tts', () => ({
+jest.mock('@storytake/common/tts/local-tts', () => ({
   localTtsSupports: async (engine: 'kokoro' | 'qwen3') => localEngines[engine],
 }))
 
@@ -126,7 +126,7 @@ describe('speakBeatLoopLine', () => {
     route: { provider: 'kokoro' as const, voiceId },
     text,
     ttsModel: 'kokoro-model',
-    userContext: { userEmail: 'you@reelmakeeasy.local', userId: 'u1' },
+    userContext: { userEmail: 'you@storytake.local', userId: 'u1' },
   })
 
   it('says a line once: the same voice and words are never paid for twice', async () => {
@@ -142,7 +142,7 @@ describe('speakBeatLoopLine', () => {
       options: { languageCode: 'en', projectId: 'p1' },
       provider: 'kokoro',
       text: LINES[0].narration,
-      userContext: { userEmail: 'you@reelmakeeasy.local', userId: 'u1' },
+      userContext: { userEmail: 'you@storytake.local', userId: 'u1' },
       voiceId: 'kokoro-af_heart',
     })
   })

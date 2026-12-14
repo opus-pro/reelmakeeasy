@@ -1,4 +1,4 @@
-/** @deprecated Use @reelmakeeasy/common/api/pagination-types instead */
+/** @deprecated Use @storytake/common/api/pagination-types instead */
 export type PaginatedResponse<T> = {
   data: T[]
   pagination?: PaginationConfig

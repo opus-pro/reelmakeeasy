@@ -6,14 +6,14 @@
 // rendered again. A loop short's keyframes are chained, so its own service plans
 // and runs the swap (`BeatLoopService.planKeyframeSwap` / `swapKeyframe`).
 
-import type { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { videoModelCapabilities } from '@reelmakeeasy/common/video-models/registry'
+import type { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { videoModelCapabilities } from '@storytake/common/video-models/registry'
 import {
   clampResolution,
   modelRegistry,
   resolveModel,
   snapDuration,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 import type { LongTakeTransition } from '@shared/types/api/long-take'
 import sharp from 'sharp'
 

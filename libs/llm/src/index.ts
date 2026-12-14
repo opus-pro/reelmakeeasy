@@ -46,7 +46,7 @@ export * from './types'
 export * from './registry'
 
 /**
- * Model access for ReelMakeEasy.
+ * Model access for Storytake.
  *
  * Text goes to any OpenAI-compatible chat endpoint. Images, video and music go
  * to the generation provider chosen in Setup: fal's queue API (runFal), or

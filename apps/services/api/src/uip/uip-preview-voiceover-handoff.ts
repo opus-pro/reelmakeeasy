@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto'
 
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { EXPANDED_STORY_MODE_LIMITS } from '@reelmakeeasy/common/story-mode/user-limits'
-import { isMiniMaxSupportedScriptLanguage } from '@reelmakeeasy/common/tts/language-config'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { createSubLogger } from '@storytake/common/logger'
+import { EXPANDED_STORY_MODE_LIMITS } from '@storytake/common/story-mode/user-limits'
+import { isMiniMaxSupportedScriptLanguage } from '@storytake/common/tts/language-config'
 
 import type { VoiceOverService } from '../voice-over/voice-over.service'
 

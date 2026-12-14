@@ -10,17 +10,17 @@ import {
   Sse,
   UnauthorizedException,
 } from '@nestjs/common'
-import { Logger } from '@reelmakeeasy/common/logger'
-import type { CameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
+import { Logger } from '@storytake/common/logger'
+import type { CameraStyle } from '@storytake/common/long-take/camera-craft'
 import {
   MUSIC_TRACK_ID_MAX_LENGTH,
   sanitizeMusicSource,
-} from '@reelmakeeasy/common/long-take/music-craft'
-import type { AspectRatio, GenerationResolution } from '@reelmakeeasy/common/media/types'
-import type { ReimagineModelSelectorTier } from '@reelmakeeasy/common/model-config/reimagine-model-tier'
-import { toSavedAddressesInText } from '@reelmakeeasy/common/storage/address'
-import { UserInfo } from '@reelmakeeasy/common/types/user'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+} from '@storytake/common/long-take/music-craft'
+import type { AspectRatio, GenerationResolution } from '@storytake/common/media/types'
+import type { ReimagineModelSelectorTier } from '@storytake/common/model-config/reimagine-model-tier'
+import { toSavedAddressesInText } from '@storytake/common/storage/address'
+import { UserInfo } from '@storytake/common/types/user'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import type {
   LongTakeBgmSettingsReadResponse,
   LongTakeBgmSettingsRequest,

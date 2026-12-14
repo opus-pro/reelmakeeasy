@@ -8,12 +8,12 @@
 // activity (which already imports reply-vocab) and bake the result into
 // `decision.reply`. executeDecision then surfaces it unchanged -- no reply-vocab import there.
 
-import type { PatchOp, PlannerOutput, PlannerToolCall } from '@reelmakeeasy/uip-planner-runtime'
+import type { PatchOp, PlannerOutput, PlannerToolCall } from '@storytake/uip-planner-runtime'
 import {
   describeMode,
   describePatchOpsForUser,
   describeToolActivity,
-} from '@reelmakeeasy/uip-planner-runtime/runtime/reply-vocab'
+} from '@storytake/uip-planner-runtime/runtime/reply-vocab'
 
 /**
  * Mirror V1's per-handler reply fallbacks: when the planner returns an empty

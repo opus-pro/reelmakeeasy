@@ -6,7 +6,7 @@
  * session-state.ts imports this module, so depending on its
  * `FoldedSessionState` would close an import cycle.
  */
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 import type {
   MarkContext,
   PatchOp,
@@ -14,7 +14,7 @@ import type {
   SessionState,
   Spec,
   StaleEntry,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import {
   artifactsProducedBy,
   changedPathsForOps,
@@ -24,7 +24,7 @@ import {
   markStale,
   markStaleFromSourcePaths,
   WORKING_SCRIPT_SOURCE_PATH,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 import type { AgentEvent } from '../../workflows/uip-v2/types'
 

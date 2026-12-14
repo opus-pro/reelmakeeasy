@@ -1,4 +1,4 @@
-import { createMapFn } from '@reelmakeeasy/common/utils/memo-fn'
+import { createMapFn } from '@storytake/common/utils/memo-fn'
 
 import { MediaDataManager } from './manager'
 

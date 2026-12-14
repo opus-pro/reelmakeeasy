@@ -2,7 +2,7 @@ import {
   resetGenerationProviderForTesting,
   resetModelRegistryForTesting,
   setGenerationProvider,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 
 import { getDefaultVideoModelId, getVideoModelFallbackChain } from '../veo3/video-model-selection'
 

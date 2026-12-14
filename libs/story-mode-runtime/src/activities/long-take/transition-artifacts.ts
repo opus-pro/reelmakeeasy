@@ -1,7 +1,7 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 
-import { uploadToStore } from '@reelmakeeasy/common/storage/stored-files'
+import { uploadToStore } from '@storytake/common/storage/stored-files'
 
 import { formatError, formatLogFields, logger } from './common'
 import { createLongTakeStorage } from './storage'

@@ -19,7 +19,7 @@
  * attach the reply-injection side effect.
  */
 
-import { EXPANDED_STORY_MODE_LIMITS } from '@reelmakeeasy/common/story-mode/user-limits'
+import { EXPANDED_STORY_MODE_LIMITS } from '@storytake/common/story-mode/user-limits'
 
 import { getScriptSource } from '../runtime/session-runtime'
 import type { SessionState } from '../types'

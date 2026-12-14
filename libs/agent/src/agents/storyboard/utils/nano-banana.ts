@@ -1,11 +1,11 @@
 import { writeFile } from 'node:fs/promises'
 
-import type { CircuitBreakerInstance } from '@reelmakeeasy/common/circuit-breaker'
-import { ClientImageGenerationOptions, Content, generateImage } from '@reelmakeeasy/common/llm'
-import { logger } from '@reelmakeeasy/common/logger'
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { fallbacksFor, resolveModel } from '@reelmakeeasy/llm/registry'
+import type { CircuitBreakerInstance } from '@storytake/common/circuit-breaker'
+import { ClientImageGenerationOptions, Content, generateImage } from '@storytake/common/llm'
+import { logger } from '@storytake/common/logger'
+import type { AspectRatio } from '@storytake/common/media/types'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { fallbacksFor, resolveModel } from '@storytake/llm/registry'
 
 import { retry } from '../../common/utils'
 

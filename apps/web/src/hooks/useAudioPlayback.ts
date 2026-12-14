@@ -1,4 +1,4 @@
-import { isStoreUri, storeUriToUrl } from '@reelmakeeasy/common/storage/address'
+import { isStoreUri, storeUriToUrl } from '@storytake/common/storage/address'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { AudioPlayer } from '@/util/audio-player'

@@ -1,6 +1,6 @@
-import { Logger } from '@reelmakeeasy/common/logger'
-import { createClient } from '@reelmakeeasy/common/workflow/client'
-import { WorkflowNotFoundError } from '@reelmakeeasy/workflow-engine/common'
+import { Logger } from '@storytake/common/logger'
+import { createClient } from '@storytake/common/workflow/client'
+import { WorkflowNotFoundError } from '@storytake/workflow-engine/common'
 import { BadRequestException, UnauthorizedException } from '@nestjs/common'
 
 import type { ProjectService } from '../projects/projects.service'

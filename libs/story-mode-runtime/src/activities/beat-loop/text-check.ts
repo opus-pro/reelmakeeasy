@@ -5,11 +5,11 @@
  * "1.69"). `analyzeTextQuality` only flags garbled title text; this asks about any text,
  * anywhere.
  */
-import { completion } from '@reelmakeeasy/common/llm'
+import { completion } from '@storytake/common/llm'
 import type {
   BeatLoopTextChecker,
   BeatLoopTextVerdict,
-} from '@reelmakeeasy/common/long-take/beat-loop-qa'
+} from '@storytake/common/long-take/beat-loop-qa'
 import { z } from 'zod'
 
 const TextVerdictSchema = z.object({

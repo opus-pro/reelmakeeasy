@@ -16,7 +16,7 @@ import type {
   RankingRenderStatus,
   RankingTemplate,
 } from '@shared/types/api/ranking'
-import { applyRankingTemplate } from '@reelmakeeasy/common/ranking/ranking-template'
+import { applyRankingTemplate } from '@storytake/common/ranking/ranking-template'
 
 import { RankingPatchError } from './ranking-patch'
 import { RankingInputError, RankingNotFoundError, RankingService } from './ranking.service'

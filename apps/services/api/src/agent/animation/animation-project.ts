@@ -7,13 +7,13 @@ import {
   animationLook,
   AVATAR_STYLE_LABEL,
   renderLookCard,
-} from '@reelmakeeasy/common/animation/looks'
-import { MOTION_MUSIC_ENGINE_INFO } from '@reelmakeeasy/common/motion-reel/reel-config'
+} from '@storytake/common/animation/looks'
+import { MOTION_MUSIC_ENGINE_INFO } from '@storytake/common/motion-reel/reel-config'
 import {
   VIDEO_DEFAULT_DETAIL,
   VIDEO_DETAIL_LABEL,
-} from '@reelmakeeasy/common/motion-reel/video-detail'
-import { presetPath } from '@reelmakeeasy/common/storage/presets'
+} from '@storytake/common/motion-reel/video-detail'
+import { presetPath } from '@storytake/common/storage/presets'
 import type {
   AgentAnimationSetup,
   AnimationLookId,
@@ -99,7 +99,7 @@ const CLAUDES_FILES = new Set([path.join('src', 'Animation.tsx')])
 /**
  * Sets up the animation's project in `workspace/animation`: the shared template, the chosen look's
  * library, a link to the shared Remotion runtime, the music trimmed to the length, and
- * `public/animation.json`, `brief.md` and `look.md`. Safe to run again: ReelMakeEasy's files are
+ * `public/animation.json`, `brief.md` and `look.md`. Safe to run again: Storytake's files are
  * rewritten; Claude's `src/Animation.tsx`, scenes and recorded voices are kept. `musicOnly`: only
  * the music changed (Claude made a track), so the links and look are left as they are.
  */

@@ -1,6 +1,6 @@
-import { getKvStore } from '@reelmakeeasy/common/kv'
-import { logger } from '@reelmakeeasy/common/logger'
-import { SSEFactory } from '@reelmakeeasy/common/sse/factory'
+import { getKvStore } from '@storytake/common/kv'
+import { logger } from '@storytake/common/logger'
+import { SSEFactory } from '@storytake/common/sse/factory'
 import { INestApplication } from '@nestjs/common'
 
 // Upper bound on a clean shutdown after SIGTERM/SIGINT. Keep it below whatever

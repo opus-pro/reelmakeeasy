@@ -1,4 +1,4 @@
-import { animationTaskRows } from '@reelmakeeasy/common/motion-reel/motion-tasks'
+import { animationTaskRows } from '@storytake/common/motion-reel/motion-tasks'
 import type {
   AgentAnimationSetupView,
   AgentMotionTask,
@@ -27,7 +27,7 @@ export interface AnimationTaskInput {
   working: boolean
 }
 
-/** A Claude Animation's phases, from facts ReelMakeEasy reads (the setup, `animation/` and the
+/** A Claude Animation's phases, from facts Storytake reads (the setup, `animation/` and the
  *  chat's animation tool calls), never from what Claude says. */
 export function animationTasks(input: AnimationTaskInput): AgentMotionTask[] {
   const phases: Partial<Record<AgentMotionTaskId, Phase>> = {

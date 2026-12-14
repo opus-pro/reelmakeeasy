@@ -1,4 +1,4 @@
-import { storeUriToUrl } from '@reelmakeeasy/common/storage/address'
+import { storeUriToUrl } from '@storytake/common/storage/address'
 import type { LongTakeTransition } from '@shared/types/api/long-take'
 
 import type { StorySegment, StoryTransitionSegment } from '@/app/story-mode/long-take.types'

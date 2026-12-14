@@ -1,17 +1,17 @@
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { genMessage } from '@reelmakeeasy/common/helpers/agent/gen-message'
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { renderPrompt } from '@reelmakeeasy/common/llm/prompt'
-import { logger } from '@reelmakeeasy/common/logger'
-import { LONG_TAKE_LIP_SYNC_VIDEO_VARIANTS_PATH } from '@reelmakeeasy/common/long-take/lip-sync-variants'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { genMessage } from '@storytake/common/helpers/agent/gen-message'
+import { completion } from '@storytake/common/llm/completion'
+import { renderPrompt } from '@storytake/common/llm/prompt'
+import { logger } from '@storytake/common/logger'
+import { LONG_TAKE_LIP_SYNC_VIDEO_VARIANTS_PATH } from '@storytake/common/long-take/lip-sync-variants'
 import {
   isLongVideoDuration,
   type LongVideoAttemptSource,
-} from '@reelmakeeasy/common/story-mode/long-video-attribution'
-import { sanitizeFilename } from '@reelmakeeasy/common/utils/browser-download-utils'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { storedFileVersion, toStoreUri } from '@reelmakeeasy/common/storage/stored-files'
-import { truncateWithoutSplittingSurrogates } from '@reelmakeeasy/common/utils/text'
+} from '@storytake/common/story-mode/long-video-attribution'
+import { sanitizeFilename } from '@storytake/common/utils/browser-download-utils'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { storedFileVersion, toStoreUri } from '@storytake/common/storage/stored-files'
+import { truncateWithoutSplittingSurrogates } from '@storytake/common/utils/text'
 import { NotFoundException } from '@nestjs/common'
 import type {
   LongTakeLipSyncVideoVariants,
@@ -574,7 +574,7 @@ export async function versionDownloadUrlByGeneration(url: string): Promise<strin
   }
 }
 
-// Resolve a project by its share id (the GET /:id + x-reelmakeeasy-shared-id path). Extracted from
+// Resolve a project by its share id (the GET /:id + x-storytake-shared-id path). Extracted from
 // ProjectService to keep that file under the max-lines budget.
 export async function getProjectWithShareId(
   prisma: PrismaService,

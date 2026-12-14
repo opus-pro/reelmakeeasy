@@ -1,13 +1,13 @@
 import path from 'node:path/posix'
 
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   copyStoredFolder,
   isStoreUri,
   storedFileExists,
   workspaceUri,
-} from '@reelmakeeasy/common/storage/stored-files'
+} from '@storytake/common/storage/stored-files'
 import { BadRequestException } from '@nestjs/common'
 
 export function buildAttachmentCopySourceCandidates(params: {

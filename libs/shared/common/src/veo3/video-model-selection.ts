@@ -1,7 +1,7 @@
-import { fallbacksFor, resolveModel, resolveRole, type VideoRole } from '@reelmakeeasy/llm/registry'
+import { fallbacksFor, resolveModel, resolveRole, type VideoRole } from '@storytake/llm/registry'
 
 /**
- * The registry key serving a video role (`reelmakeeasy.models.json`). Throws when
+ * The registry key serving a video role (`storytake.models.json`). Throws when
  * the role is disabled (`null`).
  */
 export function videoModelForRole(role: VideoRole): string {

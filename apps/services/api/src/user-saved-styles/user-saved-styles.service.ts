@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto'
 
-import { type InputJsonValue, PrismaClientKnownRequestError } from '@reelmakeeasy/api-db'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { type InputJsonValue, PrismaClientKnownRequestError } from '@storytake/api-db'
+import { Logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   copyStoredFile,
   deleteStoredFile,
@@ -13,8 +13,8 @@ import {
   storeKeyOf,
   storeUri,
   uploadBufferToStore,
-} from '@reelmakeeasy/common/storage/stored-files'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+} from '@storytake/common/storage/stored-files'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import {
   BadRequestException,
   ConflictException,

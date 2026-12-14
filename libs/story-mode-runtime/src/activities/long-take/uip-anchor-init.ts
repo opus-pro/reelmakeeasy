@@ -14,7 +14,7 @@
  * If no image assets are provided, this is a no-op (existing indexes unchanged).
  */
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 
 import type { UipFastPathUploadedAsset } from '../../workflows/uip-to-story-mode/types'
 

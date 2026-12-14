@@ -1,4 +1,4 @@
-import { isStoreUri, storeUriToUrl } from '@reelmakeeasy/common/storage/address'
+import { isStoreUri, storeUriToUrl } from '@storytake/common/storage/address'
 
 const UIP_STORAGE_ROOT = 'user-intent-planner'
 

@@ -1,9 +1,9 @@
-import { EXPANDED_STORY_MODE_LIMITS } from '@reelmakeeasy/common/story-mode/user-limits'
+import { EXPANDED_STORY_MODE_LIMITS } from '@storytake/common/story-mode/user-limits'
 import {
   ACTIVE_MODAL_KIND_VALUES,
   type ActiveModalKind,
-} from '@reelmakeeasy/common/uip/active-modal-kind'
-import type { SubstepStatus } from '@reelmakeeasy/common/utils/tool-step-timing'
+} from '@storytake/common/uip/active-modal-kind'
+import type { SubstepStatus } from '@storytake/common/utils/tool-step-timing'
 import type { VoiceProfile } from '@shared/types/api/voice-profile'
 import type { ModelSelectorAnalyticsTier } from '@shared/types/model-selector-analytics-tier'
 import { z } from 'zod'
@@ -806,7 +806,7 @@ export interface ExactLock {
   text: string
 }
 
-// Re-exported from @reelmakeeasy/common/uip/active-modal-kind's SOT.
+// Re-exported from @storytake/common/uip/active-modal-kind's SOT.
 export { ACTIVE_MODAL_KIND_VALUES, type ActiveModalKind }
 
 export interface Message {

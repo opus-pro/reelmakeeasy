@@ -10,7 +10,7 @@ import type {
   SDKMessage,
   SDKUserMessage,
 } from '@anthropic-ai/claude-agent-sdk'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import type { AgentMode } from '@shared/types/api/agent'
 
 import { modelImageType } from '../agent-attachments'
@@ -32,7 +32,7 @@ type Sdk = typeof import('@anthropic-ai/claude-agent-sdk')
 export interface ClaudeAppServerOptions {
   /** The user's `claude` executable. */
   binary: string
-  /** Wraps the ReelMakeEasy tools as an in-process MCP server (default: `createSdkMcpServer`). */
+  /** Wraps the Storytake tools as an in-process MCP server (default: `createSdkMcpServer`). */
   buildMcpServer?: (
     tools: SdkMcpToolDefinition[],
   ) => McpSdkServerConfigWithInstance | Promise<McpSdkServerConfigWithInstance>
@@ -46,7 +46,7 @@ export interface ClaudeAppServerOptions {
   /** Default `claudeModel()`. */
   model?: string
   newId?: () => string
-  /** ReelMakeEasy's plugin folder (default: `ensureClaudePlugin()`). */
+  /** Storytake's plugin folder (default: `ensureClaudePlugin()`). */
   pluginDir?: string
   runQuery?: RunQuery
   /** Whether a stored conversation can be resumed (default: the SDK's `getSessionInfo`). */
@@ -75,12 +75,12 @@ type Running = {
 }
 
 const SHELL_TOOLS = ['AskUserQuestion', 'Bash', 'Glob', 'Grep', 'Read', 'Skill', 'TodoWrite']
-/** The skills the briefs name (`reelmakeeasy-camera`, `reelmakeeasy-beat-loop`), as Claude knows
- *  them in ReelMakeEasy's plugin (named `reelmakeeasy`, claude-plugin.ts). */
-const pluginSkills = () => agentSkillNames().map((name) => `reelmakeeasy:${name}`)
+/** The skills the briefs name (`storytake-camera`, `storytake-beat-loop`), as Claude knows
+ *  them in Storytake's plugin (named `storytake`, claude-plugin.ts). */
+const pluginSkills = () => agentSkillNames().map((name) => `storytake:${name}`)
 const DEFAULT_INTERRUPT_GRACE_MS = 10_000
 const WEB_TOOLS = ['WebFetch', 'WebSearch']
-const REELMAKEEASY_PREFIX = 'mcp__reelmakeeasy__'
+const STORYTAKE_PREFIX = 'mcp__storytake__'
 
 let sdkPromise: null | Promise<Sdk> = null
 /** The Agent SDK, loaded on first use: it is ESM-only, and tests never need the real one. */
@@ -103,7 +103,7 @@ export function claudeToolPolicy(
 ): { allowed: string[]; builtIn: string[] } {
   if (mode === 'autonomous' && !editing) return { allowed: WEB_TOOLS, builtIn: WEB_TOOLS }
   return {
-    allowed: [...SHELL_TOOLS.filter((t) => t !== 'AskUserQuestion'), `${REELMAKEEASY_PREFIX}*`],
+    allowed: [...SHELL_TOOLS.filter((t) => t !== 'AskUserQuestion'), `${STORYTAKE_PREFIX}*`],
     builtIn: SHELL_TOOLS,
   }
 }
@@ -194,7 +194,7 @@ function outcomeOf(
  * Runs the user's Claude Code through the Agent SDK while speaking Codex's app-server protocol,
  * so `AgentSessionService` drives it exactly like Codex: `thread/start|resume`, `turn/start`
  * (one SDK `query()` per turn, resuming the conversation), `turn/interrupt`, Codex-shaped
- * notifications, and ReelMakeEasy tool calls and questions as server requests.
+ * notifications, and Storytake tool calls and questions as server requests.
  */
 export class ClaudeAppServer implements AgentAppServer {
   private brief = ''
@@ -216,7 +216,7 @@ export class ClaudeAppServer implements AgentAppServer {
   constructor(options: ClaudeAppServerOptions) {
     this.o = {
       buildMcpServer: async (tools) =>
-        (await loadSdk()).createSdkMcpServer({ name: 'reelmakeeasy', tools }),
+        (await loadSdk()).createSdkMcpServer({ name: 'storytake', tools }),
       env: scrubClaudeEnv(process.env),
       interruptGraceMs: DEFAULT_INTERRUPT_GRACE_MS,
       model: claudeModel(),
@@ -341,14 +341,14 @@ export class ClaudeAppServer implements AgentAppServer {
       disallowedTools: ['Agent', 'NotebookEdit', 'Task'],
       env: this.o.env,
       includePartialMessages: true,
-      mcpServers: { reelmakeeasy: await this.o.buildMcpServer(this.toolDefinitions(turnId)) },
+      mcpServers: { storytake: await this.o.buildMcpServer(this.toolDefinitions(turnId)) },
       // A chat's own model (turn/start `model`, as Codex takes it), else the harness default.
       model: typeof p['model'] === 'string' && p['model'] ? p['model'] : this.o.model,
       pathToClaudeCodeExecutable: this.o.binary,
       permissionMode: 'default',
       plugins: [{ path: this.o.pluginDir ?? ensureClaudePlugin(), type: 'local' }],
       settingSources: [],
-      // Only ReelMakeEasy's own server: no claude.ai connectors or user MCP servers.
+      // Only Storytake's own server: no claude.ai connectors or user MCP servers.
       strictMcpConfig: true,
       systemPrompt: { append: this.brief, preset: 'claude_code', type: 'preset' },
       tools: policy.builtIn,
@@ -367,7 +367,7 @@ export class ClaudeAppServer implements AgentAppServer {
     return options
   }
 
-  /** A ReelMakeEasy tool call, sent to the session as Codex's `item/tool/call` request. */
+  /** A Storytake tool call, sent to the session as Codex's `item/tool/call` request. */
   private async callTool(tool: string, args: unknown, turnId: string) {
     const requestId: RpcId = `call-${this.nextCall++}`
     try {
@@ -415,9 +415,9 @@ export class ClaudeAppServer implements AgentAppServer {
         : this.askUser(input, signal)
     // A quiet turn's JSON answer (outputFormat) arrives through this tool.
     if (name === 'StructuredOutput') return { behavior: 'allow', updatedInput: input }
-    const reelmakeeasy =
-      name.startsWith(REELMAKEEASY_PREFIX) && policy.allowed.includes(`${REELMAKEEASY_PREFIX}*`)
-    if (reelmakeeasy || (name !== 'AskUserQuestion' && policy.allowed.includes(name)))
+    const storytake =
+      name.startsWith(STORYTAKE_PREFIX) && policy.allowed.includes(`${STORYTAKE_PREFIX}*`)
+    if (storytake || (name !== 'AskUserQuestion' && policy.allowed.includes(name)))
       return { behavior: 'allow', updatedInput: input }
     return { behavior: 'deny', message: `${name} is not available in this chat.` }
   }

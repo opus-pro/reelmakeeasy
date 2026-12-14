@@ -11,7 +11,7 @@ import {
 import { run } from '../motion-reel/motion-runtime'
 import { measureMotion, shotStarts, STALL_SEC, stallRuns } from '../motion-reel/motion-sync'
 
-import { ANIMATION_SFX_NAMES } from '@reelmakeeasy/common/animation/sfx'
+import { ANIMATION_SFX_NAMES } from '@storytake/common/animation/sfx'
 
 import { ANIMATION_DIR } from './animation-project'
 
@@ -31,7 +31,7 @@ const END_HOLD_SEC = 2
 const FPS = 30
 /** Fewer sound effects than one per this many seconds reads as a silent picture. */
 const SECONDS_PER_SOUND = 4
-/** ReelMakeEasy's own folders in `src/` (the kit and the look libraries), not Claude's code. */
+/** Storytake's own folders in `src/` (the kit and the look libraries), not Claude's code. */
 const KIT_DIRS = new Set(['host', 'pixel', 'stage', 'toon'])
 const KIT_FILES = new Set(['beat.ts', 'clock.ts', 'index.ts', 'kit.tsx', 'Root.tsx'])
 

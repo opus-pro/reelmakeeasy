@@ -1,8 +1,8 @@
-import type { Timeline } from '@reelmakeeasy/common/utils/multi-source-timeline/timeline'
+import type { Timeline } from '@storytake/common/utils/multi-source-timeline/timeline'
 import type {
   TimelinePage,
   TimelineSource,
-} from '@reelmakeeasy/common/utils/multi-source-timeline/types'
+} from '@storytake/common/utils/multi-source-timeline/types'
 import { PROJECT_SEEN_FILTER } from '@shared/types/api/project'
 
 import { fetchProjectsPage } from '@/hooks/projects-query-utils'

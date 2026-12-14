@@ -3,8 +3,8 @@
 // unlike the settings remux a concurrent start surfaces "already in progress"
 // instead of superseding a run mid-generation.
 
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-context'
-import { proxyActivitiesWrapper } from '@reelmakeeasy/common/workflow-runtime/workflow-tracer'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-context'
+import { proxyActivitiesWrapper } from '@storytake/common/workflow-runtime/workflow-tracer'
 
 import type * as activities from '../../activities/long-take'
 import { createWorkflowLogger } from '../../utilities/workflow-logger'

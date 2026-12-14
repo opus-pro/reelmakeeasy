@@ -2,22 +2,22 @@
  * @jest-environment node
  */
 // The builder is pure; under jsdom, nanoid (the caption ids) resolves to its ESM browser build.
-import { captionFontPt, captionScalePx } from '@reelmakeeasy/common/adapters/caption/caption-layout'
-import { resolveCaptionRenderPref } from '@reelmakeeasy/common/adapters/caption/caption-style'
-import { transcriptToEditingScriptTextTrack } from '@reelmakeeasy/common/adapters/caption/caption-to-editing-script-text-track'
-import { getDefaultCaptionRenderPref } from '@reelmakeeasy/common/adapters/caption/default-caption-render-pref'
+import { captionFontPt, captionScalePx } from '@storytake/common/adapters/caption/caption-layout'
+import { resolveCaptionRenderPref } from '@storytake/common/adapters/caption/caption-style'
+import { transcriptToEditingScriptTextTrack } from '@storytake/common/adapters/caption/caption-to-editing-script-text-track'
+import { getDefaultCaptionRenderPref } from '@storytake/common/adapters/caption/default-caption-render-pref'
 import {
   factStampLabelOnStrip,
   type FactStampStripImage,
   factStampStripImage,
   factStampStripSeg,
-} from '@reelmakeeasy/common/adapters/caption/fact-stamps'
-import { TextAdapter } from '@reelmakeeasy/common/adapters/text-adapter'
-import { getByPos } from '@reelmakeeasy/common/adapters/utils'
-import { getDeliveryCanvasSize } from '@reelmakeeasy/common/long-take/render-frame-area'
-import type { CaptionSeg, RenderPlan, VideoSeg } from '@reelmakeeasy/common/types/render-plan-struct'
-import { TrackType } from '@reelmakeeasy/common/types/render-plan-struct'
-import type { FactsTrack, VideoScript } from '@reelmakeeasy/common/types/video-script'
+} from '@storytake/common/adapters/caption/fact-stamps'
+import { TextAdapter } from '@storytake/common/adapters/text-adapter'
+import { getByPos } from '@storytake/common/adapters/utils'
+import { getDeliveryCanvasSize } from '@storytake/common/long-take/render-frame-area'
+import type { CaptionSeg, RenderPlan, VideoSeg } from '@storytake/common/types/render-plan-struct'
+import { TrackType } from '@storytake/common/types/render-plan-struct'
+import type { FactsTrack, VideoScript } from '@storytake/common/types/video-script'
 import type { TranscriptData } from '@shared/types/agent/transcript'
 import type { CaptionStyleSettings } from '@shared/types/api/caption-style'
 

@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { promisify } from 'node:util'
 
-import { logger } from '@reelmakeeasy/common/logger'
+import { logger } from '@storytake/common/logger'
 
 const execFileAsync = promisify(execFile)
 

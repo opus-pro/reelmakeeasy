@@ -1,4 +1,4 @@
-import { VIDEO_NOT_RENDERED_ERROR_CODE } from '@reelmakeeasy/common/long-take/video-not-rendered'
+import { VIDEO_NOT_RENDERED_ERROR_CODE } from '@storytake/common/long-take/video-not-rendered'
 import { NotFoundException } from '@nestjs/common'
 
 import { downloadFileExists } from './download-file.util'

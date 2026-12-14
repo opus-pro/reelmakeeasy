@@ -8,14 +8,14 @@
  * host or port); the API serves them as URLs when the timeline is sent out.
  */
 
-import { addressForText } from '@reelmakeeasy/common/storage/address'
+import { addressForText } from '@storytake/common/storage/address'
 import {
   isStoreUri,
   projectRootKey,
   storedFileUrl,
   storeKeyOf,
   storeUri,
-} from '@reelmakeeasy/common/storage/stored-files'
+} from '@storytake/common/storage/stored-files'
 
 /**
  * Record every form a moved upload may take in the message (its temp path, its

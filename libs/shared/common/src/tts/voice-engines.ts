@@ -7,7 +7,7 @@
  * GEMINI_API_KEY whoever makes the videos, and without it they can be heard
  * (their previews ship with the app) but not picked.
  */
-import { currentGenerationProvider, type GenerationProvider } from '@reelmakeeasy/llm/registry'
+import { currentGenerationProvider, type GenerationProvider } from '@storytake/llm/registry'
 
 import { hasElevenLabsKey } from '../elevenlabs/key'
 
@@ -34,7 +34,7 @@ export type VoiceEngine = 'elevenlabs' | 'gemini' | 'kokoro' | 'qwen3'
 export const NEEDS_GEMINI_KEY = 'Needs a Gemini key: add it in Setup'
 
 /** Why Qwen3 can't clone: it needs the local voice server (and on fal, FAL_KEY would do). */
-export const NEEDS_LOCAL_VOICES = 'Needs the free local voices: run pnpm reelmakeeasy setup'
+export const NEEDS_LOCAL_VOICES = 'Needs the free local voices: run pnpm storytake setup'
 
 /** GEMINI_API_KEY is set (a blank value counts as unset). */
 export const hasGeminiKey = (env: NodeJS.ProcessEnv = process.env): boolean =>

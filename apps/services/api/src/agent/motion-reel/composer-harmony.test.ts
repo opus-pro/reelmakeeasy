@@ -1,6 +1,6 @@
 /**
  * The composer's harmony check (`tools/motion-composer/audio/harmony.mjs`). The composer is plain
- * Node ESM that ReelMakeEasy never imports, so these tests run it in a child `node`, as the agent's
+ * Node ESM that Storytake never imports, so these tests run it in a child `node`, as the agent's
  * shell does: the checker on hand-built note lists, then `score.mjs --harmony` on two real scores.
  */
 import { spawnSync } from 'node:child_process'

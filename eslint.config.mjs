@@ -53,7 +53,7 @@ const ignoresConfig = {
     '**/tmp/',
     '**/venv/',
   ],
-  name: 'reelmakeeasy/ignores',
+  name: 'storytake/ignores',
 }
 
 // Import sorting configuration
@@ -101,7 +101,7 @@ const nxModuleBoundariesRules = {
           sourceTag: 'type:types',
           onlyDependOnLibsWithTags: [],
         },
-        // @reelmakeeasy/common: may only depend on shared types (among workspace libs)
+        // @storytake/common: may only depend on shared types (among workspace libs)
         {
           sourceTag: 'type:util',
           onlyDependOnLibsWithTags: ['type:types'],
@@ -117,9 +117,9 @@ const nxModuleBoundariesRules = {
         },
       ],
       enforceBuildableLibDependency: true,
-      // jest.mock('@reelmakeeasy/api-db', ...) is modeled as a dynamic dependency; without this,
+      // jest.mock('@storytake/api-db', ...) is modeled as a dynamic dependency; without this,
       // @nx/enforce-module-boundaries forbids any static import of api/db in the same project.
-      checkDynamicDependenciesExceptions: ['@reelmakeeasy/api-db'],
+      checkDynamicDependenciesExceptions: ['@storytake/api-db'],
     },
   ],
 }
@@ -186,7 +186,7 @@ const baseNoRestrictedImportsRule = [
       {
         name: '@nestjs/common',
         importNames: ['Logger'],
-        message: 'Please use Logger from @reelmakeeasy/common/logger instead.',
+        message: 'Please use Logger from @storytake/common/logger instead.',
       },
       {
         name: 'lodash',
@@ -226,7 +226,7 @@ const promptNoRestrictedImportsRule = [
           '**/datasource/**',
           '**/db/**',
           '@agent-lib/*',
-          '@reelmakeeasy/common/*',
+          '@storytake/common/*',
           '@shared/common/*',
         ],
         message:
@@ -239,7 +239,7 @@ const promptNoRestrictedImportsRule = [
 const generalNoRestrictedImportsConfig = {
   files: ['**/*.{ts,tsx,js,jsx,mjs,cjs}'],
   ignores: ['**/*.prompt.ts'],
-  name: 'reelmakeeasy/no-restricted-imports',
+  name: 'storytake/no-restricted-imports',
   rules: {
     'no-restricted-imports': baseNoRestrictedImportsRule,
   },
@@ -248,7 +248,7 @@ const generalNoRestrictedImportsConfig = {
 const storyModeRuntimeImportBoundaryConfig = {
   files: ['**/*.{ts,tsx,js,jsx,mjs,cjs}'],
   ignores: ['apps/services/story-mode/**/*.{ts,tsx,js,jsx,mjs,cjs}'],
-  name: 'reelmakeeasy/story-mode-runtime-import-boundary',
+  name: 'storytake/story-mode-runtime-import-boundary',
   rules: {
     'no-restricted-imports': [
       'error',
@@ -262,9 +262,9 @@ const storyModeRuntimeImportBoundaryConfig = {
             ? baseNoRestrictedImportsOptions.patterns
             : []),
           {
-            group: ['@reelmakeeasy/story-mode-runtime', '@reelmakeeasy/story-mode-runtime/*'],
+            group: ['@storytake/story-mode-runtime', '@storytake/story-mode-runtime/*'],
             message:
-              'Only apps/services/story-mode may import @reelmakeeasy/story-mode-runtime directly.',
+              'Only apps/services/story-mode may import @storytake/story-mode-runtime directly.',
           },
         ],
       },
@@ -274,7 +274,7 @@ const storyModeRuntimeImportBoundaryConfig = {
 
 const promptPurityConfig = {
   files: ['**/*.prompt.ts'],
-  name: 'reelmakeeasy/prompt-purity',
+  name: 'storytake/prompt-purity',
   rules: {
     'no-restricted-imports': promptNoRestrictedImportsRule,
     'no-restricted-properties': [
@@ -437,7 +437,7 @@ const unicornRules = {
 // Package.json specific configuration for node-dependencies rules
 const nodeDependenciesConfig = {
   files: ['**/package.json'],
-  name: 'reelmakeeasy/package-json',
+  name: 'storytake/package-json',
   rules: {
     'node-dependencies/absolute-version': ['error', 'always'],
   },
@@ -446,7 +446,7 @@ const nodeDependenciesConfig = {
 // Enforce that only root package.json may declare dependencies / devDependencies
 const noSubPackageDependenciesConfig = {
   files: ['apps/**/package.json', 'libs/**/package.json'],
-  name: 'reelmakeeasy/no-sub-package-dependencies',
+  name: 'storytake/no-sub-package-dependencies',
   rules: {
     '@nx/workspace-no-sub-package-dependencies': 'error',
   },
@@ -454,7 +454,7 @@ const noSubPackageDependenciesConfig = {
 
 const testFilesConfig = {
   files: ['**/*.test.{ts,tsx,js,jsx}'],
-  name: 'reelmakeeasy/tests',
+  name: 'storytake/tests',
   plugins: {
     jest: eslintPluginJest,
   },
@@ -495,7 +495,7 @@ const cssRules = {
 // Main project configuration for JavaScript files
 const projectConfig = {
   files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx', '**/*.mjs', '**/*.cjs'],
-  name: 'reelmakeeasy/project',
+  name: 'storytake/project',
   plugins: {
     '@eslint-community/eslint-comments': eslintComments,
     'jsx-a11y': jsxA11y,
@@ -547,7 +547,7 @@ const configFilesConfig = {
     // Basic, pure config files
     'libs/shared/common/src/utils/env.util.ts',
   ],
-  name: 'reelmakeeasy/config-files',
+  name: 'storytake/config-files',
   rules: {
     'no-restricted-syntax': 'off', // Allow require() in config files and utility scripts
     'no-console': 'off', // Allow console.log in scripts and config files
@@ -557,7 +557,7 @@ const configFilesConfig = {
 // Block recreation of the retired local primitives directory; primitives live in
 // libs/shared/ui/src/primitives
 const sharedUiNoLocalPrimitivesConfig = {
-  name: 'reelmakeeasy/shared-ui-no-local-primitives',
+  name: 'storytake/shared-ui-no-local-primitives',
   files: ['libs/shared/ui/components/ui/**/*'],
   rules: {
     'no-restricted-syntax': [
@@ -577,7 +577,7 @@ const sharedUiNoLocalPrimitivesConfig = {
 // The UI parts and design tokens under
 // primitives/ and tokens/ are exempt: they are the shared UI building blocks.
 const sharedUiFreezeNewFilesConfig = {
-  name: 'reelmakeeasy/shared-ui-freeze-new-files',
+  name: 'storytake/shared-ui-freeze-new-files',
   files: ['libs/shared/ui/src/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}'],
   ignores: [
     ...sharedUiFrozenFiles,
@@ -599,7 +599,7 @@ const sharedUiFreezeNewFilesConfig = {
 // Disallow *.spec.ts(x) test files; enforce *.test.ts(x) convention instead
 const disallowSpecTestsConfig = {
   files: ['**/*.spec.ts', '**/*.spec.tsx'],
-  name: 'reelmakeeasy/disallow-spec-tests',
+  name: 'storytake/disallow-spec-tests',
   rules: {
     'no-restricted-syntax': [
       'error',
@@ -634,7 +634,7 @@ export default defineConfig([
   // Next.js rules for the web app without FlatCompat
   {
     files: ['apps/web/**/*.{ts,tsx,js,jsx,mjs,cjs}'],
-    name: 'reelmakeeasy/web-next',
+    name: 'storytake/web-next',
     plugins: {
       '@next/next': nextPlugin,
     },
@@ -650,7 +650,7 @@ export default defineConfig([
   // Keep explicit exceptions only for the web next config.
   {
     files: ['apps/web/next.config.js'],
-    name: 'reelmakeeasy/web-console-exceptions',
+    name: 'storytake/web-console-exceptions',
     rules: {
       'no-console': 'off',
     },
@@ -658,7 +658,7 @@ export default defineConfig([
   // Error handling rules for specific directories
   {
     files: ['{apps,libs,tools}/**/*.{ts,tsx,js,jsx}'],
-    name: 'reelmakeeasy/error-handling',
+    name: 'storytake/error-handling',
     rules: {
       // prohibit "as Error" type assertions in catch blocks, recommend ensureError() instead
       '@nx/workspace-no-as-error-in-catch': 'warn',
@@ -670,7 +670,7 @@ export default defineConfig([
   // TypeScript-specific rules that require type information
   // {
   //   files: ['{apps,libs,scripts,tools}/**/*.{ts,tsx}'],
-  //   name: 'reelmakeeasy/typescript-type-aware',
+  //   name: 'storytake/typescript-type-aware',
   //   languageOptions: {
   //     parserOptions: {
   //       project: './tsconfig.base.json',

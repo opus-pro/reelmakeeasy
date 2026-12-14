@@ -1,10 +1,10 @@
 import fs from 'node:fs'
 
 import { transcodeAudioInPlace } from '@agent-lib/agents/story-loader/voice-tools/utils/audio-pause-removal.util'
-import { generateASRTranscription } from '@reelmakeeasy/common/asr/elevenlabs'
-import { logger } from '@reelmakeeasy/common/logger'
-import { VoiceCloneOptions } from '@reelmakeeasy/common/tts/minimax-text'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { generateASRTranscription } from '@storytake/common/asr/elevenlabs'
+import { logger } from '@storytake/common/logger'
+import { VoiceCloneOptions } from '@storytake/common/tts/minimax-text'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   deleteStoredFile,
   isStoreUri,
@@ -14,13 +14,13 @@ import {
   storeKeyOf,
   storeUri,
   uploadBufferToStore,
-} from '@reelmakeeasy/common/storage/stored-files'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+} from '@storytake/common/storage/stored-files'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import { BadRequestException } from '@nestjs/common'
 import ffmpeg from 'fluent-ffmpeg'
 
 import type { PrismaService } from '../prisma/prisma.service'
-import { isStoreKey } from '@reelmakeeasy/common/storage/address'
+import { isStoreKey } from '@storytake/common/storage/address'
 
 /** ElevenLabs IVC per-file limit (~11 MB). */
 export const MAX_CLONE_BYTES = 11_000_000

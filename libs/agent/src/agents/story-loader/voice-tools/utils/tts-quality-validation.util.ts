@@ -1,7 +1,7 @@
-import { SpeechToTextChunkResponseModel } from '@reelmakeeasy/common/elevenlabs/client'
-import { completion } from '@reelmakeeasy/common/llm'
-import { logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { SpeechToTextChunkResponseModel } from '@storytake/common/elevenlabs/client'
+import { completion } from '@storytake/common/llm'
+import { logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import { z } from 'zod'
 
 import { validateAudioQuality } from './elevenlabs.util'

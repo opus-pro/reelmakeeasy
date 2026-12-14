@@ -2,9 +2,9 @@
  * UIP V2 leaf folds: pure projections over the AgentEvent log.
  *
  * These functions run inside workflow code, so their imports stay light:
- *   - `@reelmakeeasy/uip-planner-runtime` is imported via `import type` ONLY (zero value
+ *   - `@storytake/uip-planner-runtime` is imported via `import type` ONLY (zero value
  *     imports), so no Node-only runtime tree is dragged into workflow code.
- *   - No `@reelmakeeasy/workflow-engine` import.
+ *   - No `@storytake/workflow-engine` import.
  *   - All event/state types come from the local `./types` module.
  *
  * Determinism: every fold is pure (reads events, returns a value). No
@@ -13,9 +13,9 @@
  * event's `at` rather than the system clock.
  */
 
-import { USER_INACTIVITY_TIMEOUT_MS } from '@reelmakeeasy/common/workflow/uip-v2-deadline-policy'
-import type { CancellableToolName } from '@reelmakeeasy/common/workflow/uip-v2-signal-names'
-import type { PlannerPhase } from '@reelmakeeasy/uip-planner-runtime'
+import { USER_INACTIVITY_TIMEOUT_MS } from '@storytake/common/workflow/uip-v2-deadline-policy'
+import type { CancellableToolName } from '@storytake/common/workflow/uip-v2-signal-names'
+import type { PlannerPhase } from '@storytake/uip-planner-runtime'
 
 // Type-only import of the batch output shape (same precedent as execute-decision.ts).
 // folds.ts is workflow code; a type-only import carries no runtime cost.
@@ -1328,7 +1328,7 @@ export function brandReextractionPending(events: AgentEvent[]): boolean {
  * impossible, and a false positive merely costs the one no-op activity call we
  * used to make unconditionally. The activity's full detector on the folded
  * transcript stays authoritative. The real detector does not run here: this
- * file is workflow code and only type-imports @reelmakeeasy/uip-planner-runtime.
+ * file is workflow code and only type-imports @storytake/uip-planner-runtime.
  * PHASE-2 RECONCILE: widen this pattern if v1 detection ever widens.
  */
 const BRAND_URL_CANDIDATE_RE = /https?:\/\/|[a-z0-9][a-z0-9-]*\.[a-z]{2,}/i

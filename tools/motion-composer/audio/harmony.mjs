@@ -1,5 +1,5 @@
 // The harmony check: is the score stable? Pure functions over the composed note list, no audio.
-// ReelMakeEasy added this after a score that measured clean (loudness, peaks, phone band) was plainly dissonant: Eb
+// Storytake added this after a score that measured clean (loudness, peaks, phone band) was plainly dissonant: Eb
 // lydian over an Eb pedal with F/Eb and Ebmaj7#11 most bars, an aeolian -> lydian switch, a borrowed "surprise" chord,
 // and an inharmonic FM-glass lead (ratio 2.32) holding pitches against the chords. Measurement cannot hear, so this
 // checks the arithmetic that keeps music consonant, and score.mjs FAILs (exit 3) when it does not hold:

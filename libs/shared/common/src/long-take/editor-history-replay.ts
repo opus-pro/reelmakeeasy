@@ -1,7 +1,7 @@
 // Long-take editor undo/redo patch shapes and the pure replay primitives that
 // turn a base editor state plus a snapshot stack back into a working state.
 //
-// These live in @reelmakeeasy/common (rather than apps/web) so both the web editor and
+// These live in @storytake/common (rather than apps/web) so both the web editor and
 // the backend can replay a stored editor draft. The backend uses them to
 // migrate a legacy editor draft (LongTakeEditorDraft.snapshots, persisted
 // verbatim) into the new inpaint editor's initial history on first open.

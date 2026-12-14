@@ -1,4 +1,4 @@
-import { DEFAULT_RANKING_TRANSITION } from '@reelmakeeasy/common/ranking/ranking-project'
+import { DEFAULT_RANKING_TRANSITION } from '@storytake/common/ranking/ranking-project'
 import type { RankingTransition } from '@shared/types/api/ranking'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'

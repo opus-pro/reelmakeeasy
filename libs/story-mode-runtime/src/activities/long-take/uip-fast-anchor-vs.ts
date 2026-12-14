@@ -21,8 +21,8 @@
  * automatically -- zero drift.
  */
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import type { LongTakeAnchorIndex } from '@reelmakeeasy/common/long-take/types'
+import { createSubLogger } from '@storytake/common/logger'
+import type { LongTakeAnchorIndex } from '@storytake/common/long-take/types'
 import {
   type AnchorAssetPlanArtifact,
   type AnchorAssetsSummary,
@@ -36,14 +36,14 @@ import {
   dedupeUploadedAssets,
   type PersistedSessionState,
   type Spec,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 // Deep import: persistence helpers are not on the package barrel (same path
 // apply-brand-extraction-patch.ts uses). They no-op when NODE_ENV === 'test'.
 import {
   createPlannerStorage,
   persistSpecSnapshot,
-} from '@reelmakeeasy/uip-planner-runtime/persistence'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+} from '@storytake/uip-planner-runtime/persistence'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 import type { ModelSelectorAnalyticsTier } from '@shared/types/model-selector-analytics-tier'
 
 import {

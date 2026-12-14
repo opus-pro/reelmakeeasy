@@ -2,9 +2,9 @@ import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
 
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import type { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import type { PipelineContextEntry } from '@reelmakeeasy/common/job-context'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import type { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import type { PipelineContextEntry } from '@storytake/common/job-context'
 
 import { LONG_TAKE_PROMPT_ROUTES, type LongTakePromptRoute } from '../../long-take-prompt-router'
 import type {
@@ -30,7 +30,7 @@ import {
   LONG_TAKE_PIPELINE_CONTEXT_PATH,
   LONG_TAKE_PROMPT_ROUTE_CLASSIFICATION_PATH,
 } from './storage'
-import { copyStoredFolder } from '@reelmakeeasy/common/storage/stored-files'
+import { copyStoredFolder } from '@storytake/common/storage/stored-files'
 
 export const LONG_TAKE_SHOT_PLAN_PATH = 'long_take/shot_plan.json'
 export const LONG_TAKE_KEYFRAMES_PATH = 'long_take/keyframes.json'

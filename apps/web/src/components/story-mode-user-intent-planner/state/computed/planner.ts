@@ -1,8 +1,8 @@
-import { createWeakMapFn } from '@reelmakeeasy/common/utils/memo-fn'
+import { createWeakMapFn } from '@storytake/common/utils/memo-fn'
 import {
   CANCELLABLE_TOOL_NAMES,
   type CancellableToolName,
-} from '@reelmakeeasy/common/workflow/uip-v2-signal-names'
+} from '@storytake/common/workflow/uip-v2-signal-names'
 import { atom } from 'jotai'
 
 import { isAssetReady } from '../../planner/assetStatus'

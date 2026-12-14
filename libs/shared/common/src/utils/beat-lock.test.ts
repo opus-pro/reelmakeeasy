@@ -212,7 +212,7 @@ describeWithFfmpeg('with ffmpeg', () => {
   let dir: string
 
   beforeEach(() => {
-    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reelmakeeasy-beat-lock-'))
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'storytake-beat-lock-'))
   })
 
   afterEach(() => {

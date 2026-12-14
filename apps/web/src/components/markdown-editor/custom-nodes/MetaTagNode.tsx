@@ -1,4 +1,4 @@
-import { getMimeTypeFromUrl } from '@reelmakeeasy/common/constant/gemini-file-types'
+import { getMimeTypeFromUrl } from '@storytake/common/constant/gemini-file-types'
 import { TextMatchTransformer } from '@lexical/markdown'
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext'
 import { useLexicalEditable } from '@lexical/react/useLexicalEditable'

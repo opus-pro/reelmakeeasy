@@ -1,7 +1,7 @@
 import {
   type FactStampStripImage,
   factStampStripShadowPixels,
-} from '@reelmakeeasy/common/adapters/caption/fact-stamps'
+} from '@storytake/common/adapters/caption/fact-stamps'
 
 /** Strip images made on this page, by size and colour; at most this many are kept. */
 const urls = new Map<string, Promise<string | undefined>>()

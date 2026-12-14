@@ -7,12 +7,12 @@
  * so that module stays under its max-lines cap and the auto-style-advance logic
  * is cohesive with the dispatch gate in start-auto-style-child.ts.
  *
- * Runs in workflow code, kept light: types from `@reelmakeeasy/uip-planner-runtime` are
+ * Runs in workflow code, kept light: types from `@storytake/uip-planner-runtime` are
  * imported via `import type` ONLY; all event types come from the local
  * `./types` module.
  */
 
-import type { StylePreset } from '@reelmakeeasy/uip-planner-runtime'
+import type { StylePreset } from '@storytake/uip-planner-runtime'
 
 import type { AgentEvent } from './types'
 

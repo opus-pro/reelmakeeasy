@@ -1,4 +1,4 @@
-import { registerWorker } from '@reelmakeeasy/workflow-engine/worker'
+import { registerWorker } from '@storytake/workflow-engine/worker'
 
 import { logger } from '../logger'
 

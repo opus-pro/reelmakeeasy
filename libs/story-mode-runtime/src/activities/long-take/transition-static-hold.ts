@@ -2,10 +2,10 @@ import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
 
-import { runFfmpeg } from '@reelmakeeasy/common/utils/cmdline'
-import { uploadToStore } from '@reelmakeeasy/common/storage/stored-files'
-import { resolveVideoResolutionDimensions } from '@reelmakeeasy/common/veo3/video-resolution'
-import { clampVideoResolution } from '@reelmakeeasy/common/video-models/registry'
+import { runFfmpeg } from '@storytake/common/utils/cmdline'
+import { uploadToStore } from '@storytake/common/storage/stored-files'
+import { resolveVideoResolutionDimensions } from '@storytake/common/veo3/video-resolution'
+import { clampVideoResolution } from '@storytake/common/video-models/registry'
 
 import type {
   BuildStaticHoldTransitionActivityParams,

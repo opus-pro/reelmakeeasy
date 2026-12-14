@@ -1,4 +1,4 @@
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { ensureError } from '@storytake/common/utils/error-handler'
 
 export type SSEHandlers = {
   // Custom event handlers

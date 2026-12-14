@@ -1,4 +1,4 @@
-import { createMapFn, createWeakMapFn } from '@reelmakeeasy/common/utils/memo-fn'
+import { createMapFn, createWeakMapFn } from '@storytake/common/utils/memo-fn'
 
 import { createBaseState } from '@/lib/jotai-base-state'
 import type { JotaiStore } from '@/lib/jotai-types'

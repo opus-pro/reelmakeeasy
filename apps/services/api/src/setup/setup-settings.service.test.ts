@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { LLM_NOT_SET_UP_MESSAGE } from '@reelmakeeasy/llm'
+import { LLM_NOT_SET_UP_MESSAGE } from '@storytake/llm'
 import type { AgentStatusResponse, HarnessStatus } from '@shared/types/api/agent'
 
 import { SetupSettingsService } from './setup-settings.service'

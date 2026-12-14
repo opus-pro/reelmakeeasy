@@ -26,13 +26,13 @@ import {
   beatLoopCost,
   beatLoopDialect,
   buildBeatClipPrompt,
-} from '@reelmakeeasy/common/long-take/beat-loop-craft'
+} from '@storytake/common/long-take/beat-loop-craft'
 import {
   type BeatLoopClipQa,
   describeBeatLoopQaFailures,
   measureBeatLoopClip,
-} from '@reelmakeeasy/common/long-take/beat-loop-qa'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+} from '@storytake/common/long-take/beat-loop-qa'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 import type { BeatLoopStoryboard } from '@shared/types/api/agent'
 
 import {

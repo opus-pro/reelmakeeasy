@@ -1,4 +1,4 @@
-import { AssetProgressPhase } from '@reelmakeeasy/common/media/types'
+import { AssetProgressPhase } from '@storytake/common/media/types'
 import { atom } from 'jotai'
 
 const quality = 720

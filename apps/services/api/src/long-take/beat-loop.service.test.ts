@@ -1,7 +1,7 @@
 // An in-memory project store. A file set to CORRUPT reads as JSON cut short.
 const files = new Map<string, unknown>()
 const CORRUPT = 'corrupt file'
-jest.mock('@reelmakeeasy/common/agent-v2/storage/storage', () => ({
+jest.mock('@storytake/common/agent-v2/storage/storage', () => ({
   createStorage: async (projectId: string) => ({
     copyFile: async (from: string, to: string) => {
       const key = `${projectId}/${from}`
@@ -27,7 +27,7 @@ jest.mock('@reelmakeeasy/common/agent-v2/storage/storage', () => ({
   }),
 }))
 const describeRun = jest.fn()
-jest.mock('@reelmakeeasy/common/workflow/client', () => ({
+jest.mock('@storytake/common/workflow/client', () => ({
   createClient: async () => ({ workflow: { getHandle: () => ({ describe: describeRun }) } }),
 }))
 const startAdmission = jest.fn()
@@ -45,8 +45,8 @@ jest.mock('@agent-lib/agents/story-loader/voice-tools/utils/beat-loop-lines.util
 }))
 /** What `defaultLoopVoiceId` answers: a free local voice when one is installed. */
 let defaultLoopVoice = 'kokoro-af_heart'
-jest.mock('@reelmakeeasy/common/tts/default-voice', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/tts/default-voice'),
+jest.mock('@storytake/common/tts/default-voice', () => ({
+  ...jest.requireActual('@storytake/common/tts/default-voice'),
   defaultLoopVoiceId: async () => defaultLoopVoice,
 }))
 
@@ -54,14 +54,14 @@ import {
   beatLoopCost,
   EXPLAINER_COLLAGE_STYLE,
   validateBeatLoopStoryboard,
-} from '@reelmakeeasy/common/long-take/beat-loop-craft'
+} from '@storytake/common/long-take/beat-loop-craft'
 import {
   modelRegistry,
   type ModelRegistryFile,
   resetGenerationProviderForTesting,
   setGenerationProvider,
-} from '@reelmakeeasy/llm/registry'
-import { WorkflowNotFoundError } from '@reelmakeeasy/workflow-engine/common'
+} from '@storytake/llm/registry'
+import { WorkflowNotFoundError } from '@storytake/workflow-engine/common'
 import { BadRequestException, ConflictException } from '@nestjs/common'
 import type { BeatLoopStoryboard } from '@shared/types/api/agent'
 
@@ -73,7 +73,7 @@ import {
   BeatLoopService,
 } from './beat-loop.service'
 
-const USER = { email: 'you@reelmakeeasy.local', orgId: 'o', sub: 'u', userId: 'u' }
+const USER = { email: 'you@storytake.local', orgId: 'o', sub: 'u', userId: 'u' }
 const WORKFLOW_ID = 'ao:p1:story-mode'
 
 /** A 16 s loop (four clips) that passes every storyboard check. */

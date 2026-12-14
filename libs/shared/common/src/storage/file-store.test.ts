@@ -23,7 +23,7 @@ const env = { ...process.env }
 let dataDir: string
 
 beforeEach(() => {
-  dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reelmakeeasy-files-'))
+  dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'storytake-files-'))
   process.env['DATA_DIR'] = dataDir
   delete process.env['FILE_SIGNING_SECRET']
   delete process.env['PUBLIC_FILES_URL']
@@ -45,6 +45,35 @@ function signedWrite(mod: FileStoreModule, key: string, expiresInMs: number) {
 describe('the data folder', () => {
   it('is DATA_DIR', () => {
     expect(loadFresh().dataDir()).toBe(path.resolve(dataDir))
+  })
+
+  describe('without DATA_DIR', () => {
+    const cwd = process.cwd()
+
+    beforeEach(() => {
+      delete process.env['DATA_DIR']
+      dataDir = fs.realpathSync(dataDir)
+      process.chdir(dataDir)
+    })
+
+    afterEach(() => {
+      process.chdir(cwd)
+    })
+
+    it('is .storytake', () => {
+      expect(loadFresh().dataDir()).toBe(path.join(dataDir, '.storytake'))
+    })
+
+    it('keeps the .reelmakeeasy folder of an install from before the rename', () => {
+      fs.mkdirSync(path.join(dataDir, '.reelmakeeasy'))
+      expect(loadFresh().dataDir()).toBe(path.join(dataDir, '.reelmakeeasy'))
+    })
+
+    it('prefers .storytake once it exists', () => {
+      fs.mkdirSync(path.join(dataDir, '.reelmakeeasy'))
+      fs.mkdirSync(path.join(dataDir, '.storytake'))
+      expect(loadFresh().dataDir()).toBe(path.join(dataDir, '.storytake'))
+    })
   })
 })
 
@@ -175,7 +204,7 @@ describe('links inside the stored files', () => {
   })
 
   it('follows a link that stays inside, and a files folder that is itself a link', async () => {
-    const elsewhere = fs.mkdtempSync(path.join(os.tmpdir(), 'reelmakeeasy-files-disk-'))
+    const elsewhere = fs.mkdtempSync(path.join(os.tmpdir(), 'storytake-files-disk-'))
     try {
       fs.symlinkSync(elsewhere, path.join(dataDir, 'files'))
       const { fileStore } = loadFresh()

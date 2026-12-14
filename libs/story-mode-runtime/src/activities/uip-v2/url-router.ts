@@ -12,8 +12,8 @@
 // free text) is in the transcript, so the verdict resolves without any
 // answer-parsing in workflow code.
 
-import { completion } from '@reelmakeeasy/common/llm'
-import { logger } from '@reelmakeeasy/common/logger'
+import { completion } from '@storytake/common/llm'
+import { logger } from '@storytake/common/logger'
 import { z } from 'zod'
 
 import type { AgentEvent, ArtifactSlot } from '../../workflows/uip-v2/types'

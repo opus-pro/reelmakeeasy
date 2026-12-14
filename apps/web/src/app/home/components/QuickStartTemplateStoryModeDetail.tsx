@@ -1,6 +1,6 @@
 'use client'
 
-import { LOCAL_USER_ID } from '@reelmakeeasy/common/auth/local-identity'
+import { LOCAL_USER_ID } from '@storytake/common/auth/local-identity'
 import type { QuickStartTemplate, QuickStartTemplateAsset } from '@shared/types/assets/quick-start'
 import type { DebugSettings } from '@shared/types/project/debug-settings'
 import { cn } from '@shared/ui'

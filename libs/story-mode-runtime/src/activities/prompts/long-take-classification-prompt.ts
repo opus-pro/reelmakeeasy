@@ -1,2 +1,2 @@
-// The classification prompt lives in @reelmakeeasy/common; this alias keeps long-take call sites intact.
-export { buildContentClassificationPrompt as buildLongTakeClassificationPrompt } from '@reelmakeeasy/common/classification/content-classification-prompt'
+// The classification prompt lives in @storytake/common; this alias keeps long-take call sites intact.
+export { buildContentClassificationPrompt as buildLongTakeClassificationPrompt } from '@storytake/common/classification/content-classification-prompt'

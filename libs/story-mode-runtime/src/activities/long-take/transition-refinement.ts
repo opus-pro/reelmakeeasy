@@ -1,4 +1,4 @@
-import { JobContext } from '@reelmakeeasy/common/job-context'
+import { JobContext } from '@storytake/common/job-context'
 import { z } from 'zod'
 
 import { buildLongTakeRoutedPromptTemplate } from '../../long-take-prompt-router'

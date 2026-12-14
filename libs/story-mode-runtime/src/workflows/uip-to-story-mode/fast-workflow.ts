@@ -9,11 +9,11 @@
  * Stages: voiceover -> anchor_assets -> visual_script -> shot_plan -> keyframes -> transitions -> render
  */
 
-import { resolveLongTakeGenerationPromptRoute } from '@reelmakeeasy/common/long-take/prompt-route-generation'
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
-import { isSeedance25Model } from '@reelmakeeasy/common/veo3/model'
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-context'
-import { workflowInfo } from '@reelmakeeasy/workflow-engine/workflow'
+import { resolveLongTakeGenerationPromptRoute } from '@storytake/common/long-take/prompt-route-generation'
+import type { AspectRatio } from '@storytake/common/media/types'
+import { isSeedance25Model } from '@storytake/common/veo3/model'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-context'
+import { workflowInfo } from '@storytake/workflow-engine/workflow'
 
 import { createWorkflowLogger } from '../../utilities/workflow-logger'
 import {

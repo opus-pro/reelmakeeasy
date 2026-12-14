@@ -1,5 +1,5 @@
 const mockCompletion = jest.fn()
-jest.mock('@reelmakeeasy/common/llm', () => ({
+jest.mock('@storytake/common/llm', () => ({
   completion: (...args: unknown[]) => mockCompletion(...args),
 }))
 

@@ -1,5 +1,5 @@
-import type { PushedChunk } from '@reelmakeeasy/common/agent-v2/util/push-chunks'
-import { musicTrackUri } from '@reelmakeeasy/common/long-take/music-tracks'
+import type { PushedChunk } from '@storytake/common/agent-v2/util/push-chunks'
+import { musicTrackUri } from '@storytake/common/long-take/music-tracks'
 
 import { createChunkSink } from './chunk-sink'
 

@@ -12,4 +12,4 @@ export function hasElevenLabsKey(env: NodeJS.ProcessEnv = process.env): boolean 
 
 /** Shown when something needs the user's own ElevenLabs account (cloning, their cloned voices). */
 export const NEEDS_ELEVENLABS_KEY =
-  'Needs an ElevenLabs key: add ELEVENLABS_API_KEY to .env, then restart ReelMakeEasy'
+  'Needs an ElevenLabs key: add ELEVENLABS_API_KEY to .env, then restart Storytake'

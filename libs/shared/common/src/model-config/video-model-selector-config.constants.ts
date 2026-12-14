@@ -1,7 +1,7 @@
 // Constants and types for the video model selector config.
 // This file has NO server-side imports so it is safe to import from browser bundles.
 // Server-side video model selection reads the model registry instead
-// (reelmakeeasy.models.json via veo3/video-model-selection.ts). Still read by
+// (storytake.models.json via veo3/video-model-selection.ts). Still read by
 // the tier helpers beside it.
 
 import type { ModelCostIndicator, ModelQualityTier } from './model-selector-tier'

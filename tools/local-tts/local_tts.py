@@ -1,5 +1,5 @@
 """
-ReelMakeEasy local text to speech: Kokoro and Qwen3-TTS on this machine, free.
+Storytake local text to speech: Kokoro and Qwen3-TTS on this machine, free.
 It also hears speech (Whisper and a forced aligner, see stt.py) to time
 captions and check voiceovers.
 
@@ -22,10 +22,10 @@ audio decode, capping MLX's buffer cache, freeing memory after every request
 and unloading models after a few idle minutes (see `Engines`).
 
 Models come from public Hugging Face repos (Apache-2.0, not gated), so no
-account or token is needed. `pnpm reelmakeeasy setup` points HF_HOME at
+account or token is needed. `pnpm storytake setup` points HF_HOME at
 <data dir>/models/huggingface so every download lands in one place.
 
-The HTTP API is small on purpose; the ReelMakeEasy API is its only client:
+The HTTP API is small on purpose; the Storytake API is its only client:
 
     GET  /health     -> {"backend", "engines": {"kokoro": bool, "qwen3": bool},
                          "stt": {"transcribe": bool, "align": bool, "models", ...}, ...}
@@ -707,7 +707,7 @@ def create_app(backend: str, hardware: dict, engines: Engines, speech_to_text):
     from fastapi.responses import Response
     from pydantic import BaseModel
 
-    app = FastAPI(title="ReelMakeEasy local TTS", version=str(VERSION))
+    app = FastAPI(title="Storytake local TTS", version=str(VERSION))
 
     class SpeechRequest(BaseModel):
         engine: str
@@ -898,7 +898,7 @@ def cmd_selftest(_args) -> int:
 
 
 def main() -> int | None:
-    parser = argparse.ArgumentParser(description="ReelMakeEasy local text to speech")
+    parser = argparse.ArgumentParser(description="Storytake local text to speech")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("detect")
     download = sub.add_parser("download")

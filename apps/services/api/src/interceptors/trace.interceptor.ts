@@ -1,5 +1,5 @@
-import { logger } from '@reelmakeeasy/common/logger'
-import { getFullTraceId } from '@reelmakeeasy/common/tracer'
+import { logger } from '@storytake/common/logger'
+import { getFullTraceId } from '@storytake/common/tracer'
 import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from '@nestjs/common'
 import { Observable } from 'rxjs'
 
@@ -12,11 +12,11 @@ export class TraceInterceptor implements NestInterceptor {
       if (traceId && !res.headersSent) {
         // Express:
         if (typeof res.setHeader === 'function') {
-          res.setHeader('x-reelmakeeasy-trace-id', traceId)
+          res.setHeader('x-storytake-trace-id', traceId)
         }
         // Fastify:
         else if (typeof res.header === 'function') {
-          res.header('x-reelmakeeasy-trace-id', traceId)
+          res.header('x-storytake-trace-id', traceId)
         }
       }
     } catch (err) {

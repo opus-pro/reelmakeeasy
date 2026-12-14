@@ -66,7 +66,7 @@ function Label({ text, x, y }: { text: string; x: number; y: number }) {
 
 /**
  * The avatar check: the avatar in 16 poses (faces, mouths, a blink, every gesture), 4 to a row,
- * each named. ReelMakeEasy renders it for avatar_check; it reads `src/avatar/avatar.ts`.
+ * each named. Storytake renders it for avatar_check; it reads `src/avatar/avatar.ts`.
  */
 export function AvatarSheet() {
   return (

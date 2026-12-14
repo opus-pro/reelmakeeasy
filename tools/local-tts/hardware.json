@@ -1,5 +1,5 @@
 {
-  "$comment": "Hardware Qwen3-TTS needs to run locally. Below the minimum, only Kokoro (~0.5 GB) runs locally and Qwen voices use fal. Read by scripts/reelmakeeasy.mjs (setup, doctor) and local_tts.py (serve). Apple Silicon shares RAM between CPU and GPU; NVIDIA needs both GPU memory and system RAM. Below the recommended RAM, the server keeps one Qwen model loaded at a time.",
+  "$comment": "Hardware Qwen3-TTS needs to run locally. Below the minimum, only Kokoro (~0.5 GB) runs locally and Qwen voices use fal. Read by scripts/storytake.mjs (setup, doctor) and local_tts.py (serve). Apple Silicon shares RAM between CPU and GPU; NVIDIA needs both GPU memory and system RAM. Below the recommended RAM, the server keeps one Qwen model loaded at a time.",
   "qwen3": {
     "mlx": { "minRamGB": 24, "recommendedRamGB": 36 },
     "mps": { "minRamGB": 24, "recommendedRamGB": 36 },

@@ -1,7 +1,7 @@
 import {
   proxyActivitiesWrapper,
   proxyLocalActivitiesWrapper,
-} from '@reelmakeeasy/common/workflow-runtime/workflow-tracer'
+} from '@storytake/common/workflow-runtime/workflow-tracer'
 
 // TYPE-ONLY imports: a value import would drag the activities' Node deps
 // into workflow code. The runtime implementations are registered on the
@@ -109,7 +109,7 @@ export const { claimNextActionActivity, cleanupPlannerChainActivity } = proxyLoc
 
 //
 // triggerNextActionActivity MUST be a REGULAR (not local) activity: the ReqCtx
-// workflow interceptor only injects the X-REELMAKEEASY-REQ-CTX header on
+// workflow interceptor only injects the X-STORYTAKE-REQ-CTX header on
 // scheduleActivity (regular), not scheduleLocalActivity. As a local activity the
 // internal /trigger-next-action call runs with an empty request context.
 // Regular activity =>

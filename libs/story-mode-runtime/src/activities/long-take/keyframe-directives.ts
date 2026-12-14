@@ -1,4 +1,4 @@
-import type { LongTakeHumanPresence } from '@reelmakeeasy/common/long-take/types'
+import type { LongTakeHumanPresence } from '@storytake/common/long-take/types'
 
 import type { LongTakePromptRoute } from '../../long-take-prompt-router'
 

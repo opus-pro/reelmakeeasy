@@ -1,11 +1,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { CAMERA_MOVES, DYNAMIC_MOVEMENT_RULES } from '@reelmakeeasy/common/long-take/camera-craft'
+import { CAMERA_MOVES, DYNAMIC_MOVEMENT_RULES } from '@storytake/common/long-take/camera-craft'
 
 import { CAMERA_SKILL_NAME, renderCameraSkill } from './camera-skill'
 
-const CHECKED_IN = path.resolve(__dirname, '../../../../../../skills/reelmakeeasy-camera/SKILL.md')
+const CHECKED_IN = path.resolve(__dirname, '../../../../../../skills/storytake-camera/SKILL.md')
 
 describe('renderCameraSkill', () => {
   const skill = renderCameraSkill()

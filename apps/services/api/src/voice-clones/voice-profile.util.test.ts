@@ -1,10 +1,10 @@
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import { setCurrentLlmProvider } from '@reelmakeeasy/llm'
+import { JobContext } from '@storytake/common/job-context'
+import { setCurrentLlmProvider } from '@storytake/llm'
 
 import { analyzeVoiceProfileFromAudioUri } from './voice-profile.util'
 
 const mockCompletion = jest.fn()
-jest.mock('@reelmakeeasy/common/llm/completion', () => ({
+jest.mock('@storytake/common/llm/completion', () => ({
   completion: (...args: unknown[]) => mockCompletion(...args),
 }))
 

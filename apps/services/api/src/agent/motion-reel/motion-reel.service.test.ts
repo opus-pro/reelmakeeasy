@@ -34,8 +34,8 @@ jest.mock('./motion-render', () => ({
   renderReel: jest.fn(),
   typeCheck: jest.fn(async () => null),
 }))
-jest.mock('@reelmakeeasy/common/storage/stored-files', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/storage/stored-files'),
+jest.mock('@storytake/common/storage/stored-files', () => ({
+  ...jest.requireActual('@storytake/common/storage/stored-files'),
   uploadToStore: jest.fn(async () => undefined),
 }))
 jest.mock('./motion-music', () => ({
@@ -58,7 +58,7 @@ const ARGS = {
   musicId: 'pulse-drive',
   ratio: '16:9',
   type: 'showreel',
-  subject: 'ReelMakeEasy: make videos on your own computer',
+  subject: 'Storytake: make videos on your own computer',
 }
 
 function setup(mode: AgentSession['mode'], userTexts: string[] = []) {
@@ -109,11 +109,11 @@ describe('MotionReelService, an Advanced chat', () => {
 
   it('readies the reel, shows the setup in the chat and says what to read next', async () => {
     const { messages, service, updated } = setup('motion_free', [
-      'Use the look of https://reelmakeeasy.example',
+      'Use the look of https://storytake.example',
     ])
     const result = await service.callTool('s1', 'motion_setup', {
       ...ARGS,
-      referenceUrl: 'https://reelmakeeasy.example',
+      referenceUrl: 'https://storytake.example',
     })
     expect(result.success).toBe(true)
     expect(result.text).toMatch(
@@ -352,7 +352,7 @@ describe('the music the agent makes', () => {
     jest.mocked(prepareReelProject).mockClear()
     const shorter = await service.callTool('s1', 'motion_setup', { ...ARGS, music: 'agent' })
     expect(jest.mocked(prepareReelProject).mock.calls[0]?.[0].music).toBeNull()
-    expect(shorter.text).toMatch(/read the `reelmakeeasy-music-composer` skill/)
+    expect(shorter.text).toMatch(/read the `storytake-music-composer` skill/)
     expect(shorter.text).toMatch(/call motion_music with engine "composer"/)
   })
 

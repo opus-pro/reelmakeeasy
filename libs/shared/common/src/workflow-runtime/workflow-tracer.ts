@@ -5,8 +5,8 @@ import {
   WithWorkflowArgs,
   Workflow,
   WorkflowResultType,
-} from '@reelmakeeasy/workflow-engine/common'
-import * as workflow from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/workflow-engine/common'
+import * as workflow from '@storytake/workflow-engine/workflow'
 import {
   ChildWorkflowOptions,
   executeChild,
@@ -16,7 +16,7 @@ import {
   scheduleActivity,
   WorkflowInfo,
   workflowInfo,
-} from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/workflow-engine/workflow'
 
 import { ensureError } from '../utils/error-handler'
 
@@ -74,7 +74,7 @@ export function proxyActivitiesWrapper<T = UntypedActivities>(
         const ctx = getWorkflowScopedContext()
         const requestCtx = {
           ...ctx,
-          _x_reelmakeeasy_req_ctx: 'v1',
+          _x_storytake_req_ctx: 'v1',
           tracer: childSpan,
         }
 
@@ -115,7 +115,7 @@ export function proxyLocalActivitiesWrapper<T = UntypedActivities>(
         const ctx = getWorkflowScopedContext()
         const requestCtx = {
           ...ctx,
-          _x_reelmakeeasy_req_ctx: 'v1',
+          _x_storytake_req_ctx: 'v1',
           tracer: childSpan,
         }
 
@@ -133,7 +133,7 @@ export function proxyLocalActivitiesWrapper<T = UntypedActivities>(
   }) as T
 }
 
-/** Distributed tracing is not wired in ReelMakeEasy; spans resolve to undefined. */
+/** Distributed tracing is not wired in Storytake; spans resolve to undefined. */
 function callGenChildSpan(
   _info: WorkflowInfo,
   _childName: string,
@@ -146,7 +146,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
 }
 
-// Overloads mirror @reelmakeeasy/workflow-engine/workflow executeChild for proper inference
+// Overloads mirror @storytake/workflow-engine/workflow executeChild for proper inference
 export async function traceExecuteChild<T extends Workflow>(
   workflowType: string | T,
   options: WithWorkflowArgs<T, ChildWorkflowOptions>,
@@ -164,7 +164,7 @@ export async function traceExecuteChild<T extends Workflow>(
     getTags((options.args ?? []) as unknown[]),
   )
 
-  const marker = { _x_reelmakeeasy_req_ctx: 'v1', tracer: childSpan }
+  const marker = { _x_storytake_req_ctx: 'v1', tracer: childSpan }
   const argsWithMarker = [...(options.args ?? []), marker]
   const optionsWithMarker = { ...options, args: argsWithMarker }
 
@@ -193,7 +193,7 @@ export async function traceScheduleActivity<R>(
     getTags(args),
   )
   const requestCtx = {
-    _x_reelmakeeasy_req_ctx: 'v1',
+    _x_storytake_req_ctx: 'v1',
     tracer: childSpan,
   }
   try {

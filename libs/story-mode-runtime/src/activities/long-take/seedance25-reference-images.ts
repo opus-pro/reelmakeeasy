@@ -1,7 +1,7 @@
 import * as path from 'node:path'
 
-import { isSeedance25Model } from '@reelmakeeasy/common/veo3/model'
-import { BYTEDANCE_CAPABILITIES } from '@reelmakeeasy/common/video-models'
+import { isSeedance25Model } from '@storytake/common/veo3/model'
+import { BYTEDANCE_CAPABILITIES } from '@storytake/common/video-models'
 import type { ResizeOptions } from 'sharp'
 import sharp from 'sharp'
 

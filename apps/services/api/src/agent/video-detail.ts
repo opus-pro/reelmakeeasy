@@ -1,4 +1,4 @@
-import { VIDEO_DETAIL_LABEL } from '@reelmakeeasy/common/motion-reel/video-detail'
+import { VIDEO_DETAIL_LABEL } from '@storytake/common/motion-reel/video-detail'
 import type { VideoDetail } from '@shared/types/api/agent'
 
 /**

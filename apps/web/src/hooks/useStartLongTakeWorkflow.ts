@@ -1,7 +1,7 @@
 'use client'
 
-import type { CameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
-import { AspectRatio } from '@reelmakeeasy/common/media/types'
+import type { CameraStyle } from '@storytake/common/long-take/camera-craft'
+import { AspectRatio } from '@storytake/common/media/types'
 import type { LongTakeScriptGeneratorPath } from '@shared/types/api/long-take'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 

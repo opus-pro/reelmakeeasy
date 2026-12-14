@@ -2,10 +2,10 @@ import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
 
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import { hashFileContent, isCacheEnabled } from '@reelmakeeasy/common/llm/llm-cache'
-import { audioLlmRoute } from '@reelmakeeasy/llm'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import { JobContext } from '@storytake/common/job-context'
+import { hashFileContent, isCacheEnabled } from '@storytake/common/llm/llm-cache'
+import { audioLlmRoute } from '@storytake/llm'
 import {
   buildVoiceProfileFromAnalysis,
   VoiceProfileAnalysisSchema,

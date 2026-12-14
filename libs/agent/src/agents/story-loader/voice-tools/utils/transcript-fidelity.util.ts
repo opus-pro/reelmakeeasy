@@ -1,4 +1,4 @@
-import { countWords } from '@reelmakeeasy/common/utils/text'
+import { countWords } from '@storytake/common/utils/text'
 
 /**
  * Deterministic transcript-fidelity checks that run BEFORE the LLM validator.

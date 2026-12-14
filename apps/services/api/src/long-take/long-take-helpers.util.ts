@@ -1,10 +1,10 @@
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import type { UserInfo } from '@reelmakeeasy/common/types/user'
-import { storeUriToUrl } from '@reelmakeeasy/common/storage/address'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import type { UserInfo } from '@storytake/common/types/user'
+import { storeUriToUrl } from '@storytake/common/storage/address'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import type { TranscriptData } from '@shared/types/agent/transcript'
-import { isStoreUri } from '@reelmakeeasy/common/storage/stored-files'
+import { isStoreUri } from '@storytake/common/storage/stored-files'
 
 /**
  * The calling user, assembled from the request context the way every long-take

@@ -2,13 +2,13 @@ import {
   type GlobalConstraints,
   GlobalConstraintsSchema,
 } from '@agent-lib/agents/visual-script/visual-script-type'
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import type { Content } from '@reelmakeeasy/common/llm'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import type { Content } from '@storytake/common/llm'
 import type {
   LongTakeAnchorIndex,
   LongTakeVisualScriptItem,
-} from '@reelmakeeasy/common/long-take/types'
-import { LongTakeAnchorIndexSchema } from '@reelmakeeasy/common/long-take/types'
+} from '@storytake/common/long-take/types'
+import { LongTakeAnchorIndexSchema } from '@storytake/common/long-take/types'
 import { z } from 'zod'
 
 import type { LongTakePromptRoute } from '../../long-take-prompt-router'
@@ -66,7 +66,7 @@ export type LongTakeVisualNotes = string[]
 export type {
   LongTakeAnchorIndex,
   LongTakeVisualScriptItem,
-} from '@reelmakeeasy/common/long-take/types'
+} from '@storytake/common/long-take/types'
 
 export function createLongTakeStorage(projectId: string): ProjectStore {
   return new ProjectStore(projectId)
@@ -75,7 +75,7 @@ export function createLongTakeStorage(projectId: string): ProjectStore {
 export {
   LongTakeAnchorIndexSchema,
   LongTakeVisualScriptSchema,
-} from '@reelmakeeasy/common/long-take/types'
+} from '@storytake/common/long-take/types'
 
 export const LongTakeLegacyVisualScriptSchema = z.array(
   z.object({
@@ -206,9 +206,9 @@ export function clearLongTakeAnchorLookupCache(projectId: string): void {
   clearLongTakeAnchorMetaLookupCache(projectId)
 }
 
-// The classification schema lives in @reelmakeeasy/common; these aliases keep long-take call sites and stored-JSON parsing untouched.
-export type { ContentClassification as LongTakePromptClassification } from '@reelmakeeasy/common/classification/content-classification'
-export { ContentClassificationSchema as LongTakePromptClassificationSchema } from '@reelmakeeasy/common/classification/content-classification'
+// The classification schema lives in @storytake/common; these aliases keep long-take call sites and stored-JSON parsing untouched.
+export type { ContentClassification as LongTakePromptClassification } from '@storytake/common/classification/content-classification'
+export { ContentClassificationSchema as LongTakePromptClassificationSchema } from '@storytake/common/classification/content-classification'
 
 const IGNORED_GLOBAL_CONSTRAINT_VALUES = new Set([
   'n/a',

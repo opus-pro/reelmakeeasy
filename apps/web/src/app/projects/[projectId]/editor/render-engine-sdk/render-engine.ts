@@ -1,6 +1,6 @@
-import { PlanDiff, RenderPlan } from '@reelmakeeasy/common/types/render-plan-struct'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { PlanDiff, RenderPlan } from '@storytake/common/types/render-plan-struct'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { Logger } from '@storytake/common/utils/logger'
 
 import { getWasmBlob } from '../utils/get-wasm-blob'
 import { getMediaDataManager } from '../utils/media-data-manager'

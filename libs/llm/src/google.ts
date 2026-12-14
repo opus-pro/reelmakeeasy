@@ -162,7 +162,7 @@ export function describeGoogleFailure(what: string, status: number, body: string
   if (status === 401 || status === 403 || text.includes('api key not valid'))
     return {
       message:
-        'Gemini rejected the API key. Check GEMINI_API_KEY in .env, then restart ReelMakeEasy.',
+        'Gemini rejected the API key. Check GEMINI_API_KEY in .env, then restart Storytake.',
       providerCode: 'auth_error',
     }
   if (quota)
@@ -183,7 +183,7 @@ export function describeGoogleFailure(what: string, status: number, body: string
     }
   if (status === 404)
     return {
-      message: `Gemini has no ${what}. The model id may have changed: check reelmakeeasy.models.json.`,
+      message: `Gemini has no ${what}. The model id may have changed: check storytake.models.json.`,
       providerCode: 'invalid_input',
     }
   return {

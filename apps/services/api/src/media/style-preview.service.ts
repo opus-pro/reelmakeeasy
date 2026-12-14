@@ -1,12 +1,12 @@
 import fs from 'node:fs'
 
-import { generateImage } from '@reelmakeeasy/common/llm'
-import { Content } from '@reelmakeeasy/common/llm/clients/client'
-import { imageModelForRole } from '@reelmakeeasy/common/llm/image-model-selection'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { contentTypeFor } from '@reelmakeeasy/common/storage/file-store'
-import { presetPath } from '@reelmakeeasy/common/storage/presets'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { generateImage } from '@storytake/common/llm'
+import { Content } from '@storytake/common/llm/clients/client'
+import { imageModelForRole } from '@storytake/common/llm/image-model-selection'
+import { Logger } from '@storytake/common/logger'
+import { contentTypeFor } from '@storytake/common/storage/file-store'
+import { presetPath } from '@storytake/common/storage/presets'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import { BadRequestException, Injectable } from '@nestjs/common'
 
 /** The image style previews are painted onto, in the repo's `presets/` folder. */

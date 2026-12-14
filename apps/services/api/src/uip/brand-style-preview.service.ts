@@ -13,17 +13,17 @@
 
 import { createHash } from 'node:crypto'
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import type { SSEBus } from '@reelmakeeasy/common/sse/sse'
-import { storeUri, uploadBufferToStore } from '@reelmakeeasy/common/storage/stored-files'
+import { createSubLogger } from '@storytake/common/logger'
+import type { SSEBus } from '@storytake/common/sse/sse'
+import { storeUri, uploadBufferToStore } from '@storytake/common/storage/stored-files'
 import {
   generateBrandStylePreviewImage,
   generateBrandStyling,
   type Spec,
   toBrandDnaInput,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import { BadRequestException } from '@nestjs/common'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 
 const logger = createSubLogger('uip-brand-style-preview')
 

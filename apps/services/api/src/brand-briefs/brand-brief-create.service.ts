@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common'
-import { Logger } from '@reelmakeeasy/common/logger'
-import type { SSEBus } from '@reelmakeeasy/common/sse/sse'
-import { createClient } from '@reelmakeeasy/common/workflow/client'
-import { resolveTaskQueueForClient } from '@reelmakeeasy/common/workflow/task-queue'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import type { Client } from '@reelmakeeasy/workflow-engine/client'
+import { Logger } from '@storytake/common/logger'
+import type { SSEBus } from '@storytake/common/sse/sse'
+import { createClient } from '@storytake/common/workflow/client'
+import { resolveTaskQueueForClient } from '@storytake/common/workflow/task-queue'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import type { Client } from '@storytake/workflow-engine/client'
 
 import { PrismaService } from '../prisma/prisma.service'
 
@@ -16,7 +16,7 @@ import { BRAND_BRIEF_STYLE_SLOTS } from './brand-brief-limits'
 import { BrandBriefStyleGenerationService } from './brand-brief-style-generation.service'
 
 // Local mirror of the BrandExtractionWorkflow contract. The api scope may not
-// import `@reelmakeeasy/story-mode-runtime` (eslint module boundary), so the workflow is
+// import `@storytake/story-mode-runtime` (eslint module boundary), so the workflow is
 // started by its registered string name and its result is typed here. Keep in
 // sync with libs/story-mode-runtime/.../brand-extraction/types.ts.
 const BRAND_EXTRACTION_WORKFLOW = 'BrandExtractionWorkflow'

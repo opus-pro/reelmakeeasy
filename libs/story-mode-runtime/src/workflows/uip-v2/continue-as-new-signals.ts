@@ -1,4 +1,4 @@
-import { workflowInfo } from '@reelmakeeasy/workflow-engine/workflow'
+import { workflowInfo } from '@storytake/workflow-engine/workflow'
 
 import type { ContinueAsNewSignals } from './compaction'
 

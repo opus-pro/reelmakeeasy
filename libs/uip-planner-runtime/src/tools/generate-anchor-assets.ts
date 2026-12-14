@@ -1,6 +1,6 @@
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { isValidImageSizeTier } from '@reelmakeeasy/common/model-config/story-mode-generation-resolution-config.zod'
-import { runSubstep, type SubstepReporter } from '@reelmakeeasy/common/utils/tool-step-timing'
+import { createSubLogger } from '@storytake/common/logger'
+import { isValidImageSizeTier } from '@storytake/common/model-config/story-mode-generation-resolution-config.zod'
+import { runSubstep, type SubstepReporter } from '@storytake/common/utils/tool-step-timing'
 import type { VoiceProfileGender } from '@shared/types/api/voice-profile'
 
 import {

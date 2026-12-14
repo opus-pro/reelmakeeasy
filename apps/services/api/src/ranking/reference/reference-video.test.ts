@@ -3,8 +3,8 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { decodeAudioMono } from '@reelmakeeasy/common/audio/decode-audio'
-import { printOfSound, spectrogram } from '@reelmakeeasy/common/audio/sound-analysis'
+import { decodeAudioMono } from '@storytake/common/audio/decode-audio'
+import { printOfSound, spectrogram } from '@storytake/common/audio/sound-analysis'
 
 import { analyzeVideo, clipMoments, downloadFailure, ReferenceError, youtubeUrl } from './reference-video'
 

@@ -7,16 +7,16 @@ import { promisify } from 'node:util'
 import { runTtsAndAsrOrchestration } from '@agent-lib/agents/story-loader/voice-tools/utilities/tts-asr'
 import { correctTranscriptAndValidateTTSQuality } from '@agent-lib/agents/story-loader/voice-tools/utils/common.util'
 import { checkTranscriptFidelity } from '@agent-lib/agents/story-loader/voice-tools/utils/transcript-fidelity.util'
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
 import {
   isCacheEnabled,
   saveCachedBinaryToFile,
   tryReadBinaryMeta,
   tryWriteBinary,
-} from '@reelmakeeasy/common/llm/llm-cache'
-import { EXPANDED_STORY_MODE_LIMITS } from '@reelmakeeasy/common/story-mode/user-limits'
-import { defaultVoiceId } from '@reelmakeeasy/common/tts/default-voice'
-import { transcodeAudioToM4a } from '@reelmakeeasy/common/utils/transcode-audio'
+} from '@storytake/common/llm/llm-cache'
+import { EXPANDED_STORY_MODE_LIMITS } from '@storytake/common/story-mode/user-limits'
+import { defaultVoiceId } from '@storytake/common/tts/default-voice'
+import { transcodeAudioToM4a } from '@storytake/common/utils/transcode-audio'
 import type { TranscriptData } from '@shared/types/agent/transcript'
 
 import type {
@@ -43,7 +43,7 @@ import {
 import { createLongTakeStorage, getLongTakeKeyframeGlobalContext } from './storage'
 import { isLongTakeUserVoiceCloneVoiceId } from './voice-clone'
 import { isVoiceoverControlFlowError, throwTtsProviderFailure } from './voiceover-failure'
-import { isStoreUri } from '@reelmakeeasy/common/storage/stored-files'
+import { isStoreUri } from '@storytake/common/storage/stored-files'
 
 export interface RunAsrForUploadedAudioParams {
   audioPath: string

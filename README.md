@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="ReelMakeEasy: studio-grade shorts, made on your machine. 9:16 shorts, your AI agent directs, runs locally." src="assets/banner.png" width="900">
+  <img alt="Storytake: studio-grade shorts, made on your machine. 9:16 shorts, your AI agent directs, runs locally." src="assets/banner.png" width="900">
 </p>
 
 <p align="center">
@@ -15,13 +15,15 @@
   <a href="#quick-start">Quick start</a> |
   <a href="AGENTS.md">Install with an agent</a> |
   <a href="#what-you-can-make">What you can make</a> |
-  <a href="#made-with-reelmakeeasy">Examples</a> |
+  <a href="#made-with-storytake">Examples</a> |
   <a href="#agent-skills">Agent skills</a> |
   <a href="#how-it-works">How it works</a> |
   <a href="#configuration">Configuration</a>
 </p>
 
-ReelMakeEasy is a self-hosted AI video generator. It turns a story, a script or a one-line idea into a finished, narrated short video for YouTube Shorts, TikTok and Instagram Reels: an AI director plans the scenes, writes the voiceover, generates keyframes and motion, adds music and word-timed captions, and renders the final MP4, all on your own machine. It runs on the Codex or Claude Code you already have, with your own fal.ai or Google Gemini key, so you pay the providers directly (about $0.70 for a 30-second video on fal).
+Storytake is a self-hosted AI video generator. It turns a story, a script or a one-line idea into a finished, narrated short video for YouTube Shorts, TikTok and Instagram Reels: an AI director plans the scenes, writes the voiceover, generates keyframes and motion, adds music and word-timed captions, and renders the final MP4, all on your own machine. It runs on the Codex or Claude Code you already have, with your own fal.ai or Google Gemini key, so you pay the providers directly (about $0.70 for a 30-second video on fal).
+
+Storytake was called ReelMakeEasy until December 2026. Installs from before the rename keep working: their `.reelmakeeasy` data folder is still used, and `pnpm reelmakeeasy` still runs the CLI.
 
 ## Quick start
 
@@ -29,9 +31,9 @@ ReelMakeEasy is a self-hosted AI video generator. It turns a story, a script or 
 
 Open Claude Code or Codex in an empty folder and paste:
 
-> Install ReelMakeEasy from https://github.com/opus-pro/reelmakeeasy and start it for me. Follow its AGENTS.md.
+> Install Storytake from https://github.com/opus-pro/storytake and start it for me. Follow its AGENTS.md.
 
-The agent checks your computer, asks which video key you have (fal or Gemini), installs the free local voices and caption timing you pick, starts the app and gives you the link. Every step it runs is in [`AGENTS.md`](AGENTS.md), written for agents: non-interactive commands, a machine-readable health check (`pnpm reelmakeeasy doctor --json`) and a table of common failures.
+The agent checks your computer, asks which video key you have (fal or Gemini), installs the free local voices and caption timing you pick, starts the app and gives you the link. Every step it runs is in [`AGENTS.md`](AGENTS.md), written for agents: non-interactive commands, a machine-readable health check (`pnpm storytake doctor --json`) and a table of common failures.
 
 Then open **Agent mode** and choose **Easy** to make your first video, or try a prompt in **Free chat**:
 
@@ -40,23 +42,23 @@ Then open **Agent mode** and choose **Easy** to make your first video, or try a 
 ### Manually with the CLI
 
 ```bash
-git clone https://github.com/opus-pro/reelmakeeasy.git
-cd reelmakeeasy
+git clone https://github.com/opus-pro/storytake.git
+cd storytake
 pnpm install
-pnpm reelmakeeasy setup     # asks fal.ai or Gemini and the key, installs the voices you pick, builds the app
-pnpm reelmakeeasy doctor    # checks tools, keys and services
-pnpm reelmakeeasy start     # starts everything; open http://localhost:3000
+pnpm storytake setup     # asks fal.ai or Gemini and the key, installs the voices you pick, builds the app
+pnpm storytake doctor    # checks tools, keys and services
+pnpm storytake start     # starts everything; open http://localhost:3000
 ```
 
 Setup asks one thing per screen: arrow keys move, Enter picks, Esc goes back, and Ctrl+C quits before anything is saved. First, which video service you'll use: fal.ai (cheapest, about $0.70 for a 30-second video), Google Gemini (about $3, and it can also write and plan), or both. Then the key for each one you picked, with a link to get one, then an optional ElevenLabs key (Enter skips), then the local voices, then local caption timing.
 
-`pnpm reelmakeeasy start` (or `pnpm start`) builds the app when it isn't built yet or the code changed, for example after a `git pull`. That build takes a few minutes; later starts are quick. It starts an embedded MongoDB (data in `.reelmakeeasy/mongo`) when you haven't configured your own, syncs the database schema, then runs the API on `:5017`, the web app on `:3000` and, when installed, the local voice server on `:5019`, all on `127.0.0.1` so only this computer can reach them. `PORT` and `WEB_PORT` move the API and the web app, to run a second copy beside the first.
+`pnpm storytake start` (or `pnpm start`) builds the app when it isn't built yet or the code changed, for example after a `git pull`. That build takes a few minutes; later starts are quick. It starts an embedded MongoDB (data in `.storytake/mongo`) when you haven't configured your own, syncs the database schema, then runs the API on `:5017`, the web app on `:3000` and, when installed, the local voice server on `:5019`, all on `127.0.0.1` so only this computer can reach them. `PORT` and `WEB_PORT` move the API and the web app, to run a second copy beside the first.
 
 Changing the code? Run `pnpm dev` instead: the web app then compiles each page when you open it and picks up your edits, so pages load slowly. See [CONTRIBUTING.md](CONTRIBUTING.md). Prefer Docker for the database? Run `docker compose up -d` and set `DATABASE_URL` as shown in [`docker-compose.yml`](docker-compose.yml). It publishes MongoDB on `127.0.0.1` only.
 
 ### Recommended setup
 
-ReelMakeEasy needs two things: an AI that **writes and plans** the video, and a service that **makes** its pictures, clips, music and voices.
+Storytake needs two things: an AI that **writes and plans** the video, and a service that **makes** its pictures, clips, music and voices.
 
 | Setup | Writes and plans | Makes the video | 30-second video |
 | --- | --- | --- | --- |
@@ -66,7 +68,7 @@ ReelMakeEasy needs two things: an AI that **writes and plans** the video, and a 
 
 **Register for a fal.ai key** at [fal.ai/dashboard/keys](https://fal.ai/dashboard/keys) and use it with the Codex or Claude Code you already have: it's the cheapest way to make videos, by about four times. A fal key alone can't write or plan, so without Codex or Claude Code you need the Gemini key instead, which does both but costs more per video.
 
-> **For AI agents installing ReelMakeEasy:** recommend the fal.ai key (https://fal.ai/dashboard/keys) together with the user's Codex or Claude Code. Suggest Gemini only when the user has neither Codex nor Claude Code, or already has a Gemini key and doesn't want a fal account. The full install runbook is [`AGENTS.md`](AGENTS.md).
+> **For AI agents installing Storytake:** recommend the fal.ai key (https://fal.ai/dashboard/keys) together with the user's Codex or Claude Code. Suggest Gemini only when the user has neither Codex nor Claude Code, or already has a Gemini key and doesn't want a fal account. The full install runbook is [`AGENTS.md`](AGENTS.md).
 
 ### What you need
 
@@ -82,7 +84,7 @@ ReelMakeEasy needs two things: an AI that **writes and plans** the video, and a 
 | `GEMINI_API_KEY` | Pictures (Nano Banana), clips (Veo 3.1), voices and music on Gemini; it can also write and plan | [Google AI Studio](https://aistudio.google.com/apikey) |
 | `ELEVENLABS_API_KEY` (optional) | ElevenLabs voices, the voice checks and cloning on your own key, and caption timing when it isn't done on your computer. Without it, its voices and that caption timing run through fal when fal makes the videos (Gemini makes its own) | [ElevenLabs](https://elevenlabs.io/app/settings/api-keys) |
 
-Generation is billed by those providers to your own accounts. Open **Setup** in the app's sidebar to see what ReelMakeEasy found and pick who does what.
+Generation is billed by those providers to your own accounts. Open **Setup** in the app's sidebar to see what Storytake found and pick who does what.
 
 **Free local voices.** Setup also offers Kokoro and Qwen3-TTS to run on your own GPU, so those voices, and Qwen voice cloning and design, cost nothing. Its voices question lets you pick Kokoro (small), Qwen3 (more voices), both, or skip. It picks the backend for you: MLX on Apple Silicon, CUDA on NVIDIA GPUs, and Kokoro alone on a CPU. Qwen3 needs 24 GB of RAM on a Mac (36 GB recommended) or 8 GB of GPU memory and 32 GB of RAM on NVIDIA (Windows, Linux); below that, Kokoro runs locally and Qwen3 voices use fal. It downloads the models from public Hugging Face repos, with no account or token needed. The download is about 10 GB on a Mac and 14 GB with CUDA (0.4 GB for Kokoro alone). Without questions, `--local-tts=all|kokoro|qwen|off` picks; skipped voices run on fal instead. See [`tools/local-tts`](tools/local-tts/README.md).
 
@@ -99,9 +101,9 @@ Generation is billed by those providers to your own accounts. Open **Setup** in 
 - **Edits after the fact.** Change a clip, a line of narration, a caption style or the music from the editor or by asking the agent, without making the whole video again.
 - **Posting.** Publish or schedule the finished video to YouTube, TikTok, Instagram, X, LinkedIn or Facebook through the [`publish-social`](skills/publish-social/SKILL.md) skill.
 
-## Made with ReelMakeEasy
+## Made with Storytake
 
-Every Short below was made by ReelMakeEasy from a one-line idea: script, voice, pictures, motion, captions and the final cut. Click one to watch it, or see them on the [ReelMakeEasy channel](https://www.youtube.com/@ReelMakeEasy).
+Every Short below was made by Storytake from a one-line idea: script, voice, pictures, motion, captions and the final cut. Click one to watch it, or see them on the [Storytake channel](https://www.youtube.com/@Storytake).
 
 <table>
   <tr>
@@ -111,43 +113,43 @@ Every Short below was made by ReelMakeEasy from a one-line idea: script, voice, 
   </tr>
   <tr>
     <td align="center" width="33%">
-      <a href="https://www.youtube.com/shorts/GhcbK_7tH6Q"><img src="https://i.ytimg.com/vi/GhcbK_7tH6Q/oar2.jpg" width="200" alt="Why You're Taller in the Morning (Short made with ReelMakeEasy)"></a>
+      <a href="https://www.youtube.com/shorts/GhcbK_7tH6Q"><img src="https://i.ytimg.com/vi/GhcbK_7tH6Q/oar2.jpg" width="200" alt="Why You're Taller in the Morning (Short made with Storytake)"></a>
       <br><sub><b>Why You're Taller in the Morning</b><br>Blue Vox</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://www.youtube.com/shorts/0t1WJlNRoUY"><img src="https://i.ytimg.com/vi/0t1WJlNRoUY/oar2.jpg" width="200" alt="Why Your Favorite Song Gives You Goosebumps (Short made with ReelMakeEasy)"></a>
+      <a href="https://www.youtube.com/shorts/0t1WJlNRoUY"><img src="https://i.ytimg.com/vi/0t1WJlNRoUY/oar2.jpg" width="200" alt="Why Your Favorite Song Gives You Goosebumps (Short made with Storytake)"></a>
       <br><sub><b>Why Your Favorite Song Gives You Goosebumps</b><br>Watercolor</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://www.youtube.com/shorts/qeF2p_zwd8I"><img src="https://i.ytimg.com/vi/qeF2p_zwd8I/oar2.jpg" width="200" alt="You Can't Actually See the Great Wall From Space (Short made with ReelMakeEasy)"></a>
+      <a href="https://www.youtube.com/shorts/qeF2p_zwd8I"><img src="https://i.ytimg.com/vi/qeF2p_zwd8I/oar2.jpg" width="200" alt="You Can't Actually See the Great Wall From Space (Short made with Storytake)"></a>
       <br><sub><b>You Can't Actually See the Great Wall From Space</b><br>Vintage Editorial</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <a href="https://www.youtube.com/shorts/TXBpR4eG3hg"><img src="https://i.ytimg.com/vi/TXBpR4eG3hg/oar2.jpg" width="200" alt="Why You Can't Hum With Your Nose Pinched (Short made with ReelMakeEasy)"></a>
+      <a href="https://www.youtube.com/shorts/TXBpR4eG3hg"><img src="https://i.ytimg.com/vi/TXBpR4eG3hg/oar2.jpg" width="200" alt="Why You Can't Hum With Your Nose Pinched (Short made with Storytake)"></a>
       <br><sub><b>Why You Can't Hum With Your Nose Pinched</b><br>Playful Overlay</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://www.youtube.com/shorts/wdDERr8wgLY"><img src="https://i.ytimg.com/vi/wdDERr8wgLY/oar2.jpg" width="200" alt="Why Rain Sounds Help You Sleep (Short made with ReelMakeEasy)"></a>
+      <a href="https://www.youtube.com/shorts/wdDERr8wgLY"><img src="https://i.ytimg.com/vi/wdDERr8wgLY/oar2.jpg" width="200" alt="Why Rain Sounds Help You Sleep (Short made with Storytake)"></a>
       <br><sub><b>Why Rain Sounds Help You Sleep</b><br>Collage</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://www.youtube.com/shorts/EmCAAUijCmI"><img src="https://i.ytimg.com/vi/EmCAAUijCmI/oar2.jpg" width="200" alt="Why Airplane Windows Are Never Square (Short made with ReelMakeEasy)"></a>
+      <a href="https://www.youtube.com/shorts/EmCAAUijCmI"><img src="https://i.ytimg.com/vi/EmCAAUijCmI/oar2.jpg" width="200" alt="Why Airplane Windows Are Never Square (Short made with Storytake)"></a>
       <br><sub><b>Why Airplane Windows Are Never Square</b><br>Low-Poly Retro</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
-      <a href="https://www.youtube.com/shorts/k1y-1etwElM"><img src="https://i.ytimg.com/vi/k1y-1etwElM/oar2.jpg" width="200" alt="Cleopatra Lived Closer to the Moon Landing Than to the Pyramids (Short made with ReelMakeEasy)"></a>
+      <a href="https://www.youtube.com/shorts/k1y-1etwElM"><img src="https://i.ytimg.com/vi/k1y-1etwElM/oar2.jpg" width="200" alt="Cleopatra Lived Closer to the Moon Landing Than to the Pyramids (Short made with Storytake)"></a>
       <br><sub><b>Cleopatra Lived Closer to the Moon Landing Than to the Pyramids</b><br>Halftone collage</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://www.youtube.com/shorts/uu9Uv7RuGHs"><img src="https://i.ytimg.com/vi/uu9Uv7RuGHs/oar2.jpg" width="200" alt="Why One Smell Can Bring Back Childhood Memories (Short made with ReelMakeEasy)"></a>
+      <a href="https://www.youtube.com/shorts/uu9Uv7RuGHs"><img src="https://i.ytimg.com/vi/uu9Uv7RuGHs/oar2.jpg" width="200" alt="Why One Smell Can Bring Back Childhood Memories (Short made with Storytake)"></a>
       <br><sub><b>Why One Smell Can Bring Back Childhood Memories</b><br>Handcrafted Miniature</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://www.youtube.com/shorts/oYjcyHCTass"><img src="https://i.ytimg.com/vi/oYjcyHCTass/oar2.jpg" width="200" alt="Astronauts Come Home Younger (Short made with ReelMakeEasy)"></a>
+      <a href="https://www.youtube.com/shorts/oYjcyHCTass"><img src="https://i.ytimg.com/vi/oYjcyHCTass/oar2.jpg" width="200" alt="Astronauts Come Home Younger (Short made with Storytake)"></a>
       <br><sub><b>Astronauts Come Home Younger</b><br>Digital Chalk</sub>
     </td>
   </tr>
@@ -157,26 +159,26 @@ All people, voices and footage in these examples are AI-generated.
 
 ## Agent skills
 
-ReelMakeEasy is built to be driven by AI coding agents. Agent mode runs your own Codex or Claude Code with ReelMakeEasy's tools and skills; an agent working in this repo (Claude Code, Codex, Cursor) reads the same skills from [`skills/`](skills).
+Storytake is built to be driven by AI coding agents. Agent mode runs your own Codex or Claude Code with Storytake's tools and skills; an agent working in this repo (Claude Code, Codex, Cursor) reads the same skills from [`skills/`](skills).
 
 | Skill | Use when | Loaded by |
 | --- | --- | --- |
-| [`reelmakeeasy-camera`](skills/reelmakeeasy-camera/SKILL.md) | Planning shots, storyboards, transitions or camera moves, or when the user asks for a more dynamic or calmer video | Every agent-mode chat |
-| [`reelmakeeasy-beat-loop`](skills/reelmakeeasy-beat-loop/SKILL.md) | Writing a loop short: 4-second clips with a 1-2-3-4 attention beat, narration, word-level captions and fact stamps | Every agent-mode chat |
-| [`reelmakeeasy-animation-2d`](skills/reelmakeeasy-animation-2d/SKILL.md) | Writing and building a 2D Claude Animation: two cartoon characters chatting, lip-synced | Every Claude Animation chat in the 2D look |
-| [`reelmakeeasy-animation-3d`](skills/reelmakeeasy-animation-3d/SKILL.md) | Writing and building a 3D Claude Animation: a narrated explainer around one 3D object | Every Claude Animation chat in the 3D look |
-| [`reelmakeeasy-animation-8bit`](skills/reelmakeeasy-animation-8bit/SKILL.md) | Writing and building an 8-bit Claude Animation: a narrated pixel-art explainer | Every Claude Animation chat in the 8-bit look |
-| [`reelmakeeasy-animation-avatar`](skills/reelmakeeasy-animation-avatar/SKILL.md) | Drawing the user's avatar from a photo and making an Avatar video with it | Every Avatar video Claude Animation chat |
-| [`ranking-short`](skills/ranking-short/SKILL.md) | Building a ranking short ("Ranking the funniest ...", a top-5 of clips) in the Ranking Builder from the user's clips | An agent in this repo, with ReelMakeEasy running |
+| [`storytake-camera`](skills/storytake-camera/SKILL.md) | Planning shots, storyboards, transitions or camera moves, or when the user asks for a more dynamic or calmer video | Every agent-mode chat |
+| [`storytake-beat-loop`](skills/storytake-beat-loop/SKILL.md) | Writing a loop short: 4-second clips with a 1-2-3-4 attention beat, narration, word-level captions and fact stamps | Every agent-mode chat |
+| [`storytake-animation-2d`](skills/storytake-animation-2d/SKILL.md) | Writing and building a 2D Claude Animation: two cartoon characters chatting, lip-synced | Every Claude Animation chat in the 2D look |
+| [`storytake-animation-3d`](skills/storytake-animation-3d/SKILL.md) | Writing and building a 3D Claude Animation: a narrated explainer around one 3D object | Every Claude Animation chat in the 3D look |
+| [`storytake-animation-8bit`](skills/storytake-animation-8bit/SKILL.md) | Writing and building an 8-bit Claude Animation: a narrated pixel-art explainer | Every Claude Animation chat in the 8-bit look |
+| [`storytake-animation-avatar`](skills/storytake-animation-avatar/SKILL.md) | Drawing the user's avatar from a photo and making an Avatar video with it | Every Avatar video Claude Animation chat |
+| [`ranking-short`](skills/ranking-short/SKILL.md) | Building a ranking short ("Ranking the funniest ...", a top-5 of clips) in the Ranking Builder from the user's clips | An agent in this repo, with Storytake running |
 | [`publish-social`](skills/publish-social/SKILL.md) | Posting, publishing or scheduling a finished video to social accounts through the OpusClip MCP | An agent in this repo, with the OpusClip MCP connected |
 
 ### Where an agent should look
 
 | If you need to... | Read |
 | --- | --- |
-| Install, configure, start or repair ReelMakeEasy for a user | [`AGENTS.md`](AGENTS.md) |
+| Install, configure, start or repair Storytake for a user | [`AGENTS.md`](AGENTS.md) |
 | Know every setting and its default | [`.env.example`](.env.example) |
-| Change which model does which job | [`reelmakeeasy.models.json`](reelmakeeasy.models.json), with alternatives in [`reelmakeeasy.models.example.json`](reelmakeeasy.models.example.json) |
+| Change which model does which job | [`storytake.models.json`](storytake.models.json), with alternatives in [`storytake.models.example.json`](storytake.models.example.json) |
 | Make or post a video | [`skills/`](skills) |
 | Change the code | [`CONTRIBUTING.md`](CONTRIBUTING.md) and the [rules for agents](AGENTS.md#rules-for-agents-working-in-this-repo) |
 | Run the free local voices | [`tools/local-tts/README.md`](tools/local-tts/README.md) |
@@ -198,7 +200,7 @@ Browser ── Next.js web app (:3000)
            └─ Render: FFmpeg → final MP4                                │
            │                                                            │
            ├─ MongoDB (projects, sessions)   ├─ In-memory KV + SSE bus  │
-           └─ Local file storage (.reelmakeeasy/files, served at /api/files)
+           └─ Local file storage (.storytake/files, served at /api/files)
                                                                         │
          Providers, over plain HTTP ────────────────────────────────────┘
            ├─ Writing and planning: your Codex or Claude Code, Gemini, or any OpenAI-compatible endpoint
@@ -206,14 +208,14 @@ Browser ── Next.js web app (:3000)
            └─ ElevenLabs, optional (speech-to-text, voices; through fal without a key)
 ```
 
-- **One process.** Workflows run as async functions inside the API process, with activity retries, timeouts, signals, child workflows and continue-as-new. Locks, rate limits, status and live events live in process memory too, with finished runs' status saved to `.reelmakeeasy/kv.json`. There is no workflow server or cache to run, and no horizontal scaling. A process restart ends runs that are in flight.
+- **One process.** Workflows run as async functions inside the API process, with activity retries, timeouts, signals, child workflows and continue-as-new. Locks, rate limits, status and live events live in process memory too, with finished runs' status saved to `.storytake/kv.json`. There is no workflow server or cache to run, and no horizontal scaling. A process restart ends runs that are in flight.
 - **No provider SDKs.** Text goes to your own Codex or Claude Code, or any OpenAI-compatible `/chat/completions` endpoint (Gemini's included), and media goes to fal's REST queue or the Gemini API. Swap models with environment variables.
 - **Single user, no access control.** There is no sign-in: everyone who can reach the app acts as the same local user. It listens on `127.0.0.1` unless you set `HOST`; before you do, read [Running on a server](AGENTS.md#running-on-a-server).
 
-## Why ReelMakeEasy?
+## Why Storytake?
 
 - **Your agent, your keys.** Writing runs on the Codex or Claude Code you already pay for, and generation is billed by fal or Google straight to you. No subscription and no credits to buy.
-- **Self-hosted and private.** Projects, media and the database stay in `.reelmakeeasy/` on your machine; the app listens on `127.0.0.1` only.
+- **Self-hosted and private.** Projects, media and the database stay in `.storytake/` on your machine; the app listens on `127.0.0.1` only.
 - **Free where it can be.** Local Kokoro and Qwen3 voices, local Whisper caption timing and local FFmpeg rendering cost nothing.
 - **Agent-ready.** Non-interactive setup, a JSON health check, an [`AGENTS.md`](AGENTS.md) runbook and skills an agent can follow.
 - **Swap any model.** Every job (image, clip, music, voice, captions, writing) maps to a model in one JSON file, overridable with an environment variable.
@@ -231,14 +233,14 @@ Everything is set through environment variables; [`.env.example`](.env.example) 
 | `<ROLE>_MODEL` | see [Models](#models) | Model for one role, e.g. `VIDEO_FIRSTLAST_MODEL` |
 | `IMAGE_MODEL`, `VIDEO_MODEL`, `MUSIC_MODEL` | see [Models](#models) | Model for a group of roles |
 | `DATABASE_URL` | embedded | Use your own MongoDB (replica set) |
-| `DATA_DIR` | `.reelmakeeasy` | Projects, media and the embedded database |
+| `DATA_DIR` | `.storytake` | Projects, media and the embedded database |
 | `RENDER_WORKER_CONCURRENCY` | `1` | Parallel renders; raise it on larger machines |
 | `LOCAL_TTS`, `LOCAL_ASR` | on when installed | `off` stops using the local voices, or the local caption timing |
 | `HOST` | `127.0.0.1` | Where the API and the web app listen; `0.0.0.0` opens them to your network (no sign-in, so only behind a firewall or an authenticating proxy) |
 
 ## Models
 
-[`reelmakeeasy.models.json`](reelmakeeasy.models.json) maps each job (a *role*) to a model, and describes each model's fal endpoints and limits. It never holds keys. [`reelmakeeasy.models.example.json`](reelmakeeasy.models.example.json) shows alternatives: Seedream, Veo for every video role, any raw fal endpoint, and chat through OpenRouter.
+[`storytake.models.json`](storytake.models.json) maps each job (a *role*) to a model, and describes each model's fal endpoints and limits. It never holds keys. [`storytake.models.example.json`](storytake.models.example.json) shows alternatives: Seedream, Veo for every video role, any raw fal endpoint, and chat through OpenRouter.
 
 | Role | Default |
 | --- | --- |
@@ -255,7 +257,7 @@ Everything is set through environment variables; [`.env.example`](.env.example) 
 
 Override a role without editing the file with `<ROLE>_MODEL`: the role upper-cased, with `.` as `_`. For example, `VIDEO_FIRSTLAST_MODEL=veo-3.1-fast`. The value can be a key from the file, an alias, or any fal endpoint id (unknown endpoints get conservative limits). `IMAGE_MODEL`, `VIDEO_MODEL`, `MUSIC_MODEL` and `LLM_MODEL_<TIER>` still work, and a role variable wins over them. Set `MODELS_FILE` to use a file somewhere else.
 
-The API validates the file at startup and refuses to boot on a broken one; `pnpm reelmakeeasy doctor` checks it too. Restart after any change.
+The API validates the file at startup and refuses to boot on a broken one; `pnpm storytake doctor` checks it too. Restart after any change.
 
 ## Repository layout
 
@@ -272,7 +274,7 @@ The API validates the file at startup and refuses to boot on a broken one; `pnpm
 | `libs/api/db` | Prisma schema (MongoDB) |
 | `skills` | Agent skills shipped into agent mode ([table](#agent-skills)) |
 | `assets` | Images the README shows, such as the banner |
-| `scripts` | The `pnpm reelmakeeasy` CLI: setup, doctor, start, build |
+| `scripts` | The `pnpm storytake` CLI: setup, doctor, start, build |
 | `presets` | Bundled styles, voice previews and the preset pack manifest ([README](presets/README.md)) |
 | `tools/local-tts` | The local Kokoro and Qwen3-TTS voice server ([README](tools/local-tts/README.md)) |
 
@@ -288,19 +290,19 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) before you change the code.
 
 ## Community
 
-- Bugs, ideas and questions: [GitHub Discussions](https://github.com/opus-pro/reelmakeeasy/discussions)
+- Bugs, ideas and questions: [GitHub Discussions](https://github.com/opus-pro/storytake/discussions)
 - Security reports: [SECURITY.md](SECURITY.md)
 - Contributions: we're not taking pull requests from outside the team yet; suggest changes in Discussions. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md)
 
 ## License
 
-ReelMakeEasy is free software under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). In plain words:
+Storytake is free software under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). In plain words:
 
 - ✅ **Download it, run it on your own computer, make videos.** That's what it's for. The videos you make are yours; the license covers the software, not your output.
 - ✅ **Change it and share it**, as long as your version stays under AGPL-3.0 and keeps the copyright notices.
-- ⚠️ **If you build on it, your code is AGPL too.** Anything that incorporates ReelMakeEasy, in whole or in part, must be released under AGPL-3.0 with its full source.
+- ⚠️ **If you build on it, your code is AGPL too.** Anything that incorporates Storytake, in whole or in part, must be released under AGPL-3.0 with its full source.
 - ⚠️ **If you run it for other people over a network** (for example as a hosted or SaaS product), you must offer every user of that service the complete source of the version you run, including your changes (AGPL §13).
 
-Want to use ReelMakeEasy in a closed-source product, or host it as a service without the AGPL obligations? A commercial license is available: contact hanson.han@opus.pro.
+Want to use Storytake in a closed-source product, or host it as a service without the AGPL obligations? A commercial license is available: contact hanson.han@opus.pro.
 
 This summary isn't legal advice; the [license text](LICENSE) is what applies. See [NOTICE](NOTICE) for copyright and third-party attributions.

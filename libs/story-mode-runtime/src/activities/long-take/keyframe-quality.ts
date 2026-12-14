@@ -2,7 +2,7 @@ import {
   activeOrientationJudge,
   activeReframeJudge,
   GeminiVisionV1Runner,
-} from '@reelmakeeasy/story-mode-judges'
+} from '@storytake/story-mode-judges'
 
 import { formatError, formatLogFields, logger } from './common'
 

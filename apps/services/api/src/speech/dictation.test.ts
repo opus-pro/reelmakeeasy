@@ -49,7 +49,7 @@ describe('voice typing engine', () => {
       local: 'LOCAL_ASR is off in .env',
     })
     const notInstalled = dictationOptions(inputs({ local: { device: 'mlx', transcribe: false } }))
-    expect(notInstalled.find((o) => o.id === 'local')?.reason).toMatch(/pnpm reelmakeeasy setup/)
+    expect(notInstalled.find((o) => o.id === 'local')?.reason).toMatch(/pnpm storytake setup/)
     const noServer = dictationOptions(inputs())
     expect(noServer.find((o) => o.id === 'local')?.reason).toBe(
       "The local voice server isn't running",

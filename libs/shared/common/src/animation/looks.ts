@@ -3,7 +3,7 @@ import type { AnimationLookId, AnimationStyleId, AvatarStyle } from '@shared/typ
 /**
  * Claude Animation's looks: the visual styles Claude draws a narrated short in, every
  * frame in code (Remotion), with no AI video model. Each look has its own skill
- * (`reelmakeeasy-animation-<id>`) with its format and build technique; this card gives the
+ * (`storytake-animation-<id>`) with its format and build technique; this card gives the
  * setup card its label, lengths and track, and the project its `look.md`.
  */
 export type AnimationLook = {
@@ -56,7 +56,7 @@ export const ANIMATION_LOOKS: readonly AnimationLook[] = [
     lengths: [...ANIMATION_LENGTHS],
     look: 'Flat, bright cartoon: two characters with faces (objects, food, animals, people, the Moon) in a simple setting, thick soft outlines, big eyes, a speech bubble for who is talking.',
     palette: ['#FFF4E0', '#2B2140', '#FF7A59', '#4CC9F0', '#FFD166'],
-    skill: 'reelmakeeasy-animation-2d',
+    skill: 'storytake-animation-2d',
     withAvatar: {
       avatarStyles: ['2d', '3d', 'pixel'],
       description:
@@ -74,7 +74,7 @@ export const ANIMATION_LOOKS: readonly AnimationLook[] = [
     lengths: [...ANIMATION_LENGTHS],
     look: 'Clean 3D: one detailed hero object or machine under soft studio light, a dark ground with fog, labels with leader lines on the parts being explained, a camera that is always moving.',
     palette: ['#0E1116', '#F5F7FA', '#5EEAD4', '#F59E0B', '#A78BFA'],
-    skill: 'reelmakeeasy-animation-3d',
+    skill: 'storytake-animation-3d',
     withAvatar: {
       avatarStyles: ['3d', '2d', 'pixel'],
       description: 'Your avatar hosts it in a 3D world, the one it explains.',
@@ -91,7 +91,7 @@ export const ANIMATION_LOOKS: readonly AnimationLook[] = [
     lengths: [...ANIMATION_LENGTHS],
     look: 'Pixel art like an old video game: a low-resolution 3D scene drawn blocky and dithered, x-ray cutaways, crisp pixel-font captions and labels, a busy screen with at least three things moving.',
     palette: ['#10101A', '#F8F8F8', '#FF004D', '#29ADFF', '#FFEC27', '#00E436'],
-    skill: 'reelmakeeasy-animation-8bit',
+    skill: 'storytake-animation-8bit',
     withAvatar: {
       avatarStyles: ['pixel', '2d', '3d'],
       description: 'Your avatar hosts it in a pixel-art game world.',
@@ -108,7 +108,7 @@ export const ANIMATION_LOOKS: readonly AnimationLook[] = [
     lengths: [...ANIMATION_LENGTHS],
     look: "The avatar (a 2D cartoon or a 3D figure drawn from the user's photo) waist up in a simple set, looking into the camera, lip-synced, gesturing on its key words, with pictures popping up beside or above it on the words they show.",
     palette: ['#1B1F2A', '#F5F7FA', '#FFD166', '#4CC9F0', '#FF7A59'],
-    skill: 'reelmakeeasy-animation-avatar',
+    skill: 'storytake-animation-avatar',
   },
 ]
 

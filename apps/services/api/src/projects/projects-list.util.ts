@@ -1,5 +1,5 @@
-import type { Prisma } from '@reelmakeeasy/api-db'
-import { isStoreUri, storedFileUrl } from '@reelmakeeasy/common/storage/stored-files'
+import type { Prisma } from '@storytake/api-db'
+import { isStoreUri, storedFileUrl } from '@storytake/common/storage/stored-files'
 import type {
   ProjectEnv,
   ProjectForBackend,

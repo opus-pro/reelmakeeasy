@@ -1,5 +1,5 @@
-import { PlanDiff, RenderPlan } from '@reelmakeeasy/common/types/render-plan-struct'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { PlanDiff, RenderPlan } from '@storytake/common/types/render-plan-struct'
+import { Logger } from '@storytake/common/utils/logger'
 
 // Only the top layers of the render-plan tree carry structurally meaningful
 // changes (tracks/segs); deeper subtrees are collapsed to a single 'replace'.

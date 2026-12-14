@@ -3,8 +3,8 @@
  *
  * Separated from uip.service.ts to keep that file under the max-lines limit.
  */
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { USER_INACTIVITY_TIMEOUT_MS } from '@reelmakeeasy/common/workflow/uip-v2-deadline-policy'
+import { createSubLogger } from '@storytake/common/logger'
+import { USER_INACTIVITY_TIMEOUT_MS } from '@storytake/common/workflow/uip-v2-deadline-policy'
 
 import type { PrismaService } from '../prisma/prisma.service'
 

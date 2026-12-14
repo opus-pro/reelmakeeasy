@@ -1,5 +1,5 @@
-import { logger } from '@reelmakeeasy/common/logger'
-import { UserInfo } from '@reelmakeeasy/common/types/user'
+import { logger } from '@storytake/common/logger'
+import { UserInfo } from '@storytake/common/types/user'
 import {
   ForbiddenException,
   Injectable,

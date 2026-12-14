@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import type { ChatTransportRequest } from '@reelmakeeasy/llm'
+import type { ChatTransportRequest } from '@storytake/llm'
 
 import { agentCodexHome } from '../codex/codex-home'
 import { CodexRpcClient } from '../codex/codex-rpc'
@@ -102,7 +102,7 @@ describe('llmAppServerSpawnSpec', () => {
     ])
   })
 
-  it("never hands ReelMakeEasy's secrets to Codex, and uses the agent Codex home", () => {
+  it("never hands Storytake's secrets to Codex, and uses the agent Codex home", () => {
     const { env } = llmAppServerSpawnSpec({
       CODEX_HOME: '/users/own/codex',
       DATABASE_URL: 'mongodb://x',
@@ -191,7 +191,7 @@ describe('CodexLlmService', () => {
     // `--ask`: Codex asks the user a question; the LLM client refuses it, so the turn fails.
     const { svc } = makeService(['--ask'], { env: { FAKE_LOG: log } })
     await expect(svc.transport.send(structured('x'), 10_000)).rejects.toThrow(
-      'codex llm turn failed: Not supported by ReelMakeEasy',
+      'codex llm turn failed: Not supported by Storytake',
     )
     expect(readLog(log).filter((e) => e.method === 'turn/start')).toHaveLength(1)
   })

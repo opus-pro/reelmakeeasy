@@ -1,6 +1,6 @@
-// Re-exported from @reelmakeeasy/uip-planner-runtime (story-mode-handoff), the single
+// Re-exported from @storytake/uip-planner-runtime (story-mode-handoff), the single
 // implementation shared with the worker fast path.
-export { buildLongTakeGlobalConstraintsJson } from '@reelmakeeasy/uip-planner-runtime'
+export { buildLongTakeGlobalConstraintsJson } from '@storytake/uip-planner-runtime'
 
 /**
  * Serialize the original full style description for the keyframe-prompt

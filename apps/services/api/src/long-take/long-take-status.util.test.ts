@@ -1,6 +1,6 @@
 // The project's folder: null when storage is unavailable.
 let files: Map<string, unknown> | null = null
-jest.mock('@reelmakeeasy/common/agent-v2/storage/storage', () => ({
+jest.mock('@storytake/common/agent-v2/storage/storage', () => ({
   createStorage: async () => {
     if (!files) throw new Error('no storage in unit tests')
     const folder = files
@@ -19,7 +19,7 @@ jest.mock('@reelmakeeasy/common/agent-v2/storage/storage', () => ({
     }
   },
 }))
-jest.mock('@reelmakeeasy/common/long-take/queue-admission', () => ({
+jest.mock('@storytake/common/long-take/queue-admission', () => ({
   getLongTakeAdmissionPayload: async () => null,
 }))
 jest.mock('./long-take-workflow.util', () => ({
@@ -28,12 +28,12 @@ jest.mock('./long-take-workflow.util', () => ({
 }))
 // A loop's missing clip sound bed is built in the background: no FFmpeg here.
 const rebuildBeatLoopSfxBed = jest.fn(async () => undefined)
-jest.mock('@reelmakeeasy/common/long-take/beat-loop-sfx-bed', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/long-take/beat-loop-sfx-bed'),
+jest.mock('@storytake/common/long-take/beat-loop-sfx-bed', () => ({
+  ...jest.requireActual('@storytake/common/long-take/beat-loop-sfx-bed'),
   rebuildBeatLoopSfxBed: () => rebuildBeatLoopSfxBed(),
 }))
 
-import { getLongTakeStatusKey } from '@reelmakeeasy/common/long-take'
+import { getLongTakeStatusKey } from '@storytake/common/long-take'
 
 import { loopSfxBedRebuilds } from './long-take-loop-sfx-bed.util'
 import { buildLongTakeStatus, type StatusDeps } from './long-take-status.util'
@@ -46,7 +46,7 @@ function makeDeps(project: Record<string, unknown>) {
       canVisitProject: async () => true,
       getProject: async () => ({
         isLongTake: true,
-        resultVideo: 'https://cdn.reelmakeeasy.local/p1/final_video.mp4',
+        resultVideo: 'https://cdn.storytake.local/p1/final_video.mp4',
         stage: 'FINISHED',
         ...project,
       }),

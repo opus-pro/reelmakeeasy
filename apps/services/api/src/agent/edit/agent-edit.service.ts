@@ -1,17 +1,17 @@
 import fs from 'node:fs'
 
-import { Logger } from '@reelmakeeasy/common/logger'
-import { BGM_DEFAULT_VOLUME } from '@reelmakeeasy/common/long-take/bgm-volume'
+import { Logger } from '@storytake/common/logger'
+import { BGM_DEFAULT_VOLUME } from '@storytake/common/long-take/bgm-volume'
 import {
   findMusicTrack,
   type MusicCatalog,
   musicRequestFromText,
   type MusicTrackRef,
-} from '@reelmakeeasy/common/long-take/music-craft'
-import { sanitizeGenerationResolution } from '@reelmakeeasy/common/model-config/story-mode-generation-resolution-config.zod'
-import type { UserInfo } from '@reelmakeeasy/common/types/user'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { videoModelCapabilities } from '@reelmakeeasy/common/video-models/registry'
+} from '@storytake/common/long-take/music-craft'
+import { sanitizeGenerationResolution } from '@storytake/common/model-config/story-mode-generation-resolution-config.zod'
+import type { UserInfo } from '@storytake/common/types/user'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { videoModelCapabilities } from '@storytake/common/video-models/registry'
 
 import type { BeatLoopClipChanges } from '../../long-take/beat-loop.service'
 import type { LongTakeService } from '../../long-take/long-take.service'
@@ -176,7 +176,7 @@ export class AgentEditService {
 
   constructor(private readonly deps: EditDeps) {}
 
-  /** A ReelMakeEasy tool the chat's agent called. */
+  /** A Storytake tool the chat's agent called. */
   async callTool(sessionId: string, tool: string, args: unknown): Promise<ToolCallResult> {
     if (tool === 'generate_image') {
       const sessionDir = this.deps.sessions.sessionDir(sessionId)
@@ -637,7 +637,7 @@ export class AgentEditService {
     const busy = this.busyText(projectId)
     if (busy) {
       this.tell(sessionId, {
-        note: `ReelMakeEasy note, not shown to the user: the user clicked "${USE_PICTURE_LABEL}" for the new picture as keyframe ${plan.shotId}, but another change was still running on the video, so nothing was made or spent. Tell the user in one plain sentence; once that change is done, call use_image_as_keyframe again (a new card asks first).`,
+        note: `Storytake note, not shown to the user: the user clicked "${USE_PICTURE_LABEL}" for the new picture as keyframe ${plan.shotId}, but another change was still running on the video, so nothing was made or spent. Tell the user in one plain sentence; once that change is done, call use_image_as_keyframe again (a new card asks first).`,
         notice: `Couldn't put the new picture in yet: ${busy}`,
       })
       return

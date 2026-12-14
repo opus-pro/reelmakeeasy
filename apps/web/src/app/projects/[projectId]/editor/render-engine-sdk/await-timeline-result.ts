@@ -1,4 +1,4 @@
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { ensureError } from '@storytake/common/utils/error-handler'
 
 // Shared one-shot bridge for the handle-based timeline extractors
 // (extractCurrentImageByTimeline / extractCoverImageByTimeline / fetchCurrentLayoutInfo).

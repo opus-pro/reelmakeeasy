@@ -1,5 +1,5 @@
-import { SourcePreference } from '@reelmakeeasy/api-db'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+import { SourcePreference } from '@storytake/api-db'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import { Injectable } from '@nestjs/common'
 
 import { PrismaService } from '../prisma/prisma.service'

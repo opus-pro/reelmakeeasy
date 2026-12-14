@@ -1,6 +1,6 @@
 'use client'
 
-import { API_ORIGIN, FILE_ORIGIN } from '@reelmakeeasy/common/constant/domain'
+import { API_ORIGIN, FILE_ORIGIN } from '@storytake/common/constant/domain'
 import { atom } from 'jotai'
 
 // Set NEXT_PUBLIC_API_ORIGIN to target an API other than the local one.

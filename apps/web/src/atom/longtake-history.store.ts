@@ -1,5 +1,5 @@
-import { buildLongTakeEditorRevision } from '@reelmakeeasy/common/long-take/editor-state'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { buildLongTakeEditorRevision } from '@storytake/common/long-take/editor-state'
+import { Logger } from '@storytake/common/utils/logger'
 import type { CaptionStyleSettings } from '@shared/types/api/caption-style'
 import type {
   LongTakeEditorState,

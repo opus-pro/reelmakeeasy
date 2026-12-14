@@ -3,13 +3,13 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import type { BeatLoopClipQa, BeatLoopClipQaInput } from '@reelmakeeasy/common/long-take/beat-loop-qa'
+import type { BeatLoopClipQa, BeatLoopClipQaInput } from '@storytake/common/long-take/beat-loop-qa'
 import {
   currentGenerationProvider,
   resetGenerationProviderForTesting,
   setGenerationProvider,
-} from '@reelmakeeasy/llm/registry'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+} from '@storytake/llm/registry'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 import type { BeatLoopStoryboard } from '@shared/types/api/agent'
 
 // The clip activity with the transition step and the meters faked: what it asks for, where it
@@ -46,8 +46,8 @@ jest.mock('../long-take/transitions', () => ({
   generateLongTakeTransitionVideo: (params: TransitionCall) => transition(params),
 }))
 const measure = jest.fn()
-jest.mock('@reelmakeeasy/common/long-take/beat-loop-qa', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/long-take/beat-loop-qa'),
+jest.mock('@storytake/common/long-take/beat-loop-qa', () => ({
+  ...jest.requireActual('@storytake/common/long-take/beat-loop-qa'),
   measureBeatLoopClip: (input: BeatLoopClipQaInput) => measure(input),
 }))
 jest.mock('./text-check', () => ({

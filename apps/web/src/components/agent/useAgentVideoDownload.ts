@@ -1,6 +1,6 @@
 'use client'
 
-import { buildLongTakeEditorRevision } from '@reelmakeeasy/common/long-take/editor-state'
+import { buildLongTakeEditorRevision } from '@storytake/common/long-take/editor-state'
 import type { LongTakeEditorStateResponse } from '@shared/types/api/long-take'
 import type { DebugSettings } from '@shared/types/project/debug-settings'
 import { toast } from '@shared/ui'

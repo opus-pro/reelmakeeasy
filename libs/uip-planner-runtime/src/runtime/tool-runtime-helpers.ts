@@ -1,4 +1,4 @@
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 
 import { resolveFixedSegmentEditsFromWorkingScript } from '../tool-internals/generate-visual-script-full-scope-story-runtime'
 import { extractUserUploadBrandAssetIds } from '../tool-internals/visual-script-asset-ids'

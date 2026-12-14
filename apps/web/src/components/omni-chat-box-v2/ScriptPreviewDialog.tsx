@@ -1,6 +1,6 @@
 'use client'
 
-import { AspectRatio } from '@reelmakeeasy/common/media/types'
+import { AspectRatio } from '@storytake/common/media/types'
 import { cn, Dialog, Textarea } from '@shared/ui'
 import { useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'

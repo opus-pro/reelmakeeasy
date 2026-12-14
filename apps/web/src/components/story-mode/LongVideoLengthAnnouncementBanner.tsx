@@ -1,4 +1,4 @@
-import { EXPANDED_STORY_MODE_DISPLAY_MINUTES } from '@reelmakeeasy/common/utils/story-mode-audio-limits'
+import { EXPANDED_STORY_MODE_DISPLAY_MINUTES } from '@storytake/common/utils/story-mode-audio-limits'
 import { cn } from '@shared/ui'
 import type { ReactNode } from 'react'
 

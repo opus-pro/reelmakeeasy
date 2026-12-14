@@ -20,15 +20,15 @@
  * separately through the workflow signal payload).
  */
 
-import type { Content } from '@reelmakeeasy/common/llm/clients/client'
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import type { Content } from '@storytake/common/llm/clients/client'
+import { completion } from '@storytake/common/llm/completion'
+import { createSubLogger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   type BrandBank,
   BrandBankSchema,
   PLANNER_TOOL_MODELS_LIGHT,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 import { withActivityHeartbeat, withLongTakeContext } from '../long-take/common'
 

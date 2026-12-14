@@ -10,19 +10,19 @@
  *
  * This is workflow code, kept light. It imports the activity proxy FACTORY
  * (which only type-imports the activity barrel) and the channel definitions; it
- * never value-imports `@reelmakeeasy/uip-planner-runtime`.
+ * never value-imports `@storytake/uip-planner-runtime`.
  *
  * `Date.now()` measures duration; ids are passed in by the parent (which mints
  * them with `uuid4`).
  */
 
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-context'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-context'
 import {
   CancellationScope,
   getExternalWorkflowHandle,
   isCancellation,
   setHandler,
-} from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/workflow-engine/workflow'
 
 import type { ToolActivityResult } from '../../activities/uip-v2/tools/types'
 import { createToolActivitiesProxy } from '../uip-v2/activity-proxies'

@@ -1,5 +1,5 @@
-import { ProviderError } from '@reelmakeeasy/common/utils/provider-error'
-import { ActivityFailure, ApplicationFailure } from '@reelmakeeasy/workflow-engine/workflow'
+import { ProviderError } from '@storytake/common/utils/provider-error'
+import { ActivityFailure, ApplicationFailure } from '@storytake/workflow-engine/workflow'
 
 import { classifyWorkflowErrorDetail, LLM_NOT_SET_UP_DETAIL } from './workflow-error-helpers'
 

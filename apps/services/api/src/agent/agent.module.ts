@@ -1,10 +1,10 @@
-import { Logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { Logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   setChatEndpointPreference,
   setChatTransportResolver,
   setCurrentLlmProvider,
-} from '@reelmakeeasy/llm'
+} from '@storytake/llm'
 import { Module, type OnModuleDestroy, type OnModuleInit } from '@nestjs/common'
 import { ModuleRef } from '@nestjs/core'
 import type { LlmProvider } from '@shared/types/api/setup'
@@ -104,7 +104,7 @@ import { ChatModelService } from './chat-model.service'
             choiceFor: (harness, chat) => chatModels.choiceFor(harness, chat),
             motionChoiceFor: (harness, chat) => chatModels.motionChoiceFor(harness, chat),
           },
-          // Codex's ReelMakeEasy tools, answered by the edit service, a Motion Reel's by the
+          // Codex's Storytake tools, answered by the edit service, a Motion Reel's by the
           // Motion Reel service, a Claude Animation's by the animation service (all resolved
           // lazily, like the flow); the Ranking Builder's by its own tools.
           onToolCall: (id, tool, args) =>

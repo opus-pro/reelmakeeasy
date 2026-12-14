@@ -8,21 +8,21 @@
  * SESSION_CONTROL).
  *
  * Value imports are local pure modules, the tool-runner workflow, the
- * local-activity proxies, and `@reelmakeeasy/workflow-engine/workflow`.
+ * local-activity proxies, and `@storytake/workflow-engine/workflow`.
  * `PlannerOutput` / `PatchOp` come in via `import type` ONLY.
  *
  * Local-activity safety: applyPatchActivity / sessionControlActivity are LOCAL
  * activities and are awaited sequentially -- never inside Promise.all.
  */
 
-import { MODE_CONFIRMED_FOLLOWUP_MESSAGE } from '@reelmakeeasy/common/uip-runtime-messages'
-import type { PatchOp, PlannerOutput } from '@reelmakeeasy/uip-planner-runtime'
+import { MODE_CONFIRMED_FOLLOWUP_MESSAGE } from '@storytake/common/uip-runtime-messages'
+import type { PatchOp, PlannerOutput } from '@storytake/uip-planner-runtime'
 import {
   ParentClosePolicy,
   startChild,
   uuid4,
   workflowInfo,
-} from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/workflow-engine/workflow'
 
 // AnchorVsBatchInput is a type-only import: the activity module never enters
 // workflow code, only the shape is needed for startChild args.

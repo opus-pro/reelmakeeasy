@@ -15,7 +15,7 @@
 // Both fail loudly rather than degrade: a silent no-op here bills a full
 // generation and delivers the old style back to the user.
 
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 
 import type {
   ApplyLongTakeRestyleKeyframePromptsActivityParams,

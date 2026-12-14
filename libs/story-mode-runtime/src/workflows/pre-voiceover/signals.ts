@@ -7,10 +7,10 @@
 // defines its own matching handlers) still receives them -- the engine routes
 // signals by name, not by type identity.
 //
-// Workflow module, kept light: only `@reelmakeeasy/workflow-engine/workflow` is
-// value-imported (defineSignal); no `@reelmakeeasy/uip-planner-runtime` value import.
+// Workflow module, kept light: only `@storytake/workflow-engine/workflow` is
+// value-imported (defineSignal); no `@storytake/uip-planner-runtime` value import.
 
-import { defineSignal } from '@reelmakeeasy/workflow-engine/workflow'
+import { defineSignal } from '@storytake/workflow-engine/workflow'
 
 /**
  * Payload sent by the pre-voiceover child workflow (stage 1 -> stage 2

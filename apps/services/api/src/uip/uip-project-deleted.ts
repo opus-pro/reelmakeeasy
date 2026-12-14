@@ -11,7 +11,7 @@
  * workflow's cancel fast-path; it was simply
  * never wired to the delete event.
  */
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 
 import type { PrismaService } from '../prisma/prisma.service'
 

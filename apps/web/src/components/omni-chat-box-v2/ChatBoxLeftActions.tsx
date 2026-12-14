@@ -1,6 +1,6 @@
 'use client'
 
-import { AspectRatio } from '@reelmakeeasy/common/media/types'
+import { AspectRatio } from '@storytake/common/media/types'
 import { cn } from '@shared/ui'
 import { useInterval } from 'ahooks'
 import { useAtom } from 'jotai'

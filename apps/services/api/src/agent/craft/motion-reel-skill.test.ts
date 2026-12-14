@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { SFX_NAMES } from '@reelmakeeasy/common/motion-reel/sfx'
+import { SFX_NAMES } from '@storytake/common/motion-reel/sfx'
 
 import {
   MOTION_MUSIC_TOOL,
@@ -16,7 +16,7 @@ import { MUSIC_COMPOSER_SKILL_NAME } from './music-composer-skill'
 
 const CHECKED_IN = path.resolve(
   __dirname,
-  '../../../../../../skills/reelmakeeasy-motion-reel/SKILL.md',
+  '../../../../../../skills/storytake-motion-reel/SKILL.md',
 )
 
 describe('renderMotionReelSkill', () => {
@@ -196,7 +196,7 @@ describe('renderMotionReelSkill', () => {
 describe('the template and the other docs the agent reads', () => {
   const ROOT = path.resolve(__dirname, '../../../../../..')
   const TEMPLATE = path.join(ROOT, 'presets', 'motion-reel', 'template', 'src')
-  const COMPOSER = path.join(ROOT, 'skills', 'reelmakeeasy-music-composer')
+  const COMPOSER = path.join(ROOT, 'skills', 'storytake-music-composer')
   const files = [
     ...fs
       .readdirSync(TEMPLATE)

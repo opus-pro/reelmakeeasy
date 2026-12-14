@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Vendored into ReelMakeEasy from the claude-motion-reel skill's composer; what changed here is in README.md.
+// Vendored into Storytake from the claude-motion-reel skill's composer; what changed here is in README.md.
 // Original score + cue sound design for THIS reel, composed from ./music.mjs (data written per reel) against
 // build/cues.json (optional: written by hand from the reel's plan). No presets, no defaults that make music: without a music.mjs it refuses.
 // Instruments, grids, harmony and effects live in tools/audio/*.mjs. Everything is deterministic (seeded).
@@ -51,7 +51,7 @@ USAGE (run from the reel folder)
   --section <name> [--bars N]   from the start of that music section (its whole length, or N bars)
   --bars N              bars 1..N from the top        --window a-b    seconds a to b
   A sketch: node tools/score.mjs --no-cues --around <section> --out audio/sketch.wav (the hit of one section, in context)
-  A slice writes audio/sketch.wav unless --out names another file; never audio/score.wav (ReelMakeEasy takes that file
+  A slice writes audio/sketch.wav unless --out names another file; never audio/score.wav (Storytake takes that file
   as the whole score build/music.json describes).
   (planned sections contribute the cues written on them in reel.config.mjs, so the gap and the hit are in the sketch).
   Iteration 3: the old default of 8 bars was the whole reel at 64-80 BPM.
@@ -338,11 +338,11 @@ const cut = (x, w) => x.slice(Math.round(w[0] * SR), Math.round(w[1] * SR));
 if (win) { L = cut(L, win); R = cut(R, win); }
 
 const tag = AUDITION ? `audition-${SOLO.length ? 'solo-' + SOLO.join('+') : ''}${SOLO.length && MUTE.length ? '-' : ''}${MUTE.length ? 'mute-' + MUTE.join('+') : ''}`.replace(/[^\w+.-]+/g, '_') : null;
-// ReelMakeEasy: a slice (--window, --around, --from-bar, --section, --bars) is a sketch by default and never the score:
-// ReelMakeEasy takes audio/score.wav as the whole score build/music.json describes
+// Storytake: a slice (--window, --around, --from-bar, --section, --bars) is a sketch by default and never the score:
+// Storytake takes audio/score.wav as the whole score build/music.json describes
 const OUT = path.resolve(ROOT, opt('--out', STEM === 'sfx' ? 'audio/sfx.wav' : STEM ? `audio/${STEM}.wav` : AUDITION ? `audio/${tag}.wav` : win ? 'audio/sketch.wav' : 'audio/score.wav'));
 if (win && path.resolve(ROOT, 'audio/score.wav') === OUT)
-  die(`a slice (${winWhy}) never overwrites audio/score.wav, the whole score ReelMakeEasy takes. Leave --out off (audio/sketch.wav) or name another file.`);
+  die(`a slice (${winWhy}) never overwrites audio/score.wav, the whole score Storytake takes. Leave --out off (audio/sketch.wav) or name another file.`);
 if (AUDITION && ['audio/score.wav', 'audio/sketch.wav'].some(p => path.resolve(ROOT, p) === OUT))
   die(`--solo/--mute --out ${rel(OUT)}: an audition never overwrites the score or the sketch (iteration 3 lost a sketch this way). Leave --out off (audio/${tag}.wav) or name another file.`);
 const RAW = OUT.replace(/\.wav$/i, '') + '-raw.wav';
@@ -362,7 +362,7 @@ for (const l of info.log) log('  ' + l);
 for (const w of info.warnings) console.warn('  WARN ' + w);
 if (win) log(`  slice     ${win[0].toFixed(3)}-${win[1].toFixed(3)} s (bar ${(win[0] / info.barSec + 1).toFixed(2)} to ${(win[1] / info.barSec + 1).toFixed(2)})${winWhy ? ': ' + winWhy : ''}`);
 
-if (has('--harmony')) {   // ReelMakeEasy: the harmony and kick checks alone (no master, no other QC, nothing but the raw mix written)
+if (has('--harmony')) {   // Storytake: the harmony and kick checks alone (no master, no other QC, nothing but the raw mix written)
   const h = info.harmony, k = info.kick;
   if (has('--json')) console.log(JSON.stringify({ ...h, kick: k }, null, 1));
   else {
@@ -452,7 +452,7 @@ if (mastered.limiterDb > 6) {
   const quiet = mastered.gainDb > 12 ? `; the target lifts this mix by ${mastered.gainDb} dB, so most of it is quiet (a silence-led arc puts its hits into the limiter by design: a lower --lufs / audio.lufs is the honest fix there)` : '';
   check('peaks', 'WARN', `the limiter took up to ${mastered.limiterDb} dB off the loudest peaks: ${pk.join(', ') || 'peaks spread across the mix'}. Lower that voice's gain, one hit's g in the scene's cues(), or every hit of a kind with cues.<kind>: { type, gain } in music.mjs${sheet ? '' : ' (no cue sheet: these are music voices)'}${quiet}`, { peaks: pk });
 }
-{ // ReelMakeEasy: the harmony check (audio/harmony.mjs). A dissonant score measured clean on every other check.
+{ // Storytake: the harmony check (audio/harmony.mjs). A dissonant score measured clean on every other check.
   const h = info.harmony;
   check('harmony', h.status, h.summary, { counts: h.counts });
   if (h.status === 'FAIL') {
@@ -462,7 +462,7 @@ if (mastered.limiterDb > 6) {
     say('fix every line (the skill\'s Harmony rules, music-direction.md §8), run again (--harmony is quick); qc/score-report.json harmony has the full lists');
   }
 }
-{ // ReelMakeEasy: the kick check (audio/kick.mjs). The owner rejected the elastic kick twice; it passed every other check.
+{ // Storytake: the kick check (audio/kick.mjs). The owner rejected the elastic kick twice; it passed every other check.
   const k = info.kick;
   check('kick', k.status, k.summary, { counts: k.counts });
   for (const r of k.issues) console.warn(`  ${''.padEnd(4)} ${''.padEnd(9)} ${r.kind}: ${r.msg}`);
@@ -566,7 +566,7 @@ const off = win ? win[0] : 0;
 if (!has('--no-mp3')) ff(['-v', 'error', '-y', '-i', OUT, '-c:a', 'libmp3lame', '-b:a', '320k', OUT.replace(/\.wav$/i, '.mp3')]);
 if (!win) fs.writeFileSync(path.join(ROOT, 'build', 'music.json'), JSON.stringify({ bpm: info.bpm, meter: info.meter, beatsPerBar: info.beatsPerBar, stepsPerBar: info.stepsPerBar, duration: DUR,
   key: info.key, scale: info.scale, ending: info.ending, sections: info.sections, chords: info.chords, hits: info.hits,
-  voices: info.voices, motif: info.motif, signals: res.signals }));   // ReelMakeEasy: voices + motif, read by the API as data
+  voices: info.voices, motif: info.motif, signals: res.signals }));   // Storytake: voices + motif, read by the API as data
 if (!has('--no-png')) {
   const png = path.join(ROOT, 'qc', win || OUT !== path.resolve(ROOT, 'audio/score.wav') ? `audio-${path.basename(OUT, '.wav')}.png` : 'audio.png');
   const Wd = 1600, len = W.n / SR, xs = info.sections.map(s => Math.round((s.at - off) / len * Wd)).filter(x => x > 0 && x < Wd);
@@ -598,7 +598,7 @@ if (has('--mux') && !win) {
   const exp = path.join(ROOT, 'exports');
   const silent = [path.join(exp, 'silent.mp4'), ...(fs.existsSync(exp) ? fs.readdirSync(exp).filter(f => /^draft-.+\.mp4$/i.test(f) || f === 'silent-draft.mp4').map(f => path.join(exp, f)) : [])]
     .filter(p => fs.existsSync(p)).sort((x, y) => fs.statSync(y).mtimeMs - fs.statSync(x).mtimeMs)[0];
-  if (!silent) console.warn('  --mux: no exports/silent.mp4 or exports/draft-*.mp4 yet (ReelMakeEasy renders the reel with its own music: --mux is not needed)');
+  if (!silent) console.warn('  --mux: no exports/silent.mp4 or exports/draft-*.mp4 yet (Storytake renders the reel with its own music: --mux is not needed)');
   else {
     // a range render (render.cjs video a-b) starts at a: cut the score from the same second so picture and sound stay in
     // sync. A draft's start is in its name; qc/render.json (the last render) gives a final range's start.
@@ -677,7 +677,7 @@ function phoneFix(r, info) {
   const v = info.voices?.[g], poly = v && ['pad', 'drone', 'supersaw', 'stab', 'choir', 'organ'].includes(v.inst);
   const trim = r.full >= 50 ? `; it holds ${r.full} % of the full band, so take 2 dB off it too (gain ${+((v?.gain ?? 1) * 0.8).toFixed(2)})` : '';
   if (poly) return `a chord voice: lift its register or high-pass it (fx: [{ type: 'hp', f: 120 }]); harmonics are for single-note lines${trim}`;
-  // ReelMakeEasy: never harmonics on a kick or a gliding voice (the kick check fails it: the elastic kick)
+  // Storytake: never harmonics on a kick or a gliding voice (the kick check fails it: the elastic kick)
   if (v && (v.inst === 'kick' || KICK_NAME.test(g))) return `a kick takes no harmonics layer (the kick check fails it): use the approved kick (click 0.65 and drive 1.3 put its attack above 200 Hz), take 2 dB of gain off it (gain ${+((v.gain ?? 1) * 0.8).toFixed(2)}), and let the bass's harmonics carry the low end on phones`;
   if (v && info.kick?.gliding?.includes(g)) return `its pitch glides, so it takes no harmonics layer (the kick check fails it): take 2 dB of gain off it (gain ${+((v.gain ?? 1) * 0.8).toFixed(2)}) or give the steady bass line the harmonics`;
   // the music-synthesis.md §10 recipe, in the order it was measured: -8 first, then -6, then gain instead of more

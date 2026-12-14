@@ -1,4 +1,4 @@
-// Do NOT import VALUES from @reelmakeeasy/uip-planner-runtime here -- this file is part
+// Do NOT import VALUES from @storytake/uip-planner-runtime here -- this file is part
 // of the v2 workflow code (types-only imports from the planner runtime).
 //
 // Brand-extraction child orchestration for the v2 session workflow: applying
@@ -6,13 +6,13 @@
 // re-fire. Extracted from workflow.ts to keep that file under the
 // max-lines cap.
 
-import type { UipSessionWorkflowParams } from '@reelmakeeasy/uip-planner-runtime'
+import type { UipSessionWorkflowParams } from '@storytake/uip-planner-runtime'
 import {
   ParentClosePolicy,
   startChild,
   uuid4,
   workflowInfo,
-} from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/workflow-engine/workflow'
 
 import type { BrandPatchAction } from '../../activities/uip-v2/brand'
 import type { BrandExtractionInput } from '../brand-extraction/types'

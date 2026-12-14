@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto'
 
-import { makeHistoryDiff } from '@reelmakeeasy/common/inpaint/history'
-import type { InpaintHistoryData, Op } from '@reelmakeeasy/common/inpaint/types'
+import { makeHistoryDiff } from '@storytake/common/inpaint/history'
+import type { InpaintHistoryData, Op } from '@storytake/common/inpaint/types'
 import {
   type LongTakeSnapshot,
   replaySnapshots,
-} from '@reelmakeeasy/common/long-take/editor-history-replay'
-import { buildLongTakeEditorRevision } from '@reelmakeeasy/common/long-take/editor-state'
-import { asStoreUri } from '@reelmakeeasy/common/storage/address'
+} from '@storytake/common/long-take/editor-history-replay'
+import { buildLongTakeEditorRevision } from '@storytake/common/long-take/editor-state'
+import { asStoreUri } from '@storytake/common/storage/address'
 import type {
   LongTakeEditorDraft,
   LongTakeEditorState,

@@ -1,9 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { Logger } from '@reelmakeeasy/common/logger'
-import { dataDir } from '@reelmakeeasy/common/storage/file-store'
-import type { ChatTransport, ChatTransportRequest, ChatTransportResponse } from '@reelmakeeasy/llm'
+import { Logger } from '@storytake/common/logger'
+import { dataDir } from '@storytake/common/storage/file-store'
+import type { ChatTransport, ChatTransportRequest, ChatTransportResponse } from '@storytake/llm'
 import { Injectable, type OnModuleDestroy, Optional } from '@nestjs/common'
 
 import { NO_SHELL_ARGS, scrubCodexEnv } from '../codex/codex-config'
@@ -69,7 +69,7 @@ class CodexLlmTimeoutError extends Error {
 /**
  * The argv and env of the pipeline's app-server. Unlike an agent session it can't ask the
  * user anything (no `default_mode_request_user_input`), streams no reasoning summaries,
- * never searches the web and has no shell tool (its calls only ever need text back). The env is scrubbed of ReelMakeEasy's secrets and points at the
+ * never searches the web and has no shell tool (its calls only ever need text back). The env is scrubbed of Storytake's secrets and points at the
  * agent sessions' isolated Codex home.
  */
 export function llmAppServerSpawnSpec(env: NodeJS.ProcessEnv): {
@@ -374,7 +374,7 @@ export class CodexLlmService implements OnModuleDestroy {
     try {
       await client.request('initialize', {
         capabilities: null,
-        clientInfo: { name: 'reelmakeeasy', title: 'ReelMakeEasy', version: '1' },
+        clientInfo: { name: 'storytake', title: 'Storytake', version: '1' },
       })
       client.notify('initialized')
     } catch (error) {

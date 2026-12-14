@@ -1,15 +1,15 @@
 export {
   STORY_MODE_STANDALONE_TASK_QUEUE,
   STORY_MODE_WORKFLOW_NAME,
-} from '@reelmakeeasy/common/long-take/story-mode-routing-constants'
-import { logger } from '@reelmakeeasy/common/logger'
+} from '@storytake/common/long-take/story-mode-routing-constants'
+import { logger } from '@storytake/common/logger'
 import {
   getStoryModeAdmissionTaskQueue,
   getStoryModeImageApiTaskQueue,
   getStoryModeVideoApiTaskQueue,
   STORY_MODE_STANDALONE_TASK_QUEUE,
-} from '@reelmakeeasy/common/long-take/story-mode-routing-constants'
-import { getEnvKeysAsPositiveInt } from '@reelmakeeasy/common/utils/env.util'
+} from '@storytake/common/long-take/story-mode-routing-constants'
+import { getEnvKeysAsPositiveInt } from '@storytake/common/utils/env.util'
 
 // worker name
 const MAIN_WORKER_NAME = 'story-mode-workflow-worker'

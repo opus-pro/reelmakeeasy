@@ -8,12 +8,12 @@ import { ANIMATION_SKILL_NAMES, renderAnimationSkill } from './animation-skill'
 const LOOKS = ['2d', '3d', '8bit', 'avatar'] as const
 
 const checkedIn = (look: string) =>
-  path.resolve(__dirname, `../../../../../../skills/reelmakeeasy-animation-${look}/SKILL.md`)
+  path.resolve(__dirname, `../../../../../../skills/storytake-animation-${look}/SKILL.md`)
 
 describe('renderAnimationSkill', () => {
   it.each(LOOKS)('the %s skill has one-line frontmatter and names every tool', (look) => {
     const skill = renderAnimationSkill(look)
-    expect(skill.startsWith(`---\nname: reelmakeeasy-animation-${look}\ndescription: `)).toBe(true)
+    expect(skill.startsWith(`---\nname: storytake-animation-${look}\ndescription: `)).toBe(true)
     const description = skill.split('\n')[2] ?? ''
     expect(description.slice('description: '.length)).not.toMatch(/: | #/)
     for (const tool of [

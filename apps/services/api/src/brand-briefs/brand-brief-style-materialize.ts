@@ -1,4 +1,4 @@
-import { storedFileKey } from '@reelmakeeasy/common/storage/stored-files'
+import { storedFileKey } from '@storytake/common/storage/stored-files'
 import { ConflictException } from '@nestjs/common'
 
 import type { PrismaService } from '../prisma/prisma.service'

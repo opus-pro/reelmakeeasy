@@ -1,4 +1,4 @@
-import { getPrismaInstance as getAoPrismaClient } from '@reelmakeeasy/api-db'
+import { getPrismaInstance as getAoPrismaClient } from '@storytake/api-db'
 import type { DatabaseDumpDataService } from '@shared/types/api/domain-services/database-dump-data-service'
 
 import { getDatabaseDumpDataServicePrisma } from './database-dump-data-service-prisma'

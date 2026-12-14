@@ -1,26 +1,26 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 
-import type { CompletionOptions, Content } from '@reelmakeeasy/common/llm'
-import { getDefaultImageModelId } from '@reelmakeeasy/common/llm/image-model-selection'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import type { CompletionOptions, Content } from '@storytake/common/llm'
+import { getDefaultImageModelId } from '@storytake/common/llm/image-model-selection'
+import { Logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   isStoreUri,
   uploadBufferToStore,
   workspaceUri,
-} from '@reelmakeeasy/common/storage/stored-files'
+} from '@storytake/common/storage/stored-files'
 import {
   generateVideo,
   type GenVideoInput,
   type GenVideoOptions,
   type GenVideoOutput,
-} from '@reelmakeeasy/common/veo3/gen-video'
+} from '@storytake/common/veo3/gen-video'
 import {
   getDefaultVideoModelId,
   getVideoModelFallbackChain,
-} from '@reelmakeeasy/common/veo3/video-model-selection'
-import { isKnownModel, legacyTarget } from '@reelmakeeasy/llm/registry'
+} from '@storytake/common/veo3/video-model-selection'
+import { isKnownModel, legacyTarget } from '@storytake/llm/registry'
 import { getGenerationRecordDataService } from '@shared/db-access-layer'
 import type {
   GenerationRecordCreateData,

@@ -15,7 +15,7 @@ export function composerPlaceholder({
   who,
   working,
 }: {
-  /** One of ReelMakeEasy's fixed cards is open in a chat: typing an option answers it, anything
+  /** One of Storytake's fixed cards is open in a chat: typing an option answers it, anything
    *  else is a message to the agent. */
   cardOrMessage: boolean
   /** Questions on an open card only its own Submit can answer (0 when none). */

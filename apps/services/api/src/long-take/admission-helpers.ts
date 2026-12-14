@@ -1,15 +1,15 @@
-import { getLongTakeStatusKey, LONG_TAKE_STATUS_TTL_SECONDS } from '@reelmakeeasy/common/long-take'
+import { getLongTakeStatusKey, LONG_TAKE_STATUS_TTL_SECONDS } from '@storytake/common/long-take'
 import {
   deleteLongTakeAdmissionPayload,
   enqueueLongTakeAdmission,
   type LongTakeAdmissionPayload,
   removeQueuedLongTakeProject,
   STORY_MODE_ADMISSION_TIER,
-} from '@reelmakeeasy/common/long-take/queue-admission'
-import { STORY_MODE_WORKFLOW_NAME } from '@reelmakeeasy/common/long-take/story-mode-routing-constants'
-import { SSEFactory } from '@reelmakeeasy/common/sse/factory'
-import type { UserInfo } from '@reelmakeeasy/common/types/user'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/long-take/queue-admission'
+import { STORY_MODE_WORKFLOW_NAME } from '@storytake/common/long-take/story-mode-routing-constants'
+import { SSEFactory } from '@storytake/common/sse/factory'
+import type { UserInfo } from '@storytake/common/types/user'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import { getIgnoredAdmissionControl } from '@shared/render-services/story-mode/admission.service'
 
 import {

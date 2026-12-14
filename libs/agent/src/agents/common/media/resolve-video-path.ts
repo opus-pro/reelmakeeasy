@@ -2,7 +2,7 @@ import { promises as fsp } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { downloadStoredFile, isStoreUri } from '@reelmakeeasy/common/storage/stored-files'
+import { downloadStoredFile, isStoreUri } from '@storytake/common/storage/stored-files'
 
 export type ResolveVideoPathResult = {
   cleanup: () => Promise<void>
@@ -19,7 +19,7 @@ export async function resolveVideoPath(videoPath: string): Promise<ResolveVideoP
     }
   }
 
-  const tempDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'reelmakeeasy_video_'))
+  const tempDir = await fsp.mkdtemp(path.join(os.tmpdir(), 'storytake_video_'))
   const localPath = path.join(tempDir, path.basename(videoPath))
   let cleanedUp = false
 

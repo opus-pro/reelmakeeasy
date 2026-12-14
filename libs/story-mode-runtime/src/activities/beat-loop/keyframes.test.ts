@@ -6,12 +6,12 @@ import path from 'node:path'
 import {
   KEYFRAME_STYLE_REFERENCE_PREFIX,
   NO_TEXT_LINE,
-} from '@reelmakeeasy/common/long-take/beat-loop-craft'
+} from '@storytake/common/long-take/beat-loop-craft'
 import {
   resetGenerationProviderForTesting,
   resolveRole,
   setGenerationProvider,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 import type { BeatLoopStoryboard } from '@shared/types/api/agent'
 
 // The keyframe activity with the picture model and the text check faked. A JSON file set to

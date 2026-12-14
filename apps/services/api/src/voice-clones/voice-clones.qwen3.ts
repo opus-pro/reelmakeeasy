@@ -5,7 +5,7 @@
  * A voice is its reference speech (24 kHz mono WAV) and the text spoken in it.
  * The local voice server synthesizes from those directly; fal needs a speaker
  * embedding, which is made from the reference audio the first time the voice
- * runs on fal (see @reelmakeeasy/common/tts/qwen3-voice). So creating a voice on a
+ * runs on fal (see @storytake/common/tts/qwen3-voice). So creating a voice on a
  * machine with local voices costs nothing.
  *
  * Like the other providers, creating a voice is two steps: a temporary voice the
@@ -17,23 +17,23 @@
 import { randomUUID } from 'node:crypto'
 import { readFile, rm } from 'node:fs/promises'
 
-import { DEFAULT_ASR_MODEL_ID, speechToText } from '@reelmakeeasy/common/asr/elevenlabs'
-import { logger } from '@reelmakeeasy/common/logger'
+import { DEFAULT_ASR_MODEL_ID, speechToText } from '@storytake/common/asr/elevenlabs'
+import { logger } from '@storytake/common/logger'
 import {
   QWEN3_USER_VOICE_PREFIX,
   qwen3DesignVoiceSample,
   qwen3TextToSpeech,
   toReferenceWav,
-} from '@reelmakeeasy/common/tts/fal-tts'
-import { qwen3ReferenceAudioPath, qwen3VoiceReference } from '@reelmakeeasy/common/tts/qwen3-voice'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/tts/fal-tts'
+import { qwen3ReferenceAudioPath, qwen3VoiceReference } from '@storytake/common/tts/qwen3-voice'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   downloadStoredFile,
   readStoredFile,
   storedFileExists,
   storeUri,
   uploadBufferToStore,
-} from '@reelmakeeasy/common/storage/stored-files'
+} from '@storytake/common/storage/stored-files'
 import { BadRequestException } from '@nestjs/common'
 
 import { uploadVoiceClonePreview } from './voice-clones.utils'
@@ -49,7 +49,7 @@ const MAX_SAMPLE_TEXT_LENGTH = 400
 export const QWEN3_MIN_SAMPLE_SECONDS = 10
 
 /**
- * ReelMakeEasy is English-only for now (caption fonts cover English only), so
+ * Storytake is English-only for now (caption fonts cover English only), so
  * every Qwen3 voice is designed and previewed in English. A sample recorded in
  * another language still clones; the voice then speaks English.
  */

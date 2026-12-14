@@ -1,4 +1,4 @@
-import { resolveModel } from '@reelmakeeasy/llm/registry'
+import { resolveModel } from '@storytake/llm/registry'
 
 /**
  * Resolve the transition video model to persist: the registry key for

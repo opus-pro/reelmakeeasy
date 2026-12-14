@@ -1,8 +1,8 @@
 import { type ChildProcess, spawn } from 'node:child_process'
 import readline from 'node:readline'
 
-import { Logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { Logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 
 import { scrubCodexEnv } from './codex-config'
 
@@ -28,7 +28,7 @@ export const DEFAULT_REQUEST_TIMEOUTS_MS: Readonly<Record<string, number>> = {
 
 export interface CodexSpawnOptions {
   cwd?: string
-  /** Defaults to `process.env` with ReelMakeEasy's secrets removed (`scrubCodexEnv`). */
+  /** Defaults to `process.env` with Storytake's secrets removed (`scrubCodexEnv`). */
   env?: NodeJS.ProcessEnv
   /** Overrides `DEFAULT_REQUEST_TIMEOUTS_MS` per method (tests use short ones). */
   requestTimeoutsMs?: Record<string, number>
@@ -108,7 +108,7 @@ export class CodexRpcClient {
     // child_process's own default) so a caller that mutates process.env right
     // before spawning - as tests do to point the fake app-server at a log file
     // or a set of resumable thread ids - reliably reaches the child. It is
-    // scrubbed so Codex never sees ReelMakeEasy's own keys.
+    // scrubbed so Codex never sees Storytake's own keys.
     const env = opts.env ?? scrubCodexEnv(process.env)
     return new CodexRpcClient(
       spawn(binary, args, { cwd: opts.cwd, env, stdio: ['pipe', 'pipe', 'pipe'] }),
@@ -202,7 +202,7 @@ export class CodexRpcClient {
       )
     }
     if (!answer) {
-      this.write({ error: { code: -32601, message: 'Not supported by ReelMakeEasy' }, id })
+      this.write({ error: { code: -32601, message: 'Not supported by Storytake' }, id })
       return
     }
     answer.then(

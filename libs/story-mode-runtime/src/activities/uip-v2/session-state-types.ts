@@ -1,4 +1,4 @@
-import type { SessionState } from '@reelmakeeasy/uip-planner-runtime'
+import type { SessionState } from '@storytake/uip-planner-runtime'
 
 /**
  * The session state as the fold builds it: the planner-runtime `SessionState`

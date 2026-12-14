@@ -1,4 +1,4 @@
-import { localTtsSupports } from '@reelmakeeasy/common/tts/local-tts'
+import { localTtsSupports } from '@storytake/common/tts/local-tts'
 
 import {
   animationSetupFromTool,
@@ -7,7 +7,7 @@ import {
   voiceReadiness,
 } from './animation-setup'
 
-jest.mock('@reelmakeeasy/common/tts/local-tts', () => ({ localTtsSupports: jest.fn() }))
+jest.mock('@storytake/common/tts/local-tts', () => ({ localTtsSupports: jest.fn() }))
 const supports = localTtsSupports as jest.MockedFunction<typeof localTtsSupports>
 
 const ok = {

@@ -1,7 +1,7 @@
 'use client'
 
-import { splitRecommended } from '@reelmakeeasy/common/codex-agent/agent-storyboard'
-import type { TranscriptEntry } from '@reelmakeeasy/common/codex-agent/agent-transcript'
+import { splitRecommended } from '@storytake/common/codex-agent/agent-storyboard'
+import type { TranscriptEntry } from '@storytake/common/codex-agent/agent-transcript'
 import type { AgentAnswers, AgentOptionSample, AgentQuestion } from '@shared/types/api/agent'
 import { Button, cn, Tooltip } from '@shared/ui'
 import { type FormEvent, type MouseEvent, useEffect, useRef, useState } from 'react'
@@ -379,7 +379,7 @@ export function QuestionCard({
       {expired && (
         <p className="text-xs text-secondary">
           {carryOn
-            ? 'This question expired while ReelMakeEasy was away. Answer it here to carry on where you left off.'
+            ? 'This question expired while Storytake was away. Answer it here to carry on where you left off.'
             : expiredHint}
         </p>
       )}

@@ -1,6 +1,6 @@
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { runSubstep, type SubstepReporter } from '@reelmakeeasy/common/utils/tool-step-timing'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { createSubLogger } from '@storytake/common/logger'
+import { runSubstep, type SubstepReporter } from '@storytake/common/utils/tool-step-timing'
 
 import { createPlannerStorage } from '../persistence'
 import { getRecipeStageByTool } from '../recipe'

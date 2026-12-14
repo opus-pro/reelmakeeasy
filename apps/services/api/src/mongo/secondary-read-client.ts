@@ -1,4 +1,4 @@
-import { getLogger } from '@reelmakeeasy/common/logger'
+import { getLogger } from '@storytake/common/logger'
 import { MongoClient } from 'mongodb'
 
 const logger = getLogger('secondary-read-client')

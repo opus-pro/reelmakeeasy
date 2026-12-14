@@ -11,8 +11,8 @@
 // plan_asset_assignment stages this into pending_asset_assignment_plan and
 // (auto_apply asset_assignment_to_ops) applies it to the spec.
 
-import type { AssetAssignmentPlanArtifact } from '@reelmakeeasy/uip-planner-runtime'
-import { runPlanAssetAssignmentTool } from '@reelmakeeasy/uip-planner-runtime'
+import type { AssetAssignmentPlanArtifact } from '@storytake/uip-planner-runtime'
+import { runPlanAssetAssignmentTool } from '@storytake/uip-planner-runtime'
 
 import { prepareToolRuntime, toToolOutcome } from './runtime'
 import type { ToolActivityInput, ToolActivityResult } from './types'

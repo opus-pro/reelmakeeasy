@@ -1,6 +1,6 @@
-import { Logger } from '@reelmakeeasy/common/logger'
-import { storeUriToUrl } from '@reelmakeeasy/common/storage/address'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { Logger } from '@storytake/common/logger'
+import { storeUriToUrl } from '@storytake/common/storage/address'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import { Injectable } from '@nestjs/common'
 
 import { PrismaService } from '../prisma/prisma.service'

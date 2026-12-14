@@ -7,7 +7,7 @@
  * dependencies with `anchor-generation.ts`.
  */
 
-import type { Content } from '@reelmakeeasy/common/llm'
+import type { Content } from '@storytake/common/llm'
 import sharp from 'sharp'
 
 import type { createPlannerStorage } from '../persistence'

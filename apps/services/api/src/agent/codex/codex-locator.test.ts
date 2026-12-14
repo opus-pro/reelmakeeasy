@@ -146,7 +146,7 @@ describe('getCodexStatus caching', () => {
 })
 
 describe('getCodexStatus probe environment', () => {
-  it('probes with the agent Codex home and without ReelMakeEasy secrets, like a session', async () => {
+  it('probes with the agent Codex home and without Storytake secrets, like a session', async () => {
     const envs: NodeJS.ProcessEnv[] = []
     const calls: string[][] = []
     process.env['GEMINI_API_KEY'] = 'test-not-a-key'
@@ -155,7 +155,7 @@ describe('getCodexStatus probe environment', () => {
         { refresh: true },
         {
           find: () => '/x/codex',
-          home: () => '/tmp/reelmakeeasy-agent-home',
+          home: () => '/tmp/storytake-agent-home',
           runner: (binary, env) => {
             envs.push(env)
             return async (args) => {
@@ -174,7 +174,7 @@ describe('getCodexStatus probe environment', () => {
     expect(calls).toContainEqual(['/x/codex', 'login', 'status'])
     expect(envs.length).toBeGreaterThan(0)
     for (const env of envs) {
-      expect(env['CODEX_HOME']).toBe('/tmp/reelmakeeasy-agent-home')
+      expect(env['CODEX_HOME']).toBe('/tmp/storytake-agent-home')
       expect(env['GEMINI_API_KEY']).toBeUndefined()
       expect(env['PATH']).toBe(process.env['PATH'])
     }

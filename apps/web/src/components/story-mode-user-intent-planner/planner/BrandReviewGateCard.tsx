@@ -124,7 +124,7 @@ function BrandReviewGateCardContent({
       return
     }
     setIsConfirming(true)
-    // The saved-brand feature is off in ReelMakeEasy, so the confirm never saves the
+    // The saved-brand feature is off in Storytake, so the confirm never saves the
     // brief to the library.
     const ok = await confirmBrandReview(state, { save: false })
     if (ok) {
@@ -223,7 +223,7 @@ export function BrandReviewGateProcessingNote() {
 }
 
 // Maps the gate to its confirm-card face: saved brief -> plain Continue, else
-// Continue with the brand brief (the saved-brand feature is off in ReelMakeEasy).
+// Continue with the brand brief (the saved-brand feature is off in Storytake).
 function resolveGateView(
   fromSavedBrief: boolean,
   attachedVia: 'auto_detect' | 'explicit',

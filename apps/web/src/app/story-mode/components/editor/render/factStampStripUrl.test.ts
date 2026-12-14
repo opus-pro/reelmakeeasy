@@ -1,7 +1,7 @@
 import {
   type FactStampStripImage,
   factStampStripShadowPixels,
-} from '@reelmakeeasy/common/adapters/caption/fact-stamps'
+} from '@storytake/common/adapters/caption/fact-stamps'
 
 import { clearFactStampStripUrls, factStampStripUrl } from './factStampStripUrl'
 

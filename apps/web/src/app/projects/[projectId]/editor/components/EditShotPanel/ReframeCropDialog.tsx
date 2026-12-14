@@ -1,8 +1,8 @@
 'use client'
 
-import { Position } from '@reelmakeeasy/common/types/video-script'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Position } from '@storytake/common/types/video-script'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { Logger } from '@storytake/common/utils/logger'
 import { Button, cn, toast } from '@shared/ui'
 import Dialog from '@shared/ui/dialog'
 import { useAtomValue } from 'jotai'

@@ -14,7 +14,7 @@ export type MusicEvents = {
 }
 
 /**
- * The reel's clock. ReelMakeEasy writes `public/reel.json` from the setup card and the music's beat
+ * The reel's clock. Storytake writes `public/reel.json` from the setup card and the music's beat
  * grid: size, frame rate, length (whole bars), tempo, and the beats, bar starts, strongest hits and
  * music events, in seconds from the reel's first frame. Time everything with these helpers, in
  * beats and bars, never in hand-picked frames: then every cut, move and sound lands on the music.

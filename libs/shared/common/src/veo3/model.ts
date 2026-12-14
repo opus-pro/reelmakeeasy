@@ -1,8 +1,8 @@
 /**
  * Re-export shim. The model registry and every capability table moved to
  * `../video-models`; this file exists so the ~84 modules importing
- * `@reelmakeeasy/common/veo3/model` need no change. New code should import from
- * `@reelmakeeasy/common/video-models` directly.
+ * `@storytake/common/veo3/model` need no change. New code should import from
+ * `@storytake/common/video-models` directly.
  *
  * The `veo3/` directory name is legacy -- it holds ALL video models, not just
  * Google Veo. Do not add new capability data here.

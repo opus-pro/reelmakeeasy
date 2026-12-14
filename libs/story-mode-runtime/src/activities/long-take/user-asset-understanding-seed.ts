@@ -1,7 +1,7 @@
 import type {
   AssetDescriptionItem,
   AssetDescriptionsArtifact,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 import {
   type LongTakeUserAssetUnderstandingModelOutput,

@@ -1,7 +1,7 @@
 /**
  * Music the agent composes itself (engine "composer"): it writes `reel/music/music.mjs` with the
- * `reelmakeeasy-music-composer` skill and runs the composer (`tools/motion-composer`, copied into
- * `reel/music/tools/`) in its own sandboxed shell. ReelMakeEasy never imports or runs that code:
+ * `storytake-music-composer` skill and runs the composer (`tools/motion-composer`, copied into
+ * `reel/music/tools/`) in its own sandboxed shell. Storytake never imports or runs that code:
  * it reads what the composer wrote (`audio/score.wav`, and `build/music.json` and
  * `qc/score-report.json` parsed as plain JSON) and puts the score under the reel with its exact
  * beat grid and events, so nothing is found by ear.
@@ -9,10 +9,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { type BeatGrid, wholeBars } from '@reelmakeeasy/common/motion-reel/beat-grid'
-import { tidyEvents } from '@reelmakeeasy/common/motion-reel/music-events'
-import { MOTION_REEL_FPS } from '@reelmakeeasy/common/motion-reel/reel-config'
-import { presetsDir } from '@reelmakeeasy/common/storage/presets'
+import { type BeatGrid, wholeBars } from '@storytake/common/motion-reel/beat-grid'
+import { tidyEvents } from '@storytake/common/motion-reel/music-events'
+import { MOTION_REEL_FPS } from '@storytake/common/motion-reel/reel-config'
+import { presetsDir } from '@storytake/common/storage/presets'
 
 /** The composer's folder inside the reel's project: `reel/music/`. */
 export const COMPOSER_DIR = 'music'
@@ -40,7 +40,7 @@ const SNARE_NAME = /snare|clap/i
 /** How far the score WAV's length may be from music.json's (seconds). */
 const LENGTH_TOLERANCE_SEC = 0.05
 
-/** A composed score, read: its exact grid (with events) and how ReelMakeEasy names it. */
+/** A composed score, read: its exact grid (with events) and how Storytake names it. */
 export type ComposerScore = {
   grid: BeatGrid
   /** "F# dorian", or null when the score has no key. */
@@ -82,7 +82,7 @@ export function composerSourceDir(): string {
 }
 
 /**
- * Copies the composer into `reel/music/tools/` (refreshed on every prepare: ReelMakeEasy owns it)
+ * Copies the composer into `reel/music/tools/` (refreshed on every prepare: Storytake owns it)
  * and writes `reel/music/reel.config.mjs` from the setup. The agent sets `bpm` there (its
  * music.mjs reads it), so a bpm already in the file is kept; the rest is rewritten.
  */
@@ -141,7 +141,7 @@ export function renderComposerConfig(o: { bpm: number; lengthSec: number; title:
   const bars = reelBarsAt(o.lengthSec, o.bpm)
   const duration = round3((bars * 240) / o.bpm)
   return [
-    "// Written by ReelMakeEasy from the reel's setup, again on every setup: only your bpm is kept.",
+    "// Written by Storytake from the reel's setup, again on every setup: only your bpm is kept.",
     `// Set bpm to your music.mjs tempo. The reel is round(${o.lengthSec} x bpm / 240) whole bars, and`,
     "// music.mjs's sections must add up to exactly that many (duration below is that length).",
     'export default {',
@@ -234,7 +234,7 @@ export function readComposedMusic(projectDir: string, lengthSec: number): Compos
     return `${where(outside)} is a link to a file outside the reel: delete it and run the composer again (\`cd reel/music && node tools/score.mjs --no-cues\`).`
   const source = mtime('music.mjs')
   if (source === null)
-    return `There is no ${where('music.mjs')}: write it (the reelmakeeasy-music-composer skill), run \`cd reel/music && node tools/score.mjs --no-cues\`, then call motion_music again.`
+    return `There is no ${where('music.mjs')}: write it (the storytake-music-composer skill), run \`cd reel/music && node tools/score.mjs --no-cues\`, then call motion_music again.`
   for (const file of ['audio/score.wav', 'build/music.json', 'qc/score-report.json']) {
     const made = mtime(file)
     if (made === null)

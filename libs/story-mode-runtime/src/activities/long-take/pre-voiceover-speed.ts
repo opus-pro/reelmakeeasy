@@ -21,7 +21,7 @@ import {
   withLongTakeContext,
 } from './common'
 import { createLongTakeStorage } from './storage'
-import { isStoreUri } from '@reelmakeeasy/common/storage/stored-files'
+import { isStoreUri } from '@storytake/common/storage/stored-files'
 
 const execFileAsync = promisify(execFile)
 

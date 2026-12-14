@@ -1,5 +1,5 @@
 /**
- * Loads `reelmakeeasy.models.json`, applies env overrides and caches the result.
+ * Loads `storytake.models.json`, applies env overrides and caches the result.
  * Node only.
  */
 import fs from 'node:fs'
@@ -7,7 +7,7 @@ import path from 'node:path'
 
 // The registry fallback when no file is found at runtime; esbuild inlines it into the API bundle.
 // eslint-disable-next-line @nx/enforce-module-boundaries
-import bundledModels from '../../../../reelmakeeasy.models.json'
+import bundledModels from '../../../../storytake.models.json'
 import { llmConfig } from '../config'
 
 import { currentGenerationProvider } from './generation-provider'
@@ -28,7 +28,7 @@ import {
   ROLES,
 } from './schema'
 
-export const MODELS_FILE_NAME = 'reelmakeeasy.models.json'
+export const MODELS_FILE_NAME = 'storytake.models.json'
 
 export interface LoadedModelRegistry {
   registry: ModelRegistryFile
@@ -37,7 +37,7 @@ export interface LoadedModelRegistry {
 }
 
 export interface LoadModelRegistryOptions {
-  /** Where to start looking for `reelmakeeasy.models.json`. Defaults to `process.cwd()`. */
+  /** Where to start looking for `storytake.models.json`. Defaults to `process.cwd()`. */
   cwd?: string
   env?: NodeJS.ProcessEnv
   logger?: LoaderLogger

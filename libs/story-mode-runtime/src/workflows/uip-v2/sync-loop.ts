@@ -16,13 +16,13 @@
  * only workflow state (no wall-clock); the wall-clock deadline comparison
  * runs once after the timer wakes us.
  *
- * Value imports are local pure modules + `@reelmakeeasy/workflow-engine/workflow`
+ * Value imports are local pure modules + `@storytake/workflow-engine/workflow`
  * (condition / isCancellation) + the local-activity proxy. No
- * `@reelmakeeasy/uip-planner-runtime` value import.
+ * `@storytake/uip-planner-runtime` value import.
  */
 
-import type { UipSessionWorkflowParams } from '@reelmakeeasy/uip-planner-runtime'
-import { condition, isCancellation } from '@reelmakeeasy/workflow-engine/workflow'
+import type { UipSessionWorkflowParams } from '@storytake/uip-planner-runtime'
+import { condition, isCancellation } from '@storytake/workflow-engine/workflow'
 
 import type { ProjectAndPersistInput } from '../../activities/uip-v2/project-and-persist'
 

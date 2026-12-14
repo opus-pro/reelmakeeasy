@@ -1,6 +1,6 @@
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import type { Content } from '@reelmakeeasy/common/llm'
-import type { LongTakeAnchorIndex } from '@reelmakeeasy/common/long-take/types'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import type { Content } from '@storytake/common/llm'
+import type { LongTakeAnchorIndex } from '@storytake/common/long-take/types'
 
 import { formatError, formatLogFields, logger } from './common'
 import {

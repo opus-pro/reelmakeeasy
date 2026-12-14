@@ -1,10 +1,10 @@
-import { STORY_MODE_ADMISSION_TASK_QUEUE } from '@reelmakeeasy/common/long-take/story-mode-routing-constants'
+import { STORY_MODE_ADMISSION_TASK_QUEUE } from '@storytake/common/long-take/story-mode-routing-constants'
 import type {
   AdmissionControlConfig,
   AdmissionControlParams,
   StoryModeAdmissionCycleResult,
-} from '@reelmakeeasy/common/workflow/workflow/story-mode/types'
-import { getGlobalWorkflowId } from '@reelmakeeasy/common/workflow/workflow-id'
+} from '@storytake/common/workflow/workflow/story-mode/types'
+import { getGlobalWorkflowId } from '@storytake/common/workflow/workflow-id'
 import {
   AbstractService,
   DefineActivity,

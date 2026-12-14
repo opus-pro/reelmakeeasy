@@ -1,19 +1,19 @@
-import type { CameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
-import { resolveLongTakeGenerationPromptRoute } from '@reelmakeeasy/common/long-take/prompt-route-generation'
-import { STORY_MODE_ADMISSION_START_SIGNAL } from '@reelmakeeasy/common/long-take/story-mode-routing-constants'
-import type { LongTakeAdmissionTier } from '@reelmakeeasy/common/long-take/types'
-import type { AspectRatio, GenerationResolution } from '@reelmakeeasy/common/media/types'
+import type { CameraStyle } from '@storytake/common/long-take/camera-craft'
+import { resolveLongTakeGenerationPromptRoute } from '@storytake/common/long-take/prompt-route-generation'
+import { STORY_MODE_ADMISSION_START_SIGNAL } from '@storytake/common/long-take/story-mode-routing-constants'
+import type { LongTakeAdmissionTier } from '@storytake/common/long-take/types'
+import type { AspectRatio, GenerationResolution } from '@storytake/common/media/types'
 import {
   type LongVideoAttemptSource,
   resolveClassicLongVideoAttemptSource,
-} from '@reelmakeeasy/common/story-mode/long-video-attribution'
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-tracer'
+} from '@storytake/common/story-mode/long-video-attribution'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-tracer'
 import {
   condition,
   defineSignal,
   setHandler,
   workflowInfo,
-} from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/workflow-engine/workflow'
 import type { LongTakeScriptGeneratorPath } from '@shared/types/api/long-take'
 import { DebugSettings } from '@shared/types/project/debug-settings'
 

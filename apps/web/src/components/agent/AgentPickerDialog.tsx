@@ -10,7 +10,7 @@ import { agentPickerRows, anyHarnessReady } from './agent-harness'
 import { Spinner } from './Spinner'
 import { useStartAgentSession } from './useStartAgentSession'
 
-const LAST_HARNESS_KEY = 'reelmakeeasy.agent.harness'
+const LAST_HARNESS_KEY = 'storytake.agent.harness'
 
 /** The agent picked last time, to highlight it (per browser; empty when storage is blocked). */
 function lastHarness(): AgentHarnessName | null {
@@ -124,7 +124,7 @@ function AgentPickerDialog({
       </div>
       {failed && (
         <p className="text-xs text-secondary">
-          Couldn't check the agents. Make sure ReelMakeEasy is running, then try again.
+          Couldn't check the agents. Make sure Storytake is running, then try again.
         </p>
       )}
       {status && !anyHarnessReady(status) && (

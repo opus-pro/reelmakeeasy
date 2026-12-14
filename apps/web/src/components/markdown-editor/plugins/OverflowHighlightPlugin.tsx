@@ -1,4 +1,4 @@
-import { evaluateAndTrimScript } from '@reelmakeeasy/common/utils/script-limits-core'
+import { evaluateAndTrimScript } from '@storytake/common/utils/script-limits-core'
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext'
 import { $getRoot, TextNode } from 'lexical'
 import { useEffect } from 'react'

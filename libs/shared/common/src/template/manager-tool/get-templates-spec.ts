@@ -130,7 +130,7 @@ export async function setProjectTemplatesSpec(projectId: string) {
   } else {
     // Create a temporary file
     const tempDir = os.tmpdir()
-    const tempFilePath = path.join(tempDir, `reelmakeeasy-templates-${Date.now()}.json`)
+    const tempFilePath = path.join(tempDir, `storytake-templates-${Date.now()}.json`)
 
     try {
       // Write templates to temporary file

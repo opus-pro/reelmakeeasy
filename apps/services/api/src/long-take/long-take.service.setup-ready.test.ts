@@ -3,7 +3,7 @@ import {
   resetGenerationProviderForTesting,
   setGenerationProvider,
   setGenerationUnavailable,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 import { ConflictException } from '@nestjs/common'
 
 import { LongTakeService } from './long-take.service'

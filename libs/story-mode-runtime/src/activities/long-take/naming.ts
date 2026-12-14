@@ -1,6 +1,6 @@
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import { renderPrompt } from '@reelmakeeasy/common/llm/prompt'
-import { Logger } from '@reelmakeeasy/common/logger'
+import { JobContext } from '@storytake/common/job-context'
+import { renderPrompt } from '@storytake/common/llm/prompt'
+import { Logger } from '@storytake/common/logger'
 import { getProjectDataService } from '@shared/db-access-layer'
 import { z } from 'zod'
 

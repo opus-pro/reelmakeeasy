@@ -1,7 +1,7 @@
 'use client'
 
-import { LOCAL_USER_ID } from '@reelmakeeasy/common/auth/local-identity'
-import { SharedLocalStorageValue } from '@reelmakeeasy/common/utils/shared-local-storage-value'
+import { LOCAL_USER_ID } from '@storytake/common/auth/local-identity'
+import { SharedLocalStorageValue } from '@storytake/common/utils/shared-local-storage-value'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { useLegacyAnnouncementPreview } from '@/components/announcements/useLegacyAnnouncementPreview'

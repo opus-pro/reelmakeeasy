@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { DEFAULT_RANKING_STYLE, DEFAULT_RANKING_TITLE, DEFAULT_RANKING_TRANSITION } from '@reelmakeeasy/common/ranking/ranking-project'
+import { DEFAULT_RANKING_STYLE, DEFAULT_RANKING_TITLE, DEFAULT_RANKING_TRANSITION } from '@storytake/common/ranking/ranking-project'
 
 import { RankingPatchError } from './ranking-patch'
 import { RankingTemplateNotFoundError, RankingTemplateService } from './ranking-template.service'

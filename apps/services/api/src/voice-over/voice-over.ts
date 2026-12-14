@@ -1,5 +1,5 @@
-import { defaultVoiceId } from '@reelmakeeasy/common/tts/default-voice'
-import { PRESET_VOICES } from '@reelmakeeasy/common/tts/preset-voices'
+import { defaultVoiceId } from '@storytake/common/tts/default-voice'
+import { PRESET_VOICES } from '@storytake/common/tts/preset-voices'
 import { type VoiceOverOption } from '@shared/types/api/voice-over'
 import { buildPresetVoiceProfile } from '@shared/types/api/voice-profile'
 

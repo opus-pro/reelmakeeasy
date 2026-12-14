@@ -1,4 +1,4 @@
-import type { Events } from '@reelmakeeasy/common/events'
+import type { Events } from '@storytake/common/events'
 
 import type { CreateSSEConnection } from '@/hooks/useApi'
 import type { SSEHandlers } from '@/util/sse'

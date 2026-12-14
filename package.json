@@ -1,26 +1,27 @@
 {
-  "name": "reelmakeeasy",
+  "name": "storytake",
   "version": "0.1.0",
   "private": true,
-  "description": "ReelMakeEasy: make short AI videos on your own computer",
+  "description": "Storytake: make short AI videos on your own computer",
   "repository": {
     "type": "git",
-    "url": "https://github.com/opus-pro/reelmakeeasy.git"
+    "url": "https://github.com/opus-pro/storytake.git"
   },
-  "homepage": "https://github.com/opus-pro/reelmakeeasy#readme",
+  "homepage": "https://github.com/opus-pro/storytake#readme",
   "bugs": {
-    "url": "https://github.com/opus-pro/reelmakeeasy/issues"
+    "url": "https://github.com/opus-pro/storytake/issues"
   },
   "packageManager": "pnpm@11.18.0",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "reelmakeeasy": "node scripts/reelmakeeasy.mjs",
-    "setup": "node scripts/reelmakeeasy.mjs setup",
-    "doctor": "node scripts/reelmakeeasy.mjs doctor",
-    "dev": "node scripts/reelmakeeasy.mjs dev",
-    "start": "node scripts/reelmakeeasy.mjs start"
+    "storytake": "node scripts/storytake.mjs",
+    "reelmakeeasy": "node scripts/storytake.mjs",
+    "setup": "node scripts/storytake.mjs setup",
+    "doctor": "node scripts/storytake.mjs doctor",
+    "dev": "node scripts/storytake.mjs dev",
+    "start": "node scripts/storytake.mjs start"
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "0.3.293",
@@ -137,7 +138,7 @@
     "@nx/react": "22.7.10",
     "@nx/web": "22.7.10",
     "@nx/webpack": "22.7.10",
-    "@reelmakeeasy/workspace": "file:tools/workspace-plugin",
+    "@storytake/workspace": "file:tools/workspace-plugin",
     "@swc-node/register": "1.11.1",
     "@swc/core": "1.15.8",
     "@swc/helpers": "0.5.19",

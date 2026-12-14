@@ -2,16 +2,16 @@
  * UIP Planner Utility Functions (API-local copy)
  *
  * The plan-markdown renderers here (renderPlanMd, computeChangedShotFields) are
- * a copy of @reelmakeeasy/uip-planner-runtime's renderer.ts, kept API-local to avoid
+ * a copy of @storytake/uip-planner-runtime's renderer.ts, kept API-local to avoid
  * importing from a library Nx marks as lazy-loaded. If the originals change,
  * these must be updated to match.
  *
  * The story-mode bridge converters below are re-exported from
- * @reelmakeeasy/uip-planner-runtime (story-mode-handoff), the single implementation
+ * @storytake/uip-planner-runtime (story-mode-handoff), the single implementation
  * shared with the worker fast path.
  */
 
-import { normalizeStyleInstruction } from '@reelmakeeasy/common/uip/normalization'
+import { normalizeStyleInstruction } from '@storytake/common/uip/normalization'
 import type {
   GlobalConstraints,
   Meta,
@@ -19,7 +19,7 @@ import type {
   Shot,
   Spec,
   VisualScript,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 export {
   convertUipAnchorsToStoryModeIndex,
@@ -27,7 +27,7 @@ export {
   extractScriptFromSpec,
   type StoryModeAnchorIndexEntry,
   stripInlineTtsMarkupForDisplay,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 // -- Types --
 

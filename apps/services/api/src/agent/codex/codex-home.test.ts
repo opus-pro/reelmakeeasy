@@ -42,7 +42,7 @@ describe('ensureAgentCodexHome', () => {
     fs.rmSync(userHome, { force: true, recursive: true })
   })
 
-  it('creates home and writes config.toml with the exact ReelMakeEasy content', () => {
+  it('creates home and writes config.toml with the exact Storytake content', () => {
     ensureAgentCodexHome({ home, userHome })
     expect(fs.statSync(home).isDirectory()).toBe(true)
     expect(fs.readFileSync(path.join(home, 'config.toml'), 'utf8')).toBe(AGENT_CODEX_CONFIG)
@@ -134,9 +134,9 @@ describe('ensureAgentCodexHome', () => {
     expect(fs.readFileSync(path.join(home, 'config.toml'), 'utf8')).toBe(AGENT_CODEX_CONFIG)
   })
 
-  it('writes the reelmakeeasy-camera skill on every start', () => {
+  it('writes the storytake-camera skill on every start', () => {
     ensureAgentCodexHome({ home, userHome })
-    const file = path.join(home, 'skills', 'reelmakeeasy-camera', 'SKILL.md')
+    const file = path.join(home, 'skills', 'storytake-camera', 'SKILL.md')
     expect(fs.readFileSync(file, 'utf8')).toBe(renderCameraSkill())
     fs.writeFileSync(file, 'stale')
     ensureAgentCodexHome({ home, userHome })
@@ -154,13 +154,13 @@ describe('ensureAgentCodexHome', () => {
       BEAT_LOOP_SKILL_NAME,
       RANKING_SKILL_NAME,
       MOTION_REEL_SKILL_NAME,
-      'reelmakeeasy-animation-2d',
-      'reelmakeeasy-animation-3d',
-      'reelmakeeasy-animation-8bit',
-      'reelmakeeasy-animation-avatar',
+      'storytake-animation-2d',
+      'storytake-animation-3d',
+      'storytake-animation-8bit',
+      'storytake-animation-avatar',
       MUSIC_COMPOSER_SKILL_NAME,
     ])
-    const animation = path.join(home, 'skills', 'reelmakeeasy-animation-8bit', 'SKILL.md')
+    const animation = path.join(home, 'skills', 'storytake-animation-8bit', 'SKILL.md')
     expect(fs.readFileSync(animation, 'utf8')).toBe(renderAnimationSkill('8bit'))
   })
 
@@ -199,14 +199,15 @@ describe('ensureAgentCodexHome', () => {
     expect(agentSkillNames()).toContain(MUSIC_COMPOSER_SKILL_NAME)
   })
 
-  it('removes retired reelmakeeasy skills and leaves other skills alone', () => {
+  it('removes retired storytake skills, and reelmakeeasy ones from before the rename, and leaves other skills alone', () => {
     const skills = path.join(home, 'skills')
-    for (const dir of ['reelmakeeasy-old', '.system', 'my-skill']) {
+    for (const dir of ['storytake-old', 'reelmakeeasy-camera', '.system', 'my-skill']) {
       fs.mkdirSync(path.join(skills, dir), { recursive: true })
       fs.writeFileSync(path.join(skills, dir, 'SKILL.md'), dir)
     }
     ensureAgentCodexHome({ home, userHome })
-    expect(fs.existsSync(path.join(skills, 'reelmakeeasy-old'))).toBe(false)
+    expect(fs.existsSync(path.join(skills, 'storytake-old'))).toBe(false)
+    expect(fs.existsSync(path.join(skills, 'reelmakeeasy-camera'))).toBe(false)
     expect(fs.readFileSync(path.join(skills, '.system', 'SKILL.md'), 'utf8')).toBe('.system')
     expect(fs.readFileSync(path.join(skills, 'my-skill', 'SKILL.md'), 'utf8')).toBe('my-skill')
   })

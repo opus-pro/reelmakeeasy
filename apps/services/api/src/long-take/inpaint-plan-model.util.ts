@@ -1,6 +1,6 @@
-import { readInpaintState } from '@reelmakeeasy/common/inpaint/state-store'
-import type { EditPlanTaskResult, InpaintGlobalState } from '@reelmakeeasy/common/inpaint/state'
-import type { InpaintModelFamily } from '@reelmakeeasy/common/inpaint/types'
+import { readInpaintState } from '@storytake/common/inpaint/state-store'
+import type { EditPlanTaskResult, InpaintGlobalState } from '@storytake/common/inpaint/state'
+import type { InpaintModelFamily } from '@storytake/common/inpaint/types'
 import { BadRequestException } from '@nestjs/common'
 import type { DebugSettings } from '@shared/types/project/debug-settings'
 

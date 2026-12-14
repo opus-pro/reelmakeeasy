@@ -1,4 +1,4 @@
-import { VIDEO_STARTED_MESSAGE } from '@reelmakeeasy/common/codex-agent/agent-transcript'
+import { VIDEO_STARTED_MESSAGE } from '@storytake/common/codex-agent/agent-transcript'
 import { render, screen } from '@testing-library/react'
 
 import type { ProjectProgress } from './useProjectProgress'
@@ -70,7 +70,7 @@ describe('videoFlaggedLine', () => {
 })
 
 describe('videoStartedLines', () => {
-  it("ties each of ReelMakeEasy's started messages to the video before it, and nothing else", () => {
+  it("ties each of Storytake's started messages to the video before it, and nothing else", () => {
     const lines = videoStartedLines([
       { id: 'ly-1', kind: 'assistant', text: VIDEO_STARTED_MESSAGE },
       { id: 'video-p1', kind: 'video', projectId: 'p1' },

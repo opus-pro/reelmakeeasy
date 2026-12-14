@@ -1,5 +1,5 @@
-import { KvStore } from '@reelmakeeasy/common/kv/store'
-import { logger } from '@reelmakeeasy/common/logger'
+import { KvStore } from '@storytake/common/kv/store'
+import { logger } from '@storytake/common/logger'
 import { Injectable } from '@nestjs/common'
 import { nanoid } from 'nanoid'
 

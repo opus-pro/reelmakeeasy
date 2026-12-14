@@ -2,10 +2,10 @@ import { copyFile } from 'node:fs/promises'
 
 const falSubscribe = jest.fn()
 
-jest.mock('@reelmakeeasy/llm', () => ({
+jest.mock('@storytake/llm', () => ({
   fal: { storage: { upload: jest.fn() }, subscribe: (...args: unknown[]) => falSubscribe(...args) },
 }))
-jest.mock('@reelmakeeasy/llm/registry', () => ({
+jest.mock('@storytake/llm/registry', () => ({
   resolveRole: (role: string) => ({
     endpoint: role === 'tts.kokoro' ? 'fal-ai/kokoro/american-english' : 'fal-ai/qwen-3-tts/1.7b',
     endpoints: {},

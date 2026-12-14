@@ -2,13 +2,13 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { JobContext } from '@reelmakeeasy/common/job-context'
+import { JobContext } from '@storytake/common/job-context'
 import {
   type ChatTransportResolver,
   setChatEndpointPreference,
   setChatTransportResolver,
   setCurrentLlmProvider,
-} from '@reelmakeeasy/llm'
+} from '@storytake/llm'
 import type { LlmProvider } from '@shared/types/api/setup'
 
 import type { SetupSettingsService } from '../setup/setup-settings.service'
@@ -18,7 +18,7 @@ import type { CodexLlmService } from './codex-llm/codex-llm.service'
 import { AgentProjects } from './codex-llm/codex-projects'
 import { AgentModule } from './agent.module'
 
-jest.mock('@reelmakeeasy/llm', () => ({
+jest.mock('@storytake/llm', () => ({
   LlmNotSetUpError: class LlmNotSetUpError extends Error {},
   setChatEndpointPreference: jest.fn(),
   setChatTransportResolver: jest.fn(),

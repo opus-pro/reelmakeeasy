@@ -1,7 +1,7 @@
 import * as path from 'node:path'
 
 import type { LongTakeAnchorAssetTask } from '../../workflows/long-take/types'
-import { isStoreUri } from '@reelmakeeasy/common/storage/stored-files'
+import { isStoreUri } from '@storytake/common/storage/stored-files'
 
 export function getAnchorTaskReferenceImageUris(
   task: LongTakeAnchorAssetTask,

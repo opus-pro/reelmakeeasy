@@ -8,15 +8,15 @@
  * stays light.
  */
 
-import { PHOTO_PASSTHROUGH_IMAGE_MODEL } from '@reelmakeeasy/common/long-take/photo-passthrough-constants'
+import { PHOTO_PASSTHROUGH_IMAGE_MODEL } from '@storytake/common/long-take/photo-passthrough-constants'
 
 /**
  * `LongTakeKeyframeItem.imageModel` tag for a keyframe that IS the raw
  * article photograph composited verbatim (no image-model generation).
  * Mirrors the 'logo-passthrough' convention; the transitions
  * stage keys the no-i2v pan/zoom path off this tag. Lives in
- * @reelmakeeasy/common/long-take/photo-passthrough-constants, a dependency-free
- * module, so the api scope (which may not import @reelmakeeasy/story-mode-runtime)
+ * @storytake/common/long-take/photo-passthrough-constants, a dependency-free
+ * module, so the api scope (which may not import @storytake/story-mode-runtime)
  * can reach it too and this workflow file stays light; re-exported here so
  * this module's existing consumers need no change.
  */

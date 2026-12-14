@@ -10,7 +10,7 @@
  * snapshotted -- it is re-derived in the new run from the carried
  * currentArtifacts (the activity side folds them).
  *
- * Pure: no `@reelmakeeasy/workflow-engine` / `@reelmakeeasy/uip-planner-runtime` import. The caller
+ * Pure: no `@storytake/workflow-engine` / `@storytake/uip-planner-runtime` import. The caller
  * passes the live history length; `continueAsNew` itself is invoked in
  * workflow.ts (which owns the workflow-fn type).
  */

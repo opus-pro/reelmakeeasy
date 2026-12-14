@@ -2,13 +2,13 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { Logger } from '@reelmakeeasy/common/logger'
-import { alignmentReport, analyseBeatGrid } from '@reelmakeeasy/common/motion-reel/beat-grid'
-import { decodeAudioMono } from '@reelmakeeasy/common/motion-reel/decode-audio'
-import type { MotionReelReference } from '@reelmakeeasy/common/motion-reel/reel-config'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { normalizeBrandUrl } from '@reelmakeeasy/common/utils/normalize-brand-url'
-import { validateOutboundUrl } from '@reelmakeeasy/common/utils/outbound-url'
+import { Logger } from '@storytake/common/logger'
+import { alignmentReport, analyseBeatGrid } from '@storytake/common/motion-reel/beat-grid'
+import { decodeAudioMono } from '@storytake/common/motion-reel/decode-audio'
+import type { MotionReelReference } from '@storytake/common/motion-reel/reel-config'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { normalizeBrandUrl } from '@storytake/common/utils/normalize-brand-url'
+import { validateOutboundUrl } from '@storytake/common/utils/outbound-url'
 import { chromium } from 'playwright'
 
 import { motionReelDir, run, runtimeDir } from './motion-runtime'
@@ -261,7 +261,7 @@ function median(values: number[]): number {
  */
 export function browserCopiesDir(): string {
   const cache = process.env['XDG_CACHE_HOME'] || path.join(os.homedir(), '.cache')
-  return path.join(cache, 'reelmakeeasy', 'chrome-headless-shell')
+  return path.join(cache, 'storytake', 'chrome-headless-shell')
 }
 
 /** The headless browser Remotion downloaded into the runtime (the same one that renders):
@@ -318,7 +318,7 @@ function inCopy(base: string, file: string, copies: string): string {
       try {
         fs.renameSync(partial, copy)
       } catch (error) {
-        // Another ReelMakeEasy on this computer made the same copy first.
+        // Another Storytake on this computer made the same copy first.
         fs.rmSync(partial, { force: true, recursive: true })
         if (!fs.existsSync(copy)) throw error
       }

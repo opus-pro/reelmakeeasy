@@ -1,4 +1,4 @@
-import { isStoreKey, isStoreUri, storeKeyOf, storeUri } from '@reelmakeeasy/common/storage/address'
+import { isStoreKey, isStoreUri, storeKeyOf, storeUri } from '@storytake/common/storage/address'
 import { BadRequestException } from '@nestjs/common'
 
 /**

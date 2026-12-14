@@ -1,7 +1,7 @@
 /**
  * The model registry: which model serves each role, and how to call it.
  *
- * Node entry point (it loads `reelmakeeasy.models.json`). Browser code imports
+ * Node entry point (it loads `storytake.models.json`). Browser code imports
  * the pure modules directly: `./schema`, `./resolve`, `./capabilities`.
  */
 import { modelResolver } from './load'

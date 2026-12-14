@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 import {
   copyStoredFile,
   isStoreUri,
@@ -8,8 +8,8 @@ import {
   projectRootKey,
   storeKeyOf,
   storeUri,
-} from '@reelmakeeasy/common/storage/stored-files'
-import type { BrandBank } from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/common/storage/stored-files'
+import type { BrandBank } from '@storytake/uip-planner-runtime'
 
 const logger = createSubLogger('uip-brand-remix-assets')
 

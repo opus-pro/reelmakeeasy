@@ -1,17 +1,17 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { ElevenLabsClient } from '@reelmakeeasy/common/elevenlabs/client'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { ElevenLabsClient } from '@storytake/common/elevenlabs/client'
 import {
   CharacterAlignmentResponseModel,
   SpeechToTextChunkResponseModel,
-} from '@reelmakeeasy/common/elevenlabs/client'
-import { elevenLabsApiKey } from '@reelmakeeasy/common/elevenlabs/key'
-import { completion } from '@reelmakeeasy/common/llm'
-import { logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { countWords } from '@reelmakeeasy/common/utils/text'
+} from '@storytake/common/elevenlabs/client'
+import { elevenLabsApiKey } from '@storytake/common/elevenlabs/key'
+import { completion } from '@storytake/common/llm'
+import { logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { countWords } from '@storytake/common/utils/text'
 import { TranscriptData } from '@shared/types/agent/transcript'
 import ffmpeg from 'fluent-ffmpeg'
 import { z } from 'zod'

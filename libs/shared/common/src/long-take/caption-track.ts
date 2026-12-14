@@ -9,7 +9,7 @@ import type { RenderFinalLogger, RenderFinalStorage } from './render-final.types
 
 // Extracted verbatim from render-final.ts (which sits at the max-lines ceiling)
 // so the render pipeline file stays within budget; re-exported there to keep
-// the @reelmakeeasy/common/long-take/render-final import surface unchanged.
+// the @storytake/common/long-take/render-final import surface unchanged.
 
 export async function buildCaptionTrackIfEnabled(input: {
   enableCaption?: boolean | null

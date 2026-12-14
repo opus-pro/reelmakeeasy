@@ -1,6 +1,6 @@
 'use client'
 
-import type { MusicRequest } from '@reelmakeeasy/common/long-take/music-craft'
+import type { MusicRequest } from '@storytake/common/long-take/music-craft'
 import { cn, toast } from '@shared/ui'
 import { type ChangeEvent, type FormEvent, useEffect, useMemo, useRef, useState } from 'react'
 

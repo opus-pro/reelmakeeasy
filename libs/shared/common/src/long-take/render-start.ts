@@ -4,13 +4,13 @@
 // makes the start idempotent: ids stable across an invocation's retries, and
 // ONE start helper every call site goes through, which re-attaches to a
 // running render and reuses a completed one's result.
-import { Context } from '@reelmakeeasy/workflow-engine/activity'
+import { Context } from '@storytake/workflow-engine/activity'
 import {
   IllegalStateError,
   WorkflowExecutionAlreadyStartedError,
   WorkflowIdConflictPolicy,
   WorkflowIdReusePolicy,
-} from '@reelmakeeasy/workflow-engine/common'
+} from '@storytake/workflow-engine/common'
 import { v4 as uuidV4 } from 'uuid'
 
 import { getLogger } from '../logger'

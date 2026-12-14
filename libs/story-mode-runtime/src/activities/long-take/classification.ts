@@ -1,8 +1,8 @@
 import {
   CONTENT_CLASSIFICATION_MODELS,
   CONTENT_CLASSIFICATION_TEMPERATURE,
-} from '@reelmakeeasy/common/classification/content-classification'
-import { JobContext } from '@reelmakeeasy/common/job-context'
+} from '@storytake/common/classification/content-classification'
+import { JobContext } from '@storytake/common/job-context'
 import { z } from 'zod'
 
 import {

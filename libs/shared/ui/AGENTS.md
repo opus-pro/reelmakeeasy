@@ -2,7 +2,7 @@
 
 ## FROZEN for new components
 
-Do not add a new file under `src/`. The ESLint rule `reelmakeeasy/shared-ui-freeze-new-files`
+Do not add a new file under `src/`. The ESLint rule `storytake/shared-ui-freeze-new-files`
 fails on any file in that tree that was not present at freeze time. New UI primitives
 incubate in `apps/web/src/components/ui/` instead -- see
 [`apps/web/src/components/ui/AGENTS.md`](../../../apps/web/src/components/ui/AGENTS.md)
@@ -18,7 +18,7 @@ in the same PR.
 
 1. **Boundary rule**: UI primitives (Button, Modal, Popover, Tooltip, ...) live in `src/primitives/` and the color/typography tokens in `src/tokens/`. They are our own code plus shadcn/ui-derived primitives (MIT; see NOTICE), built on open-source pieces (Radix, Embla, sonner, lucide-react). Do not import or copy code from internal, non-open-source UI libraries.
 2. **What stays here** (app-specific): the `chat/*` composites, `VoiceList`, `OptionList`/`OptionRow`/`OptionDivider`, `CloseButton`, `Voice*Content`, plus the local keeper `Sheet` and the other `src/` composites.
-3. **Enforcement**: `libs/shared/ui/components/ui/` must not be recreated (ESLint blocks it). New files elsewhere in `src/` are blocked by `reelmakeeasy/shared-ui-freeze-new-files`; `src/primitives/` and `src/tokens/` are exempt.
+3. **Enforcement**: `libs/shared/ui/components/ui/` must not be recreated (ESLint blocks it). New files elsewhere in `src/` are blocked by `storytake/shared-ui-freeze-new-files`; `src/primitives/` and `src/tokens/` are exempt.
 
 ## Composition contract (views, wrappers, adapters)
 

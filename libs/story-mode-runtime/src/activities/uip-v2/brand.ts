@@ -10,16 +10,16 @@
 // brandBankEditPayloadToPatchOp) rather than re-authoring them. Runs on the
 // activity (Node) side, so value imports of the V1 runtime are allowed.
 
-import type { PatchOp, SessionState } from '@reelmakeeasy/uip-planner-runtime'
+import type { PatchOp, SessionState } from '@storytake/uip-planner-runtime'
 import type {
   BrandBriefSubmitSignalPayload,
   ConfirmBrandReviewSignalPayload,
-} from '@reelmakeeasy/uip-planner-runtime'
-import { applyPatch } from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
+import { applyPatch } from '@storytake/uip-planner-runtime'
 // Deep imports (pure helpers, not in the barrel's mocked surface): the URL
 // detection + normalization the v1 runtime auto-start uses, reused verbatim.
-import { normalizeBrandUrl } from '@reelmakeeasy/uip-planner-runtime/patch-apply'
-import { detectBrandAutoStartUrl } from '@reelmakeeasy/uip-planner-runtime/runtime/auto-brand-extraction'
+import { normalizeBrandUrl } from '@storytake/uip-planner-runtime/patch-apply'
+import { detectBrandAutoStartUrl } from '@storytake/uip-planner-runtime/runtime/auto-brand-extraction'
 
 import type { BrandExtractionReadySignalPayload } from '../../workflows/uip-v2/signal-payloads'
 import type { AgentEvent, ArtifactSlot } from '../../workflows/uip-v2/types'

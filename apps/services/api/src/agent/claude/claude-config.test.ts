@@ -19,7 +19,7 @@ describe('scrubClaudeEnv', () => {
     SOME_API_KEY: 'k',
   }
 
-  it("drops ReelMakeEasy's secrets and other keys but keeps Claude's own", () => {
+  it("drops Storytake's secrets and other keys but keeps Claude's own", () => {
     const out = scrubClaudeEnv(env)
     expect(out).toMatchObject({
       ANTHROPIC_API_KEY: 'a',
@@ -44,8 +44,8 @@ describe('scrubClaudeEnv', () => {
       expect(out).not.toHaveProperty(k)
   })
 
-  it('names ReelMakeEasy as the SDK client', () => {
-    expect(scrubClaudeEnv({}).CLAUDE_AGENT_SDK_CLIENT_APP).toBe('reelmakeeasy/1')
+  it('names Storytake as the SDK client', () => {
+    expect(scrubClaudeEnv({}).CLAUDE_AGENT_SDK_CLIENT_APP).toBe('storytake/1')
   })
 })
 

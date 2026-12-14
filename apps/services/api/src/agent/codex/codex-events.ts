@@ -119,7 +119,7 @@ function mapItem(started: boolean, item: Record<string, unknown>): AgentUiEvent 
   }
 }
 
-/** A ReelMakeEasy tool call (make_video, regenerate_clip, render_video): shown with what it does. */
+/** A Storytake tool call (make_video, regenerate_clip, render_video): shown with what it does. */
 function mapDynamicToolCall(started: boolean, item: Record<string, unknown>): AgentUiEvent {
   const status = started
     ? 'started'

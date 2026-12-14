@@ -2,15 +2,15 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { EXPLAINER_COLLAGE_STYLE } from '@reelmakeeasy/common/long-take/beat-loop-craft'
-import type { UserInfo } from '@reelmakeeasy/common/types/user'
-import { GENERATION_NOT_SET_UP_MESSAGE } from '@reelmakeeasy/llm/registry'
+import { EXPLAINER_COLLAGE_STYLE } from '@storytake/common/long-take/beat-loop-craft'
+import type { UserInfo } from '@storytake/common/types/user'
+import { GENERATION_NOT_SET_UP_MESSAGE } from '@storytake/llm/registry'
 import {
   ActivityFailure,
   ApplicationFailure,
   CancelledFailure,
   WorkflowFailedError,
-} from '@reelmakeeasy/workflow-engine/common'
+} from '@storytake/workflow-engine/common'
 import { ConflictException } from '@nestjs/common'
 import type {
   AgentAnswers,
@@ -105,7 +105,7 @@ const STYLE: StoryStyle = {
   thumbnailUrl: 'preset://v001/story-mode/styles/3d-animation.webp',
 }
 const USER = {
-  email: 'you@reelmakeeasy.local',
+  email: 'you@storytake.local',
   orgId: 'local-org',
   sub: 'local-user',
   userId: 'u',
@@ -388,15 +388,15 @@ function makeSessions(replies: (Error | string)[], past: AgentQuestion[] = []) {
     q.resolve(answers)
   }
   const isOpen = (prefix: string) => [...open.keys()].some((id) => id.startsWith(prefix))
-  /** ReelMakeEasy shuts down, as `AgentSessionService.onModuleDestroy` does: every open card
+  /** Storytake shuts down, as `AgentSessionService.onModuleDestroy` does: every open card
    *  expires (its asker hears of the shutdown), and the chat stops, marked interrupted. */
   const shutDown = () => {
     for (const [questionId, q] of open) {
       open.delete(questionId)
-      q.reject(new AgentFlowCancelledError('ReelMakeEasy is shutting down'))
+      q.reject(new AgentFlowCancelledError('Storytake is shutting down'))
       transcript.push({ questionId, type: 'question_expired' })
     }
-    transcript.push({ reason: 'ReelMakeEasy is shutting down', status: 'stopped', type: 'session' })
+    transcript.push({ reason: 'Storytake is shutting down', status: 'stopped', type: 'session' })
     Object.assign(session, { flowActive: false, interrupted: true, status: 'stopped' })
   }
   return { answer, cancelled, events, isOpen, open, session, sessions, shutDown, transcript }
@@ -1084,7 +1084,7 @@ describe('AutonomousService', () => {
   })
 
   it('a step cancelled by shutdown (not by Stop) ends quietly, with no flow_cancelled', async () => {
-    const t = makeService([new AgentFlowCancelledError('ReelMakeEasy is shutting down')])
+    const t = makeService([new AgentFlowCancelledError('Storytake is shutting down')])
     await expect(t.svc.start(S)).resolves.toBeUndefined()
     expect(t.events.map((e) => e.type)).toEqual(['message'])
     expect(t.sessions.endAutonomousFlow).toHaveBeenCalledWith(S)
@@ -1270,7 +1270,7 @@ function openCard(t: ReturnType<typeof makeService>, prefix: string) {
   return { id, questions: card.questions }
 }
 
-/** ReelMakeEasy shuts down with the flow where it is; the cut-off flow ends quietly. */
+/** Storytake shuts down with the flow where it is; the cut-off flow ends quietly. */
 async function shutDown(t: ReturnType<typeof makeService>, run?: Promise<void>) {
   t.shutDown()
   await run
@@ -1339,11 +1339,11 @@ describe('Easy: picking up where it left off after a restart', () => {
   })
 
   it('a step cut off mid-way runs again, from the answers it had: no new idea search', async () => {
-    const t = makeService(replies(new AgentFlowCancelledError('ReelMakeEasy is shutting down')))
+    const t = makeService(replies(new AgentFlowCancelledError('Storytake is shutting down')))
     const run = t.svc.start(S)
     await waitFor(() => t.isOpen('autonomous-idea-'))
     t.answer('autonomous-idea-', COMET)
-    // The brief's turn ends as ReelMakeEasy shuts down.
+    // The brief's turn ends as Storytake shuts down.
     await shutDown(t, run)
     expect(t.session.autonomous).toBeUndefined()
 
@@ -1530,7 +1530,7 @@ describe('Easy: picking up where it left off after a restart', () => {
   it('style picked, the video start cut off: picking up starts it at once, and says so', async () => {
     const t = makeService(replies())
     await toStyleRequest(t, COMET)
-    // ReelMakeEasy stops while the start makes the project: nothing has started yet.
+    // Storytake stops while the start makes the project: nothing has started yet.
     t.projects.createProject.mockImplementationOnce(() => new Promise<never>(() => undefined))
     await t.svc.chooseStyle(S, STYLE.id)
     await waitFor(() => t.projects.createProject.mock.calls.length === 1)
@@ -1551,7 +1551,7 @@ describe('Easy: picking up where it left off after a restart', () => {
     const run = t.svc.start(S)
     await waitFor(() => t.isOpen('autonomous-idea-'))
     await shutDown(t, run)
-    // Saved by a ReelMakeEasy from before the ideas were kept.
+    // Saved by a Storytake from before the ideas were kept.
     delete t.session.easyProgress
 
     const { run: resumed } = pickUp(t)
@@ -1723,7 +1723,7 @@ describe('Autonomous mode over the real session service', () => {
     })
     expect(turns()).toBe(3)
 
-    // The next start of ReelMakeEasy, on the same data.
+    // The next start of Storytake, on the same data.
     const next = wire({ FAKE_LOG: log }, undefined, first.root)
     expect(next.sessions.getSession(id).interrupted).toBe(true)
     // The chat's view: its card is asked again, so the button says only "Pick up where you left off".
@@ -1782,7 +1782,7 @@ describe('Autonomous mode over the real session service', () => {
     await answer('autonomous-length-4', { length: [STORY_LENGTH] })
     await answer('autonomous-music-5', { music: [AUTO_MUSIC] })
     await waitFor(() => events.some((e) => e.type === 'style_request'), 5000)
-    // ReelMakeEasy stops while the start makes the project: nothing has started yet.
+    // Storytake stops while the start makes the project: nothing has started yet.
     first.projects.createProject.mockImplementationOnce(() => new Promise<never>(() => undefined))
     await first.flow.chooseStyle(id, STYLE.id)
     await waitFor(() => first.projects.createProject.mock.calls.length === 1)
@@ -1824,7 +1824,7 @@ describe('Autonomous mode over the real session service', () => {
 
     await sessions.chooseMode(id, 'autonomous')
     await waitFor(() => events.some((e) => e.type === 'question'), 5000)
-    // No raw JSON in the chat: the only messages are ReelMakeEasy's.
+    // No raw JSON in the chat: the only messages are Storytake's.
     expect(
       events.filter((e) => e.type === 'message').map((e) => (e as { itemId: string }).itemId),
     ).toEqual([expect.stringMatching(/^ly-/)])
@@ -3007,7 +3007,7 @@ describe('Easy: the "Beat loop" camera option', () => {
       .flatMap((e) => (e.type === 'message' || e.type === 'notice' ? [e.text] : []))
       .join('\n')
     expect(shown).toContain('· 24s')
-    expect(shown).not.toMatch(/SKILL|\.md\b|make_beat_loop|JSON|\.reelmakeeasy/)
+    expect(shown).not.toMatch(/SKILL|\.md\b|make_beat_loop|JSON|\.storytake/)
   })
 
   it('sends a storyboard issue, or a line too long for its clip, back to the writer before any card', async () => {
@@ -3297,7 +3297,7 @@ describe('Easy: the "Beat loop" camera option', () => {
       expect(openCard(t, LOOP_CARD).questions[0].question).toBe(
         'Make this 24-second loop? About $1.20',
       )
-      // ReelMakeEasy stops while the start makes the project: the loop has not started.
+      // Storytake stops while the start makes the project: the loop has not started.
       t.projects.createProject.mockImplementationOnce(() => new Promise<never>(() => undefined))
       t.answer(LOOP_CARD, 'Make it')
       await waitFor(() => t.projects.createProject.mock.calls.length === 1)
@@ -3340,7 +3340,7 @@ describe('Easy: the "Beat loop" camera option', () => {
     describe('an older chat, whose camera card called the loop "Beat loop (1-2-3-4)"', () => {
       const OLD_LOOP_OPTION = 'Beat loop (1-2-3-4)'
 
-      /** The chat as ReelMakeEasy saved it before the option was renamed: its camera card offered,
+      /** The chat as Storytake saved it before the option was renamed: its camera card offered,
        *  and was answered with, the old label. */
       function withOldLabel(t: ReturnType<typeof makeService>) {
         const camera = (id: string) => id.startsWith('autonomous-camera-')
@@ -3458,7 +3458,7 @@ describe('Easy: the "Beat loop" camera option', () => {
     })
 
     describe('a loop written before its voice was kept', () => {
-      /** The loop as a ReelMakeEasy from before the voice was kept with it saved it. */
+      /** The loop as a Storytake from before the voice was kept with it saved it. */
       const withoutVoice = (loop: AgentSession['autonomous']) => {
         if (!loop) throw new Error('no loop yet')
         const { voice: _voice, ...older } = loop

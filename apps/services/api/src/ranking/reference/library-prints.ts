@@ -1,5 +1,5 @@
-import { decodeAudioMono, SOUND_ANALYSIS_RATE } from '@reelmakeeasy/common/audio/decode-audio'
-import { type LibraryPrint, printOfSound, spectrogram } from '@reelmakeeasy/common/audio/sound-analysis'
+import { decodeAudioMono, SOUND_ANALYSIS_RATE } from '@storytake/common/audio/decode-audio'
+import { type LibraryPrint, printOfSound, spectrogram } from '@storytake/common/audio/sound-analysis'
 
 import type { SoundLibraryService } from '../../sound-library/sound-library.service'
 

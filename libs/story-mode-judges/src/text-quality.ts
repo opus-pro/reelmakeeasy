@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 
-import { completion, type Content } from '@reelmakeeasy/common/llm'
+import { completion, type Content } from '@storytake/common/llm'
 import { z } from 'zod'
 
 const execFileAsync = promisify(execFile)

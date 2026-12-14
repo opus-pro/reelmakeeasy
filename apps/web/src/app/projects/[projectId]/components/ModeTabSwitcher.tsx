@@ -26,13 +26,13 @@ export const ModeTabSwitcher = () => {
       setShowTutorial(false)
       return
     }
-    setShowTutorial(localStorage.getItem('reelmakeeasy:editor-mode-tutorial') === null)
+    setShowTutorial(localStorage.getItem('storytake:editor-mode-tutorial') === null)
   }, [forced, suppressed])
 
   const handleCloseTutorial = useRefCallback(() => {
     setShowTutorial(false)
     if (!forced) {
-      localStorage.setItem('reelmakeeasy:editor-mode-tutorial', 'true')
+      localStorage.setItem('storytake:editor-mode-tutorial', 'true')
     }
   })
 

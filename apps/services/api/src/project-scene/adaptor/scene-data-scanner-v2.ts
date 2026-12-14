@@ -1,7 +1,7 @@
 import { MotionDesignerMessages, Storyboard } from '@agent-lib/agents/storyboard/types'
-import { OUTPUT_PATHS, STORYBOARD_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { TemplateAssetTrack, VideoScript } from '@reelmakeeasy/common/types/video-script'
+import { OUTPUT_PATHS, STORYBOARD_PATHS } from '@storytake/common/agent-v2/paths'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { TemplateAssetTrack, VideoScript } from '@storytake/common/types/video-script'
 
 import { resolveAssetUriToCdnUrl } from './parseSceneDataForCanvas'
 

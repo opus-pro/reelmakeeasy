@@ -17,7 +17,7 @@ const AUDIO = path.join(composerSourceDir(), 'audio')
 const SKILL_DIR = path.join(
   path.dirname(path.dirname(composerSourceDir())),
   'skills',
-  'reelmakeeasy-music-composer',
+  'storytake-music-composer',
 )
 const SYNTHESIS = path.join(SKILL_DIR, 'references', 'music-synthesis.md')
 

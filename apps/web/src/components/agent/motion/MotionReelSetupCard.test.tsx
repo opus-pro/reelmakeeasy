@@ -77,9 +77,9 @@ describe('MotionReelSetupCard', () => {
       'true',
     )
 
-    fireEvent.click(screen.getByRole('button', { name: 'A ReelMakeEasy launch' }))
+    fireEvent.click(screen.getByRole('button', { name: 'A Storytake launch' }))
     expect(box.value).toBe(
-      'A 30-second product launch for ReelMakeEasy: make shorts on your own computer',
+      'A 30-second product launch for Storytake: make shorts on your own computer',
     )
     expect(screen.getByRole('radio', { name: /Product launch/ }).getAttribute('aria-checked')).toBe(
       'true',
@@ -90,7 +90,7 @@ describe('MotionReelSetupCard', () => {
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1))
     expect(onSubmit.mock.calls[0][0]).toMatchObject({
       lengthSec: 30,
-      subject: 'A 30-second product launch for ReelMakeEasy: make shorts on your own computer',
+      subject: 'A 30-second product launch for Storytake: make shorts on your own computer',
       type: 'launch',
     })
   })
@@ -108,7 +108,7 @@ describe('MotionReelSetupCard', () => {
     expect(screen.getByRole('radio', { name: /Motion reel/ }).getAttribute('aria-checked')).toBe(
       'true',
     )
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: '  ReelMakeEasy  ' } })
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: '  Storytake  ' } })
     fireEvent.click(screen.getByRole('button', { name: 'Build my reel' }))
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1))
     expect(onSubmit.mock.calls[0][0]).toEqual({
@@ -116,7 +116,7 @@ describe('MotionReelSetupCard', () => {
       lengthSec: 15,
       music: { id: 'pulse-drive', source: 'library' },
       ratio: '16:9',
-      subject: 'ReelMakeEasy',
+      subject: 'Storytake',
       type: 'showreel',
     })
   })
@@ -130,7 +130,7 @@ describe('MotionReelSetupCard', () => {
       musicTitle: null,
       ratio: '16:9',
       reelSec: 15,
-      subject: 'ReelMakeEasy',
+      subject: 'Storytake',
       type: 'launch',
       typeLabel: 'Product launch',
     }

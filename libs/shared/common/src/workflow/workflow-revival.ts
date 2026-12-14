@@ -1,4 +1,4 @@
-import { WorkflowNotFoundError } from '@reelmakeeasy/workflow-engine/common'
+import { WorkflowNotFoundError } from '@storytake/workflow-engine/common'
 
 /**
  * Wraps a workflow operation with automatic workflow revival: if the operation

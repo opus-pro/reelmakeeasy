@@ -421,7 +421,7 @@ importers:
       '@nx/webpack':
         specifier: 22.7.10
         version: 22.7.10(@babel/traverse@7.29.0(supports-color@7.2.0))(@rspack/core@1.6.8(@swc/helpers@0.5.19))(@swc-node/register@1.11.1(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3)(@swc/core@1.15.8(@swc/helpers@0.5.19))(@swc/types@0.1.25)(supports-color@7.2.0)(typescript@5.7.2))(@swc/core@1.15.8(@swc/helpers@0.5.19))(csso@5.0.5)(debug@4.4.3(supports-color@7.2.0))(esbuild@0.28.1)(lightningcss@1.32.0)(nx@22.7.10(@swc-node/register@1.11.1(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3)(@swc/core@1.15.8(@swc/helpers@0.5.19))(@swc/types@0.1.25)(supports-color@7.2.0)(typescript@5.7.2))(@swc/core@1.15.8(@swc/helpers@0.5.19)))(supports-color@7.2.0)(typescript@5.7.2)(uglify-js@3.19.3)(webpack-cli@7.0.2)
-      '@reelmakeeasy/workspace':
+      '@storytake/workspace':
         specifier: file:tools/workspace-plugin
         version: file:tools/workspace-plugin(nx@22.7.10(@swc-node/register@1.11.1(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3)(@swc/core@1.15.8(@swc/helpers@0.5.19))(@swc/types@0.1.25)(supports-color@7.2.0)(typescript@5.7.2))(@swc/core@1.15.8(@swc/helpers@0.5.19)))
       '@swc-node/register':
@@ -4107,7 +4107,7 @@ packages:
       react-native:
         optional: true
 
-  '@reelmakeeasy/workspace@file:tools/workspace-plugin':
+  '@storytake/workspace@file:tools/workspace-plugin':
     resolution: {directory: tools/workspace-plugin, type: directory}
 
   '@rive-app/canvas@2.31.6':
@@ -15644,7 +15644,7 @@ snapshots:
       - '@types/react'
       - immer
 
-  '@reelmakeeasy/workspace@file:tools/workspace-plugin(nx@22.7.10(@swc-node/register@1.11.1(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3)(@swc/core@1.15.8(@swc/helpers@0.5.19))(@swc/types@0.1.25)(supports-color@7.2.0)(typescript@5.7.2))(@swc/core@1.15.8(@swc/helpers@0.5.19)))':
+  '@storytake/workspace@file:tools/workspace-plugin(nx@22.7.10(@swc-node/register@1.11.1(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3)(@swc/core@1.15.8(@swc/helpers@0.5.19))(@swc/types@0.1.25)(supports-color@7.2.0)(typescript@5.7.2))(@swc/core@1.15.8(@swc/helpers@0.5.19)))':
     dependencies:
       '@nx/devkit': 22.5.4(nx@22.7.10(@swc-node/register@1.11.1(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3)(@swc/core@1.15.8(@swc/helpers@0.5.19))(@swc/types@0.1.25)(supports-color@7.2.0)(typescript@5.7.2))(@swc/core@1.15.8(@swc/helpers@0.5.19)))
       tslib: 2.3.0

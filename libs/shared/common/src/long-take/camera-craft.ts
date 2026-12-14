@@ -1,5 +1,5 @@
 /**
- * Camera style for long-take videos: Calm (the original ReelMakeEasy clip prompt) or Dynamic.
+ * Camera style for long-take videos: Calm (the original Storytake clip prompt) or Dynamic.
  *
  * Dynamic's rules are ported from an earlier Hailuo 3 transition master prompt, which
  * measured +49% motion over a one-paragraph prompt.
@@ -8,7 +8,7 @@
  * move that differs from the previous clip's.
  *
  * Shared by the clip-prompt writer, the planning prompts' shot pacing and the
- * `reelmakeeasy-camera` Codex skill, so all three say the same thing.
+ * `storytake-camera` Codex skill, so all three say the same thing.
  */
 
 import { RETIME_MAX_SPEED_MULTIPLIER } from '../utils/retime-constants'

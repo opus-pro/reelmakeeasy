@@ -14,9 +14,9 @@ export const readRootJson = (name: string): Record<string, unknown> =>
 type RawJson = Record<string, any>
 
 export const rawDefaults = (): RawJson =>
-  stripMetaKeys(readRootJson('reelmakeeasy.models.json')) as RawJson
+  stripMetaKeys(readRootJson('storytake.models.json')) as RawJson
 
 export const defaultRegistry = (): ModelRegistryFile =>
-  parseModelRegistry(readRootJson('reelmakeeasy.models.json'))
+  parseModelRegistry(readRootJson('storytake.models.json'))
 
 export const quietLogger = () => ({ debug: jest.fn(), info: jest.fn(), warn: jest.fn() })

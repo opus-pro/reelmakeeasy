@@ -1,5 +1,5 @@
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import type { AspectRatio } from '@storytake/common/media/types'
+import { Logger } from '@storytake/common/utils/logger'
 import { Attachment } from '@shared/types/assets/attachment'
 import { toast } from '@shared/ui'
 import { useSetAtom } from 'jotai'

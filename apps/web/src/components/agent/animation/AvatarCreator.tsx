@@ -6,8 +6,8 @@ import {
   AVATAR_STYLE_LABEL,
   AVATAR_STYLES,
   avatarStyleFromDescription,
-} from '@reelmakeeasy/common/animation/looks'
-import { VIDEO_DEFAULT_DETAIL } from '@reelmakeeasy/common/motion-reel/video-detail'
+} from '@storytake/common/animation/looks'
+import { VIDEO_DEFAULT_DETAIL } from '@storytake/common/motion-reel/video-detail'
 import type {
   AgentAvatar,
   AgentSession,

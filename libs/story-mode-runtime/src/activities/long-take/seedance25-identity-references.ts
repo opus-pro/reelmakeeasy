@@ -1,4 +1,4 @@
-import type { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
+import type { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
 
 import { getLongTakeAnchorMetaLookup } from './anchor-meta'
 import { enforceTransitionPromptCharacterLimit } from './common'

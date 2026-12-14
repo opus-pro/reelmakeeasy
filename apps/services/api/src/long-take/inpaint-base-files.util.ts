@@ -1,5 +1,5 @@
-import type { Storage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { normalizeTransitionRenderUris } from '@reelmakeeasy/common/long-take/render-transition-video-uri'
+import type { Storage } from '@storytake/common/agent-v2/storage/storage'
+import { normalizeTransitionRenderUris } from '@storytake/common/long-take/render-transition-video-uri'
 import { ConflictException } from '@nestjs/common'
 import type { LongTakeKeyframe, LongTakeTransition } from '@shared/types/api/long-take'
 

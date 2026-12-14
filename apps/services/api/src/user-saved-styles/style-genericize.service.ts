@@ -1,6 +1,6 @@
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { completion } from '@storytake/common/llm/completion'
+import { Logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import { Injectable } from '@nestjs/common'
 import { z } from 'zod'
 

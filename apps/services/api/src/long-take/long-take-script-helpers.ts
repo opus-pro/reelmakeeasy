@@ -1,6 +1,6 @@
-import { Logger } from '@reelmakeeasy/common/logger'
-import { evaluateAndTrimScript } from '@reelmakeeasy/common/utils/script-limits-core'
-import { countWords } from '@reelmakeeasy/common/utils/text'
+import { Logger } from '@storytake/common/logger'
+import { evaluateAndTrimScript } from '@storytake/common/utils/script-limits-core'
+import { countWords } from '@storytake/common/utils/text'
 
 const logger = new Logger('LongTakeScriptHelpers')
 

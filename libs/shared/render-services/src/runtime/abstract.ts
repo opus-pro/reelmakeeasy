@@ -1,6 +1,6 @@
-import type { ActivityOptions, Duration, RetryPolicy } from '@reelmakeeasy/workflow-engine/common'
-import * as workflow from '@reelmakeeasy/workflow-engine/workflow'
-import type { ParentClosePolicy } from '@reelmakeeasy/workflow-engine/workflow'
+import type { ActivityOptions, Duration, RetryPolicy } from '@storytake/workflow-engine/common'
+import * as workflow from '@storytake/workflow-engine/workflow'
+import type { ParentClosePolicy } from '@storytake/workflow-engine/workflow'
 
 import { getChildWorkflowID } from './naming'
 import { buildCompatibleTaskRequest, parseResponse } from './req'

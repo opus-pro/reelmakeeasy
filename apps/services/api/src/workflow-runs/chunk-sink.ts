@@ -1,14 +1,14 @@
-import type { ChunkSink, PushedChunk } from '@reelmakeeasy/common/agent-v2/util/push-chunks'
-import type { KvStore } from '@reelmakeeasy/common/kv/store'
-import { logger } from '@reelmakeeasy/common/logger'
-import { MUSIC_TRACK_NAME_MAX_LENGTH } from '@reelmakeeasy/common/long-take/music-craft'
-import { isOwnMusicTrackUri } from '@reelmakeeasy/common/long-take/music-tracks'
+import type { ChunkSink, PushedChunk } from '@storytake/common/agent-v2/util/push-chunks'
+import type { KvStore } from '@storytake/common/kv/store'
+import { logger } from '@storytake/common/logger'
+import { MUSIC_TRACK_NAME_MAX_LENGTH } from '@storytake/common/long-take/music-craft'
+import { isOwnMusicTrackUri } from '@storytake/common/long-take/music-tracks'
 import {
   getLongTakeStatusKey,
   LONG_TAKE_STATUS_TTL_SECONDS,
-} from '@reelmakeeasy/common/long-take/status-constants'
-import { SSEFactory } from '@reelmakeeasy/common/sse/factory'
-import { toSavedAddress, toSavedAddresses } from '@reelmakeeasy/common/storage/address'
+} from '@storytake/common/long-take/status-constants'
+import { SSEFactory } from '@storytake/common/sse/factory'
+import { toSavedAddress, toSavedAddresses } from '@storytake/common/storage/address'
 import { PROJECT_STAGE } from '@shared/types/enums/project'
 
 import { STATUS_CACHE_PREFIX } from '../long-take/long-take-status.util'

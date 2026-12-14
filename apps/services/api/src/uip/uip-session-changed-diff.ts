@@ -1,4 +1,4 @@
-import { defineLiteralsFromKeyMap } from '@reelmakeeasy/common/utils/type-utils'
+import { defineLiteralsFromKeyMap } from '@storytake/common/utils/type-utils'
 import { ValueOf } from '@shared/types/api/common/type-util'
 
 import type { BaseEvent, SessionChangedEvent, SessionChangedEventInput } from './uip-timeline-types'

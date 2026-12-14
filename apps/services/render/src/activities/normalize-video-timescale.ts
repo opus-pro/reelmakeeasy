@@ -1,4 +1,4 @@
-import { runFfmpeg } from '@reelmakeeasy/common/utils/cmdline'
+import { runFfmpeg } from '@storytake/common/utils/cmdline'
 
 // MPEG's conventional 90 kHz clock: exactly divisible by every common frame
 // rate (24/25/30/60), so this remux can never round a timestamp. Same value the

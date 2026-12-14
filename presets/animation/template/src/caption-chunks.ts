@@ -1,5 +1,5 @@
 /**
- * How captions page through a line: a phrase at a time, the way ReelMakeEasy's caption engine
+ * How captions page through a line: a phrase at a time, the way Storytake's caption engine
  * does it (libs/shared/common/src/long-take/beat-loop-captions.ts). A line is cut into chunks of
  * 1 to `maxWords` words, a chunk ending after punctuation, a longer phrase split evenly (4 words
  * show as 2 + 2, never 3 + 1). A chunk stays whole on screen until the next one starts, so the

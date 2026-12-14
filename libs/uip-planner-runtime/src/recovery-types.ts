@@ -1,6 +1,6 @@
 // Planner recovery / repair domain types. Extracted from types.ts to keep that
 // barrel under the 800-line cap. Re-exported from the package
-// root via index.ts, so consumers keep importing from '@reelmakeeasy/uip-planner-runtime'.
+// root via index.ts, so consumers keep importing from '@storytake/uip-planner-runtime'.
 
 import type { PlannerToolCall, ToolErrorCode } from './types'
 

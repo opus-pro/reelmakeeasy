@@ -1,5 +1,5 @@
-import type { VideoScript } from '@reelmakeeasy/common/types/video-script'
-import type { TaskRequest } from '@reelmakeeasy/common/workflow/types'
+import type { VideoScript } from '@storytake/common/types/video-script'
+import type { TaskRequest } from '@storytake/common/workflow/types'
 import type {
   RenderContext,
   RenderPreviewResult,
@@ -7,7 +7,7 @@ import type {
   RenderVideoParams,
   RenderVideoResult,
   RenderVideoWorkflowDef,
-} from '@reelmakeeasy/common/workflow/workflow/render/types'
+} from '@storytake/common/workflow/workflow/render/types'
 import { DefineActivity } from '@shared/render-services/runtime/workflow'
 
 import { RenderBaseService } from './base.service'

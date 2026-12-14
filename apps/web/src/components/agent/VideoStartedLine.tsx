@@ -1,10 +1,10 @@
 'use client'
 
 import {
-  REELMAKEEASY_MESSAGE_PREFIX,
+  STORYTAKE_MESSAGE_PREFIX,
   type TranscriptEntry,
   VIDEO_STARTED_MESSAGE,
-} from '@reelmakeeasy/common/codex-agent/agent-transcript'
+} from '@storytake/common/codex-agent/agent-transcript'
 
 import { AgentMarkdown } from './AgentMarkdown'
 import { useProjectProgress } from './useProjectProgress'
@@ -37,7 +37,7 @@ export function videoFlaggedLine(clipIds: readonly string[]): string {
   return `Your video is ready, but ${clips} didn't pass every check. You can ask to make ${one ? 'it' : 'them'} again.`
 }
 
-/** ReelMakeEasy's "Your video is being made" messages, by entry id, each to the video it follows. */
+/** Storytake's "Your video is being made" messages, by entry id, each to the video it follows. */
 export function videoStartedLines(entries: readonly TranscriptEntry[]): Map<string, string> {
   const lines = new Map<string, string>()
   let projectId: null | string = null
@@ -46,7 +46,7 @@ export function videoStartedLines(entries: readonly TranscriptEntry[]): Map<stri
     else if (
       projectId &&
       entry.kind === 'assistant' &&
-      entry.id.startsWith(REELMAKEEASY_MESSAGE_PREFIX) &&
+      entry.id.startsWith(STORYTAKE_MESSAGE_PREFIX) &&
       entry.text === VIDEO_STARTED_MESSAGE
     )
       lines.set(entry.id, projectId)
@@ -55,7 +55,7 @@ export function videoStartedLines(entries: readonly TranscriptEntry[]): Map<stri
 }
 
 /**
- * ReelMakeEasy's "Your video is being made" message, following that video (the shared project
+ * Storytake's "Your video is being made" message, following that video (the shared project
  * poll), so the chat never says a finished or failed video is still being made: while it is
  * made, the message as posted; once done (a story video or a loop short alike), that it is
  * ready, or for a loop whose checks still flag clips, which ones; once its run failed, the

@@ -1,4 +1,4 @@
-import { createWeakMapFn } from '@reelmakeeasy/common/utils/memo-fn'
+import { createWeakMapFn } from '@storytake/common/utils/memo-fn'
 import { atom } from 'jotai'
 
 import { attachmentsAtom } from '@/atom/inputBox'

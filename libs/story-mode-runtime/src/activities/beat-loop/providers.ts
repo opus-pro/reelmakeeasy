@@ -6,12 +6,12 @@
 import {
   type BeatLoopModel,
   beatLoopModelOrder,
-} from '@reelmakeeasy/common/long-take/beat-loop-craft'
+} from '@storytake/common/long-take/beat-loop-craft'
 import {
   pinnedGenerationProvider,
   runWithGenerationPin,
-} from '@reelmakeeasy/common/workflow/generation-pin'
-import { type GenerationProvider, setGenerationProviderPin } from '@reelmakeeasy/llm/registry'
+} from '@storytake/common/workflow/generation-pin'
+import { type GenerationProvider, setGenerationProviderPin } from '@storytake/llm/registry'
 
 export type BeatLoopClipModel = BeatLoopModel
 

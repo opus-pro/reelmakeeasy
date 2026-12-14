@@ -1,4 +1,4 @@
-import { Area, Position } from '@reelmakeeasy/common/types/video-script'
+import { Area, Position } from '@storytake/common/types/video-script'
 import type { Shot } from '@shared/types/api'
 import { Getter, Setter, useAtomValue, useSetAtom } from 'jotai'
 

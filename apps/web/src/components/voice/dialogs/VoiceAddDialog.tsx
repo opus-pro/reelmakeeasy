@@ -1,6 +1,6 @@
 'use client'
 
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import { toast } from '@shared/ui'
 import Dialog from '@shared/ui/dialog'
 import { cn } from '@shared/ui/lib/utils'

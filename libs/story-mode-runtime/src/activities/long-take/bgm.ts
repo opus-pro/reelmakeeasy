@@ -3,11 +3,11 @@ import { mkdtemp, readFile, rm, stat } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-import type { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import { pushChunks } from '@reelmakeeasy/common/agent-v2/util/push-chunks'
-import { measureIntegratedLufs } from '@reelmakeeasy/common/long-take/bgm-mix'
-import { musicTrackUri } from '@reelmakeeasy/common/long-take/music-tracks'
-import { projectUri, uploadToStore } from '@reelmakeeasy/common/storage/stored-files'
+import type { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import { pushChunks } from '@storytake/common/agent-v2/util/push-chunks'
+import { measureIntegratedLufs } from '@storytake/common/long-take/bgm-mix'
+import { musicTrackUri } from '@storytake/common/long-take/music-tracks'
+import { projectUri, uploadToStore } from '@storytake/common/storage/stored-files'
 
 import type {
   GenerateLongTakeBgmBedActivityParams,

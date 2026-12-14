@@ -1,12 +1,12 @@
-import type { InpaintReference, InpaintRegion } from '@reelmakeeasy/common/inpaint/public-state'
+import type { InpaintReference, InpaintRegion } from '@storytake/common/inpaint/public-state'
 import {
   INPAINT_REFERENCE_PREFIX,
   isAllowedInpaintReferencePath,
   isOwnedScopeReferencePath,
   ownsInpaintReferencePath,
-} from '@reelmakeeasy/common/inpaint/reference-path'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
-import { INPAINT_ESCALATION_MODEL_FAMILY } from '@reelmakeeasy/common/video-models/inpaint'
+} from '@storytake/common/inpaint/reference-path'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
+import { INPAINT_ESCALATION_MODEL_FAMILY } from '@storytake/common/video-models/inpaint'
 import {
   BadRequestException,
   Body,

@@ -1,6 +1,6 @@
-import type { PrismaClient } from '@reelmakeeasy/api-db'
-import { logger } from '@reelmakeeasy/common/logger'
-import { measureProjectDeliverableBytes } from '@reelmakeeasy/common/storage/stored-files'
+import type { PrismaClient } from '@storytake/api-db'
+import { logger } from '@storytake/common/logger'
+import { measureProjectDeliverableBytes } from '@storytake/common/storage/stored-files'
 import type { ProjectForBackend } from '@shared/types/api/project'
 import { PROJECT_STAGE } from '@shared/types/enums/project'
 

@@ -2,33 +2,33 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-import { captionWords, captionWordText, type TimedWord } from '@reelmakeeasy/common/asr/align-text'
-import { type CloudAsrBackend, resolveAsrBackend } from '@reelmakeeasy/common/asr/asr-backend'
+import { captionWords, captionWordText, type TimedWord } from '@storytake/common/asr/align-text'
+import { type CloudAsrBackend, resolveAsrBackend } from '@storytake/common/asr/asr-backend'
 import {
   type CaptionTiming,
   type CaptionTimingSource,
   type FallbackMode,
   timeCaptionWordsFromAudio,
-} from '@reelmakeeasy/common/asr/caption-timing'
-import { generateForcedAlignment, type TimedAlignment } from '@reelmakeeasy/common/asr/elevenlabs'
+} from '@storytake/common/asr/caption-timing'
+import { generateForcedAlignment, type TimedAlignment } from '@storytake/common/asr/elevenlabs'
 import {
   ALIGNER_MAX_SECONDS,
   localForcedAlignment,
   localSpeechToText,
-} from '@reelmakeeasy/common/asr/local-asr'
-import { SpeechToTextChunkResponseModel } from '@reelmakeeasy/common/elevenlabs/client'
-import { logger } from '@reelmakeeasy/common/logger'
-import { stripDeliveryMarkup } from '@reelmakeeasy/common/tts/delivery-markup'
-import { localSttSupports } from '@reelmakeeasy/common/tts/local-tts'
-import { runFfmpeg } from '@reelmakeeasy/common/utils/cmdline'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { getMediaDurationMs } from '@reelmakeeasy/common/utils/media'
+} from '@storytake/common/asr/local-asr'
+import { SpeechToTextChunkResponseModel } from '@storytake/common/elevenlabs/client'
+import { logger } from '@storytake/common/logger'
+import { stripDeliveryMarkup } from '@storytake/common/tts/delivery-markup'
+import { localSttSupports } from '@storytake/common/tts/local-tts'
+import { runFfmpeg } from '@storytake/common/utils/cmdline'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { getMediaDurationMs } from '@storytake/common/utils/media'
 import {
   CAPTION_PAUSE,
   detectSilences,
   splitAtSilences,
   type TimeSpan,
-} from '@reelmakeeasy/common/utils/silence'
+} from '@storytake/common/utils/silence'
 
 import { processWithLocalFile } from './common.util'
 import { generateTranscriptionStep } from './elevenlabs-audio-pipeline.util'

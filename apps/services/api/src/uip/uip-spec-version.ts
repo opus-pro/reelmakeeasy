@@ -1,7 +1,7 @@
 import { NotFoundException } from '@nestjs/common'
 
 import { computeChangedShotFields, renderPlanMd } from './uip-planner-utils'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { fileStore } from '@storytake/common/storage/file-store'
 
 export async function getSpecVersionFromStorage(params: { projectId: string; version: number }) {
   const { projectId, version } = params

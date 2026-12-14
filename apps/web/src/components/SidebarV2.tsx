@@ -106,7 +106,7 @@ const NAV_ITEMS: NavConfigItem[] = [
   },
   {
     contexts: ['desktop', 'mobile'],
-    externalUrl: 'https://github.com/opus-pro/reelmakeeasy',
+    externalUrl: 'https://github.com/opus-pro/storytake',
     icon: LearningCenter,
     key: 'help',
     label: 'Help',

@@ -13,8 +13,8 @@
 // into `cached_artifacts.pending_global_constraints` and the auto_apply
 // `global_constraints_to_ops` mapper applies it to the spec.
 
-import type { GlobalConstraints } from '@reelmakeeasy/uip-planner-runtime'
-import { runGenerateIntentContextTool } from '@reelmakeeasy/uip-planner-runtime'
+import type { GlobalConstraints } from '@storytake/uip-planner-runtime'
+import { runGenerateIntentContextTool } from '@storytake/uip-planner-runtime'
 
 import { prepareToolRuntime, toToolOutcome } from './runtime'
 import type { ToolActivityInput, ToolActivityResult } from './types'

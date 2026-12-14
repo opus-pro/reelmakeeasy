@@ -17,7 +17,7 @@ import type {
   AssetDescriptionItem,
   BrandBank,
   StagedAssetRef,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 import type { BrandExtractionFailureReason } from './signals'
 

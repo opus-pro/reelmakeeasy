@@ -3,8 +3,8 @@ import { generateBed } from './generate-bed'
 const generateAudio = jest.fn(async () => ({ audioBase64: Buffer.from('mp3').toString('base64') }))
 const capabilitiesFor = jest.fn(() => ({ maxDurationSec: 300 }))
 
-jest.mock('@reelmakeeasy/llm', () => ({ LLM: { generateAudio: (o: unknown) => generateAudio(o) } }))
-jest.mock('@reelmakeeasy/llm/registry', () => ({
+jest.mock('@storytake/llm', () => ({ LLM: { generateAudio: (o: unknown) => generateAudio(o) } }))
+jest.mock('@storytake/llm/registry', () => ({
   capabilitiesFor: (kind: string, key: string) => capabilitiesFor(kind, key),
   resolveRole: () => ({ key: 'eleven-music' }),
 }))

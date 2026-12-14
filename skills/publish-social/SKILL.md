@@ -1,11 +1,11 @@
 ---
 name: publish-social
-description: Publish or schedule a finished ReelMakeEasy video to the user's social accounts (YouTube, X, Instagram, TikTok, LinkedIn, Facebook) through the OpusClip MCP. Use when the user asks to post, publish, share or schedule a video, or to plan when posts go out, and to check or cancel scheduled posts.
+description: Publish or schedule a finished Storytake video to the user's social accounts (YouTube, X, Instagram, TikTok, LinkedIn, Facebook) through the OpusClip MCP. Use when the user asks to post, publish, share or schedule a video, or to plan when posts go out, and to check or cancel scheduled posts.
 ---
 
 # Publish a video to social platforms
 
-ReelMakeEasy makes the video; OpusClip's MCP server posts it. The video goes up to OpusClip once,
+Storytake makes the video; OpusClip's MCP server posts it. The video goes up to OpusClip once,
 then to each account the user picks, now or at a set time. Nothing goes out until the user
 approves it: every post, schedule and cancel returns an approval link, and the user confirms it
 in the OpusClip app.
@@ -34,7 +34,7 @@ Repeat the plan back in one line (video, accounts, time, caption) and wait for a
 
 ## Steps
 
-**1. Find the video.** ReelMakeEasy must be running (`pnpm reelmakeeasy start`).
+**1. Find the video.** Storytake must be running (`pnpm storytake start`).
 
 ```bash
 curl -fsS "http://localhost:5017/api/project?q=me&page=1&pageSize=20"   # data[]: id, name, stage
@@ -45,7 +45,7 @@ Use a project whose `stage` is `FINISHED`. Download its video to a temporary fil
 can't read `localhost`, so the file goes up in the next step:
 
 ```bash
-curl -fsS -o /tmp/reelmakeeasy-<projectId>.mp4 "<data.videoUrl>"
+curl -fsS -o /tmp/storytake-<projectId>.mp4 "<data.videoUrl>"
 ```
 
 **2. Upload it to OpusClip.** Call `opusclip_create_upload_link` with `extension: "mp4"`, the
@@ -56,15 +56,15 @@ file to that URL. A single `PUT` to `upload_url` doesn't work.
 ```bash
 session=$(curl -fsS -D - -o /dev/null -X POST -H "x-goog-resumable: start" -H "Content-Length: 0" \
   "<upload_url>" | awk -F': ' 'tolower($1)=="location"{print $2}' | tr -d '\r')
-curl -fsS -X PUT --upload-file /tmp/reelmakeeasy-<projectId>.mp4 "$session"   # 200 when done
+curl -fsS -X PUT --upload-file /tmp/storytake-<projectId>.mp4 "$session"   # 200 when done
 ```
 
 **3. Import it as one video, unchanged.** Call `opusclip_submit_project` with:
 
 - `videoUrl`: the `upload_id` from step 2;
 - `skipCurate: true`: one output, the whole video, not cut into clips;
-- `enableCaption: false`: ReelMakeEasy already burned its captions in;
-- `aspectRatio`: `portrait` for 9:16 (ReelMakeEasy's default), `landscape` for 16:9, `square` for
+- `enableCaption: false`: Storytake already burned its captions in;
+- `aspectRatio`: `portrait` for 9:16 (Storytake's default), `landscape` for 16:9, `square` for
   1:1;
 - `title`: the video's name.
 
@@ -73,7 +73,7 @@ so until a clip is listed. An empty list while the project's `stage` is still in
 it isn't ready yet, not that it failed. Keep its `clipId`.
 
 **Then remove what OpusClip added.** Even with `enableCaption: false`, the imported clip gets
-OpusClip's caption and emoji tracks, and the emoji show up on screen under ReelMakeEasy's captions.
+OpusClip's caption and emoji tracks, and the emoji show up on screen under Storytake's captions.
 Turn both off with `opusclip_edit_clip`:
 
 ```json

@@ -1,4 +1,4 @@
-import { createWeakMapFn } from '@reelmakeeasy/common/utils/memo-fn'
+import { createWeakMapFn } from '@storytake/common/utils/memo-fn'
 import type { Atom, WritableAtom } from 'jotai'
 import { useAtomValue } from 'jotai'
 import { useEffect, useLayoutEffect, useRef as useReactRef } from 'react'

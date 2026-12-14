@@ -14,7 +14,7 @@
 // kernel, so they are copied here. Tail types already live in the shared kernel
 // and are imported type-only.
 
-import type { CancellableToolName } from '@reelmakeeasy/common/workflow/uip-v2-signal-names'
+import type { CancellableToolName } from '@storytake/common/workflow/uip-v2-signal-names'
 import type {
   ActiveModalKind,
   AssetDescriptionItem,
@@ -23,7 +23,7 @@ import type {
   GlobalConstraints,
   StagedAssetRef,
   UploadedAsset,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 // Sent by the BrandExtractionWorkflow child to the UIP parent. NOT in the shared
 // kernel, so copied here verbatim (v1 decouple).

@@ -6,7 +6,7 @@
  */
 import { AsyncLocalStorage } from 'node:async_hooks'
 
-import { type GenerationProvider } from '@reelmakeeasy/llm/registry'
+import { type GenerationProvider } from '@storytake/llm/registry'
 
 const storage = new AsyncLocalStorage<GenerationProvider>()
 

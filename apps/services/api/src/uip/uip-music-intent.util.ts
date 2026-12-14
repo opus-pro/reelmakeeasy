@@ -5,7 +5,7 @@ import {
   type UipMusicEligibilitySpec,
   type UipMusicSignalSource,
   type UipMusicTrackIneligibilityReason,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 export function resolveUipMusicIntent(spec: null | UipMusicEligibilitySpec | undefined): boolean {
   return isUipMusicTrackEligible(spec)

@@ -1,6 +1,6 @@
 'use client'
 
-import { orderKeyframes, versionedVideoUrl } from '@reelmakeeasy/common/codex-agent/agent-storyboard'
+import { orderKeyframes, versionedVideoUrl } from '@storytake/common/codex-agent/agent-storyboard'
 import type {
   LongTakeEditorStateResponse,
   LongTakeStatus,

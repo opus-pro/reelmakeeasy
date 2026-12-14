@@ -1,6 +1,6 @@
-import { RETIME_MIN_SPEED_MULTIPLIER } from '@reelmakeeasy/common/utils/retime-constants'
-import { getMaxSupportedVideoDurationSeconds } from '@reelmakeeasy/common/video-models/registry'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+import { RETIME_MIN_SPEED_MULTIPLIER } from '@storytake/common/utils/retime-constants'
+import { getMaxSupportedVideoDurationSeconds } from '@storytake/common/video-models/registry'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 
 export function assertMergedTransitionDurationCompatible(params: {
   actualModel: string

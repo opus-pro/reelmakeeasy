@@ -13,7 +13,7 @@
  * Clips kept on purpose after a redone one (`keptAfterRedo`) are reused when the run reaches
  * them. A take paid for but not finished is finished before any new take is paid for.
  */
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/workflow'
+import { ApplicationFailure } from '@storytake/workflow-engine/workflow'
 import type { BeatLoopStoryboard } from '@shared/types/api/agent'
 
 import type { BeatLoopKeyframeResult, BeatLoopTake } from '../../activities/beat-loop'

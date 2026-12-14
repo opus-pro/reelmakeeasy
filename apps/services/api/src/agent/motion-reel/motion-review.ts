@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import type { ReelJson } from '@reelmakeeasy/common/motion-reel/reel-config'
+import type { ReelJson } from '@storytake/common/motion-reel/reel-config'
 
 import { REEL_DIR } from './motion-project'
 import { detectCuts } from './motion-reference'

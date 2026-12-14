@@ -5,13 +5,13 @@
  */
 import { randomUUID } from 'node:crypto'
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { toSavedAddressesInText } from '@reelmakeeasy/common/storage/address'
-import type { UserMessageSignalPayload } from '@reelmakeeasy/uip-planner-runtime'
+import { createSubLogger } from '@storytake/common/logger'
+import { toSavedAddressesInText } from '@storytake/common/storage/address'
+import type { UserMessageSignalPayload } from '@storytake/uip-planner-runtime'
 import {
   API_INBOX_WORKFLOW_PROTOCOL_SINCE,
   supportsWorkflowProtocolFeature,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import { BadRequestException, NotFoundException } from '@nestjs/common'
 import { once } from 'lodash-es'
 

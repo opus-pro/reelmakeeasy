@@ -1,4 +1,4 @@
-import { initialTranscript } from '@reelmakeeasy/common/codex-agent/agent-transcript'
+import { initialTranscript } from '@storytake/common/codex-agent/agent-transcript'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 import { MotionReelPanel } from './MotionReelPanel'

@@ -59,7 +59,7 @@ function server(
     binary: '/bin/claude',
     buildMcpServer: (defs) => {
       tools = defs as unknown as ToolDef[]
-      return { name: 'reelmakeeasy', type: 'sdk' } as never
+      return { name: 'storytake', type: 'sdk' } as never
     },
     cwd: '/w',
     editing: false,
@@ -156,7 +156,7 @@ describe('ClaudeAppServer', () => {
       settingSources: [],
       systemPrompt: { append: 'BRIEF', preset: 'claude_code', type: 'preset' },
     })
-    expect(Object.keys(call.options.mcpServers)).toEqual(['reelmakeeasy'])
+    expect(Object.keys(call.options.mcpServers)).toEqual(['storytake'])
     expect(call.options.allowedTools).not.toContain('AskUserQuestion')
   })
 
@@ -233,7 +233,7 @@ describe('ClaudeAppServer', () => {
     await expect(turn(s, 'y')).rejects.toThrow(/already running/)
   })
 
-  it("sends ReelMakeEasy tool calls to the session's handler and returns its text", async () => {
+  it("sends Storytake tool calls to the session's handler and returns its text", async () => {
     const q = fakeQuery(async function* () {
       yield result()
     })
@@ -386,20 +386,20 @@ describe('ClaudeAppServer review fixes', () => {
     await tick()
     const options = q.calls[0]?.options
     expect(options).toMatchObject({ strictMcpConfig: true })
-    // ReelMakeEasy's own skills first; Remotion's follow once its runtime has downloaded them.
+    // Storytake's own skills first; Remotion's follow once its runtime has downloaded them.
     expect((options.skills as string[]).slice(0, 9)).toEqual([
-      'reelmakeeasy:reelmakeeasy-camera',
-      'reelmakeeasy:reelmakeeasy-beat-loop',
-      'reelmakeeasy:reelmakeeasy-ranking',
-      'reelmakeeasy:reelmakeeasy-motion-reel',
-      'reelmakeeasy:reelmakeeasy-animation-2d',
-      'reelmakeeasy:reelmakeeasy-animation-3d',
-      'reelmakeeasy:reelmakeeasy-animation-8bit',
-      'reelmakeeasy:reelmakeeasy-animation-avatar',
-      'reelmakeeasy:reelmakeeasy-music-composer',
+      'storytake:storytake-camera',
+      'storytake:storytake-beat-loop',
+      'storytake:storytake-ranking',
+      'storytake:storytake-motion-reel',
+      'storytake:storytake-animation-2d',
+      'storytake:storytake-animation-3d',
+      'storytake:storytake-animation-8bit',
+      'storytake:storytake-animation-avatar',
+      'storytake:storytake-music-composer',
     ])
     for (const skill of (options.skills as string[]).slice(9))
-      expect(skill).toMatch(/^reelmakeeasy:remotion-/)
+      expect(skill).toMatch(/^storytake:remotion-/)
     expect(options.tools).toContain('Skill')
     const signal = new AbortController().signal
     for (const skill of options.skills as string[])

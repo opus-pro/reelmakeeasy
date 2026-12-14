@@ -1,4 +1,4 @@
-import type { ReelJson } from '@reelmakeeasy/common/motion-reel/reel-config'
+import type { ReelJson } from '@storytake/common/motion-reel/reel-config'
 
 import {
   bigChangeAt,

@@ -1,6 +1,6 @@
-import { ProviderError } from '@reelmakeeasy/common/utils/provider-error'
-import { LlmNotSetUpError, setChatTransportResolver } from '@reelmakeeasy/llm'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+import { ProviderError } from '@storytake/common/utils/provider-error'
+import { LlmNotSetUpError, setChatTransportResolver } from '@storytake/llm'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 import { z } from 'zod'
 
 import { runLongTakeCompletionWithRecord } from './long-take-generation-record'

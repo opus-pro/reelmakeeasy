@@ -1,8 +1,8 @@
-import type { ActiveModalKind } from '@reelmakeeasy/common/uip/active-modal-kind'
+import type { ActiveModalKind } from '@storytake/common/uip/active-modal-kind'
 
 import type { RenderState } from './state-types'
 
-export const DEFAULT_COMPOSER_PLACEHOLDER = 'Chat with ReelMakeEasy'
+export const DEFAULT_COMPOSER_PLACEHOLDER = 'Chat with Storytake'
 
 // Placeholder while a canvas artifact modal is open: the message is an edit to that
 // artifact, so the composer asks for edits instead of open-ended chat.

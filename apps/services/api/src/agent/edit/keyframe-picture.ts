@@ -89,7 +89,7 @@ export async function fitKeyframePicture(
   return { changed, height: frame.height, png, width: frame.width }
 }
 
-const NOT_A_PICTURE = "That file isn't a picture ReelMakeEasy can read (PNG, JPEG or WebP)."
+const NOT_A_PICTURE = "That file isn't a picture Storytake can read (PNG, JPEG or WebP)."
 
 /** The picture's size as it shows, its camera orientation applied. */
 function orientedSize(meta: Metadata): { height: number; width: number } {

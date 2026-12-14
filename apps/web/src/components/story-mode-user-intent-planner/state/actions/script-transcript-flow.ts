@@ -1,7 +1,7 @@
-import { CoalescingQueue } from '@reelmakeeasy/common/utils/coalescing-queue'
-import { Fetcher } from '@reelmakeeasy/common/utils/fetcher'
-import { createWeakMapFn } from '@reelmakeeasy/common/utils/memo-fn'
-import { countWords } from '@reelmakeeasy/common/utils/text'
+import { CoalescingQueue } from '@storytake/common/utils/coalescing-queue'
+import { Fetcher } from '@storytake/common/utils/fetcher'
+import { createWeakMapFn } from '@storytake/common/utils/memo-fn'
+import { countWords } from '@storytake/common/utils/text'
 import { toast } from '@shared/ui'
 
 import {

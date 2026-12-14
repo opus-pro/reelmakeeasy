@@ -48,19 +48,19 @@ jest.mock('@agent-lib/agents/story-loader/voice-tools/utils/provider-tts.util', 
   resolveVoiceRoute: async (voiceId: string) => ({ provider: 'kokoro', voiceId }),
 }))
 const align = jest.fn()
-jest.mock('@reelmakeeasy/common/asr/elevenlabs', () => ({
+jest.mock('@storytake/common/asr/elevenlabs', () => ({
   generateForcedAlignment: (audioPath: string, text: string) => align(audioPath, text),
 }))
 /** The engines the local voice server runs (none: no free voice is installed). */
 const localEngines = { kokoro: false, qwen3: false }
-jest.mock('@reelmakeeasy/common/tts/local-tts', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/tts/local-tts'),
+jest.mock('@storytake/common/tts/local-tts', () => ({
+  ...jest.requireActual('@storytake/common/tts/local-tts'),
   localTtsHealth: async () => ({ backend: 'mlx', engines: localEngines }),
   localTtsSupports: async (engine: 'kokoro' | 'qwen3') => localEngines[engine],
 }))
 
 import { checkBeatLoopLines } from '@agent-lib/agents/story-loader/voice-tools/utils/beat-loop-lines.util'
-import { accentWordIndex } from '@reelmakeeasy/common/long-take/beat-loop-captions'
+import { accentWordIndex } from '@storytake/common/long-take/beat-loop-captions'
 
 import { fitBeatLoopLine, generateBeatLoopVoiceover } from './voiceover'
 

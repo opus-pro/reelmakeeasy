@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { RANKING_HEIGHT, RANKING_WIDTH } from '@reelmakeeasy/common/ranking/ranking-project'
+import { RANKING_HEIGHT, RANKING_WIDTH } from '@storytake/common/ranking/ranking-project'
 
 import { PHOTO_CLIP_SEC, photoToClip, probeClip } from './ranking-render'
 

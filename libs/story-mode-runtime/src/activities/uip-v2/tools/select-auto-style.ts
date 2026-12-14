@@ -24,14 +24,14 @@
 // / fallback_default), so an operator can spot ranking quality regressing in the
 // logs.
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 import type {
   BriefFacts,
   GlobalConstraints,
   StyleCandidate,
   StylePreset,
-} from '@reelmakeeasy/uip-planner-runtime'
-import { runSelectAutoStyle } from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
+import { runSelectAutoStyle } from '@storytake/uip-planner-runtime'
 
 import { prepareToolRuntime } from './runtime'
 import type { ToolActivityInput, ToolActivityResult } from './types'

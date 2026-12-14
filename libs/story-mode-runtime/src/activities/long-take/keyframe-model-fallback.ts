@@ -8,7 +8,7 @@
  * quality checks (reframe / upside-down / gibberish) can see that, so the
  * substitution has to be detected by model identity instead.
  */
-import { normalizeImageModelId, resolveImageProvider } from '@reelmakeeasy/common/llm'
+import { normalizeImageModelId, resolveImageProvider } from '@storytake/common/llm'
 
 import { PHOTO_PASSTHROUGH_IMAGE_MODEL } from '../../workflows/long-take/photo-passthrough'
 import { resolveBreakerScope, storyModeBreaker } from '../circuit-breaker'

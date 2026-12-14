@@ -6,9 +6,9 @@ import './styles/tailwind.css'
 
 const gitSha = process.env.NEXT_PUBLIC_GIT_SHA || 'unknown'
 
-const DEFAULT_TITLE = 'ReelMakeEasy | AI Video Generator for Brands.'
+const DEFAULT_TITLE = 'Storytake | AI Video Generator for Brands.'
 const DEFAULT_DESCRIPTION =
-  'ReelMakeEasy is an AI video generator that turns your scripts, voice, and brand assets into publish-ready videos, in one click. No prompting required.'
+  'Storytake is an AI video generator that turns your scripts, voice, and brand assets into publish-ready videos, in one click. No prompting required.'
 
 // Defaults for every route, expressed via the Metadata API (not literal <head>
 // tags) so a page-level `metadata` export overrides them instead of shipping a
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    siteName: 'ReelMakeEasy',
+    siteName: 'Storytake',
     type: 'website',
   },
   twitter: {

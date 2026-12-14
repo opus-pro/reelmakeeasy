@@ -1,9 +1,9 @@
-import type { TaskRequest } from '@reelmakeeasy/common/workflow/types'
+import type { TaskRequest } from '@storytake/common/workflow/types'
 import type {
   ConcatContext,
   ConcatVideoParams,
   ConcatVideoResult,
-} from '@reelmakeeasy/common/workflow/workflow/render/types'
+} from '@storytake/common/workflow/workflow/render/types'
 import { DefineActivity } from '@shared/render-services/runtime/workflow'
 
 import { RenderBaseService } from './base.service'

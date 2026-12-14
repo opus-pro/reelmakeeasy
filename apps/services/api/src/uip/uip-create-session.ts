@@ -5,24 +5,24 @@
  */
 import { randomUUID } from 'node:crypto'
 
-import type { InputJsonValue } from '@reelmakeeasy/api-db'
-import type { KvStore } from '@reelmakeeasy/common/kv/store'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { parseModelSelectorAnalyticsTier } from '@reelmakeeasy/common/model-config/model-selector-analytics-tier'
-import { sanitizeGenerationResolution } from '@reelmakeeasy/common/model-config/story-mode-generation-resolution-config.zod'
-import { toSavedAddressesInText } from '@reelmakeeasy/common/storage/address'
-import { resolveTaskQueueForClient } from '@reelmakeeasy/common/workflow/task-queue'
+import type { InputJsonValue } from '@storytake/api-db'
+import type { KvStore } from '@storytake/common/kv/store'
+import { createSubLogger } from '@storytake/common/logger'
+import { parseModelSelectorAnalyticsTier } from '@storytake/common/model-config/model-selector-analytics-tier'
+import { sanitizeGenerationResolution } from '@storytake/common/model-config/story-mode-generation-resolution-config.zod'
+import { toSavedAddressesInText } from '@storytake/common/storage/address'
+import { resolveTaskQueueForClient } from '@storytake/common/workflow/task-queue'
 import {
   getUipWorkflowId,
   getUipWorkflowType,
   type UipWorkflowVersion,
-} from '@reelmakeeasy/common/workflow/uip-workflow-version'
-import type { UipSessionWorkflowParams } from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/common/workflow/uip-workflow-version'
+import type { UipSessionWorkflowParams } from '@storytake/uip-planner-runtime'
 import {
   CURRENT_WORKFLOW_PROTOCOL_VERSION,
   SHORTENED_SESSION_IDLE_TIMEOUT_MS,
-} from '@reelmakeeasy/uip-planner-runtime'
-import type { Client } from '@reelmakeeasy/workflow-engine/client'
+} from '@storytake/uip-planner-runtime'
+import type { Client } from '@storytake/workflow-engine/client'
 import { BadRequestException } from '@nestjs/common'
 import type { AspectRatio, ProjectVoiceOverJson } from '@shared/types/api/project'
 import { PROJECT_STAGE } from '@shared/types/enums/project'

@@ -2,8 +2,8 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import type { BeatGrid } from '@reelmakeeasy/common/motion-reel/beat-grid'
-import type { MotionReelSetup } from '@reelmakeeasy/common/motion-reel/reel-config'
+import type { BeatGrid } from '@storytake/common/motion-reel/beat-grid'
+import type { MotionReelSetup } from '@storytake/common/motion-reel/reel-config'
 
 import { prepareReelProject, REEL_DIR, renderBrief } from './motion-project'
 
@@ -12,7 +12,7 @@ const setup: MotionReelSetup = {
   music: { source: 'none' },
   ratio: '16:9',
   type: 'showreel',
-  subject: 'ReelMakeEasy',
+  subject: 'Storytake',
 }
 
 /** A mono 16-bit WAV of `seconds` at 22.05 kHz: a 60 Hz kick burst on every beat at 120 BPM. */
@@ -145,10 +145,10 @@ describe('prepareReelProject (music the agent composes)', () => {
     expect(fs.existsSync(path.join(dir, 'tools', 'audio', 'instruments.mjs'))).toBe(true)
     const config = fs.readFileSync(path.join(dir, 'reel.config.mjs'), 'utf8')
     expect(config).toContain(`  bpm: ${reel.bpm},`)
-    expect(config).toContain('  title: "ReelMakeEasy",')
+    expect(config).toContain('  title: "Storytake",')
     expect(config).toContain("  audio: { ending: 'ring', lufs: -14, tp: -1 },")
     expect(fs.readFileSync(path.join(workspace, REEL_DIR, 'brief.md'), 'utf8')).toMatch(
-      /composed by you with the reelmakeeasy-music-composer skill/,
+      /composed by you with the storytake-music-composer skill/,
     )
 
     // Music made another way gets no composer.

@@ -1,5 +1,5 @@
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/workflow'
-import * as wf from '@reelmakeeasy/workflow-engine/workflow'
+import { ApplicationFailure } from '@storytake/workflow-engine/workflow'
+import * as wf from '@storytake/workflow-engine/workflow'
 
 import { releaseCapacityActivity, tryAcquireCapacityActivity } from './activity-proxies'
 

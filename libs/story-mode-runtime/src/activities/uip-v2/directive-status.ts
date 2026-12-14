@@ -1,7 +1,7 @@
 // Directive (d*) status derivation for foldTodoState, split out of
 // session-state.ts to keep that file under its strict max-lines cap.
 // Activity-side ONLY (same as its caller): pure over the V2 AgentEvent log.
-import type { PlannerTodoItem } from '@reelmakeeasy/uip-planner-runtime'
+import type { PlannerTodoItem } from '@storytake/uip-planner-runtime'
 
 import type { AgentEvent } from '../../workflows/uip-v2/types'
 

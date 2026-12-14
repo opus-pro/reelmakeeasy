@@ -1,5 +1,5 @@
 // Files present in libs/shared/ui/src when the library was frozen to new components
-// (AGENTS.md "Where does UI code go"). The ESLint rule reelmakeeasy/shared-ui-freeze-new-files
+// (AGENTS.md "Where does UI code go"). The ESLint rule storytake/shared-ui-freeze-new-files
 // errors on every file in that tree EXCEPT these, so a new arrival cannot land silently.
 //
 // Only ever shrink this list: when you migrate a component out to

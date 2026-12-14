@@ -65,7 +65,7 @@ export function Music({ volume = 1 }: { volume?: number }) {
   )
 }
 
-/** The sound effects in `public/sfx/` (ReelMakeEasy puts them there). */
+/** The sound effects in `public/sfx/` (Storytake puts them there). */
 export const SFX = [
   'whoosh',
   'swish',

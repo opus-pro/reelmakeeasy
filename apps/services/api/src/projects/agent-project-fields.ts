@@ -1,5 +1,5 @@
-import type { PrismaClient } from '@reelmakeeasy/api-db'
-import { PROJECT_CREATED_VIA_AGENT } from '@reelmakeeasy/common/codex-agent/agent-sessions'
+import type { PrismaClient } from '@storytake/api-db'
+import { PROJECT_CREATED_VIA_AGENT } from '@storytake/common/codex-agent/agent-sessions'
 
 /** A project as the agent chat list needs it. */
 export type AgentProjectSummaryRow = {

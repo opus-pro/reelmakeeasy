@@ -1,7 +1,7 @@
 import grid from '../public/music.json'
 
 /**
- * The music's beat grid, so the picture can move with it. ReelMakeEasy writes `public/music.json`
+ * The music's beat grid, so the picture can move with it. Storytake writes `public/music.json`
  * from the music under the video (measured on a track, exact for a score Claude composed): every
  * beat, bar start (downbeat), kick, snare and loud hit, and the music's sections, in seconds from
  * the first frame. With no music, `music.bpm` is null and every helper returns 0 or null.

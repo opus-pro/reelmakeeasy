@@ -11,15 +11,15 @@
  * before anything else is done to it, and a later try of the same take finishes that copy
  * (`beatLoopPaidClip`) instead of paying for the clip again.
  */
-import { BEAT_CLIP_SECONDS, beatLoopResolution } from '@reelmakeeasy/common/long-take/beat-loop-craft'
+import { BEAT_CLIP_SECONDS, beatLoopResolution } from '@storytake/common/long-take/beat-loop-craft'
 import {
   beatLockClip,
   type BeatLockResult,
   levelClipAudio,
   type LevelClipAudioResult,
-} from '@reelmakeeasy/common/utils/beat-lock'
-import { LLM, type VideoGenerationWithMetaResult, type VideoResolution } from '@reelmakeeasy/llm'
-import { ApplicationFailure } from '@reelmakeeasy/workflow-engine/activity'
+} from '@storytake/common/utils/beat-lock'
+import { LLM, type VideoGenerationWithMetaResult, type VideoResolution } from '@storytake/llm'
+import { ApplicationFailure } from '@storytake/workflow-engine/activity'
 
 import { downloadAssetToLocal, formatError, formatLogFields, logger } from '../long-take/common'
 import { createLongTakeStorage } from '../long-take/storage'

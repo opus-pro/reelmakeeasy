@@ -1,6 +1,6 @@
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { type ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import type { Content } from '@reelmakeeasy/common/llm'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import { type ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import type { Content } from '@storytake/common/llm'
 
 import {
   buildLongTakeAssetManagerFallback,

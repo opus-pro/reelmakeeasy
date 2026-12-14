@@ -16,11 +16,11 @@ import {
   NO_TEXT_LINE,
   STAMP_MAX_CHARS,
   validateBeatLoopStoryboard,
-} from '@reelmakeeasy/common/long-take/beat-loop-craft'
+} from '@storytake/common/long-take/beat-loop-craft'
 
 import { BEAT_LOOP_SKILL_NAME, renderBeatLoopSkill } from './beat-loop-skill'
 
-const CHECKED_IN = path.resolve(__dirname, '../../../../../../skills/reelmakeeasy-beat-loop/SKILL.md')
+const CHECKED_IN = path.resolve(__dirname, '../../../../../../skills/storytake-beat-loop/SKILL.md')
 
 /** The text of one `## ` section, up to the next one. */
 function section(skill: string, heading: string): string {
@@ -43,7 +43,7 @@ describe('renderBeatLoopSkill', () => {
     expect(skill.split('\n')[3]).toBe('---')
   })
 
-  it("keeps the owner's sections 1-4, 6, 7 and 10, and leaves out what ReelMakeEasy does itself", () => {
+  it("keeps the owner's sections 1-4, 6, 7 and 10, and leaves out what Storytake does itself", () => {
     for (const heading of [
       '1. What the pipeline needs',
       '2. Story structure',
@@ -140,7 +140,7 @@ describe('renderBeatLoopSkill', () => {
     for (const camera of [...HIT_CAMERAS, ...CUT_CAMERAS]) expect(howTo).toContain(camera)
     expect(howTo).toContain(`${NARRATION_WORDS.min}–${NARRATION_WORDS.max} words`)
     expect(howTo).toContain(`at most ${STAMP_MAX_CHARS} characters`)
-    // On Gemini, "newsprint" made Omni paint lettered pages; ReelMakeEasy blanks it there.
+    // On Gemini, "newsprint" made Omni paint lettered pages; Storytake blanks it there.
     expect(howTo).toMatch(/newsprint/)
     expect(howTo).toMatch(/blank/)
   })

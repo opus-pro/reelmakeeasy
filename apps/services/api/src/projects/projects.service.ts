@@ -1,32 +1,32 @@
 // Internal deps
 import { Asset } from '@agent-lib/types/storyloader'
-import { Prisma, ProjectLifecycleStatus } from '@reelmakeeasy/api-db'
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { LOCAL_USER_EMAIL } from '@reelmakeeasy/common/auth/local-identity'
-import { ProjectDeletedEvent } from '@reelmakeeasy/common/events/project.events'
-import { KvStore } from '@reelmakeeasy/common/kv/store'
-import { logger } from '@reelmakeeasy/common/logger'
-import { getLongTakeStatusKey } from '@reelmakeeasy/common/long-take'
-import { sanitizeCameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
+import { Prisma, ProjectLifecycleStatus } from '@storytake/api-db'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { LOCAL_USER_EMAIL } from '@storytake/common/auth/local-identity'
+import { ProjectDeletedEvent } from '@storytake/common/events/project.events'
+import { KvStore } from '@storytake/common/kv/store'
+import { logger } from '@storytake/common/logger'
+import { getLongTakeStatusKey } from '@storytake/common/long-take'
+import { sanitizeCameraStyle } from '@storytake/common/long-take/camera-craft'
 import {
   MUSIC_NOTE_MAX_LENGTH,
   MUSIC_TRACK_ID_MAX_LENGTH,
   sanitizeMusicSource,
-} from '@reelmakeeasy/common/long-take/music-craft'
-import { parseModelSelectorAnalyticsTier } from '@reelmakeeasy/common/model-config/model-selector-analytics-tier'
-import { pushOrgProjectEvent } from '@reelmakeeasy/common/sse/org-project-event'
+} from '@storytake/common/long-take/music-craft'
+import { parseModelSelectorAnalyticsTier } from '@storytake/common/model-config/model-selector-analytics-tier'
+import { pushOrgProjectEvent } from '@storytake/common/sse/org-project-event'
 import {
   filesBaseUrl,
   storeUriToUrl,
   toSavedAddress,
   toSavedAddresses,
   toSavedAddressesInText,
-} from '@reelmakeeasy/common/storage/address'
-import { UserInfo } from '@reelmakeeasy/common/types/user'
-import { VideoScript } from '@reelmakeeasy/common/types/video-script'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+} from '@storytake/common/storage/address'
+import { UserInfo } from '@storytake/common/types/user'
+import { VideoScript } from '@storytake/common/types/video-script'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import {
   BadRequestException,
   ForbiddenException,

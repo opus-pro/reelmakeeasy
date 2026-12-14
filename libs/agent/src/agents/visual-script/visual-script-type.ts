@@ -40,7 +40,7 @@ export const GlobalConstraintsSchema = z.object({
     .string()
     .optional()
     .describe(
-      'BCP-47 tag of the source script (voice-over) language. Always "en" for now: ReelMakeEasy is English-only until the caption render fonts cover other scripts (the planner runtime pins any other value to "en"). Used downstream to keep on-screen typography in the script language.',
+      'BCP-47 tag of the source script (voice-over) language. Always "en" for now: Storytake is English-only until the caption render fonts cover other scripts (the planner runtime pins any other value to "en"). Used downstream to keep on-screen typography in the script language.',
     ),
 })
 

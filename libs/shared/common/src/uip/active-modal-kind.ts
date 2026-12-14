@@ -5,8 +5,8 @@
  * backend (`Message.sent_from` in `libs/uip-planner-runtime/src/types.ts`,
  * validated via `@IsIn` in `uip.dto.ts`) -- moved here so drift
  * between the two is a type error instead of a convention.
- * Safe in workflow code: importable as a value from `@reelmakeeasy/common` without
- * pulling in `@reelmakeeasy/uip-planner-runtime`'s Node-only runtime.
+ * Safe in workflow code: importable as a value from `@storytake/common` without
+ * pulling in `@storytake/uip-planner-runtime`'s Node-only runtime.
  */
 export const ACTIVE_MODAL_KIND_VALUES = [
   'assets',

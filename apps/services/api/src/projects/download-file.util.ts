@@ -1,6 +1,6 @@
-import { VIDEO_NOT_RENDERED_ERROR_CODE } from '@reelmakeeasy/common/long-take/video-not-rendered'
-import { isStoreUri, storedFileKey, storeKeyOf } from '@reelmakeeasy/common/storage/address'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { VIDEO_NOT_RENDERED_ERROR_CODE } from '@storytake/common/long-take/video-not-rendered'
+import { isStoreUri, storedFileKey, storeKeyOf } from '@storytake/common/storage/address'
+import { fileStore } from '@storytake/common/storage/file-store'
 import { NotFoundException } from '@nestjs/common'
 
 /**

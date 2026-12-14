@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { Logger } from '@reelmakeeasy/common/logger'
-import { motionReelTrack, motionReelTracks } from '@reelmakeeasy/common/motion-reel/music'
+import { Logger } from '@storytake/common/logger'
+import { motionReelTrack, motionReelTracks } from '@storytake/common/motion-reel/music'
 import {
   DEFAULT_MOTION_REEL_LENGTH,
   DEFAULT_MOTION_REEL_RATIO,
@@ -14,18 +14,18 @@ import {
   type MotionMusicEngine,
   motionMusicEngineOf,
   type MotionReelSetup,
-} from '@reelmakeeasy/common/motion-reel/reel-config'
+} from '@storytake/common/motion-reel/reel-config'
 import {
   DEFAULT_MOTION_REEL_TYPE,
   MOTION_REEL_TYPE_INFO,
   MOTION_REEL_TYPES,
   motionReelTypeOf,
-} from '@reelmakeeasy/common/motion-reel/reel-type'
-import { VIDEO_DETAIL_LABEL, VIDEO_DETAILS } from '@reelmakeeasy/common/motion-reel/video-detail'
-import { storeUri } from '@reelmakeeasy/common/storage/address'
-import { presetPath, presetUrl } from '@reelmakeeasy/common/storage/presets'
-import { uploadToStore } from '@reelmakeeasy/common/storage/stored-files'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/motion-reel/reel-type'
+import { VIDEO_DETAIL_LABEL, VIDEO_DETAILS } from '@storytake/common/motion-reel/video-detail'
+import { storeUri } from '@storytake/common/storage/address'
+import { presetPath, presetUrl } from '@storytake/common/storage/presets'
+import { uploadToStore } from '@storytake/common/storage/stored-files'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   type AgentMotionOptions,
   type AgentMotionSetupView,
@@ -364,7 +364,7 @@ export class MotionReelService {
   /**
    * Readies the reel's project in the chat's folder (installing Remotion the first time) and
    * reads its reference: what the setup card and an Advanced chat's motion_setup both do.
-   * Progress is ReelMakeEasy talking (a plain message); a reference that can't be read is a
+   * Progress is Storytake talking (a plain message); a reference that can't be read is a
    * notice, and the reel goes on without it.
    */
   private async ready(

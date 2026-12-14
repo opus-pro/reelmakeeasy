@@ -1,12 +1,12 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import type { Content } from '@reelmakeeasy/common/llm'
-import { readLongTakeStyleReferenceUris } from '@reelmakeeasy/common/long-take/style-reference'
-import type { LongTakeAdmissionTier } from '@reelmakeeasy/common/long-take/types'
-import type { ImageSizeTier } from '@reelmakeeasy/common/media/types'
-import type { JudgeContext } from '@reelmakeeasy/story-mode-judges'
+import { JobContext } from '@storytake/common/job-context'
+import type { Content } from '@storytake/common/llm'
+import { readLongTakeStyleReferenceUris } from '@storytake/common/long-take/style-reference'
+import type { LongTakeAdmissionTier } from '@storytake/common/long-take/types'
+import type { ImageSizeTier } from '@storytake/common/media/types'
+import type { JudgeContext } from '@storytake/story-mode-judges'
 import sharp from 'sharp'
 import { v4 as uuidV4 } from 'uuid'
 

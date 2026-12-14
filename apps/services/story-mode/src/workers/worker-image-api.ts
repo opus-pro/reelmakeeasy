@@ -1,14 +1,14 @@
-import { wrapActivitiesWithContext } from '@reelmakeeasy/common/agent-v2/util/activity-context-wrapper'
+import { wrapActivitiesWithContext } from '@storytake/common/agent-v2/util/activity-context-wrapper'
 import {
   generateLongTakeAnchorAssets,
   generateLongTakeKeyframe,
   generateLongTakeSingleRawAnchorAsset,
-} from '@reelmakeeasy/story-mode-runtime/activities'
+} from '@storytake/story-mode-runtime/activities'
 import {
   getConfigs,
   MAX_TASK_QUEUE_ACTIVITIES_PER_SECOND,
   TASK_QUEUES,
-} from '@reelmakeeasy/story-mode-runtime/constants'
+} from '@storytake/story-mode-runtime/constants'
 
 const imageApiActivities = {
   generateLongTakeAnchorAssets,

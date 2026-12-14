@@ -1,12 +1,12 @@
-import type { UipSessionWorkflowParams } from '@reelmakeeasy/uip-planner-runtime'
+import type { UipSessionWorkflowParams } from '@storytake/uip-planner-runtime'
 
 import type { ProjectAndPersistInput } from '../../activities/uip-v2/project-and-persist'
 
 import { sessionSyncLoop } from './sync-loop'
 import type { AgentEvent, WorkflowState } from './types'
 
-jest.mock('@reelmakeeasy/workflow-engine/workflow', () => ({
-  ...jest.requireActual('@reelmakeeasy/workflow-engine/workflow'),
+jest.mock('@storytake/workflow-engine/workflow', () => ({
+  ...jest.requireActual('@storytake/workflow-engine/workflow'),
   // Wake the loop at once instead of waiting inside a workflow context.
   condition: jest.fn(async () => true),
 }))

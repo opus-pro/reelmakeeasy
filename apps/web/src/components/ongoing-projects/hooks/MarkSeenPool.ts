@@ -1,6 +1,6 @@
-import { CoalescingQueue } from '@reelmakeeasy/common/utils/coalescing-queue'
-import { createDeferred } from '@reelmakeeasy/common/utils/deferred-promise'
-import { createWeakMapFn } from '@reelmakeeasy/common/utils/memo-fn'
+import { CoalescingQueue } from '@storytake/common/utils/coalescing-queue'
+import { createDeferred } from '@storytake/common/utils/deferred-promise'
+import { createWeakMapFn } from '@storytake/common/utils/memo-fn'
 
 import { markProjectsSeen } from '@/hooks/projects-query-utils'
 import type { FetchApiDomain } from '@/hooks/useApi'

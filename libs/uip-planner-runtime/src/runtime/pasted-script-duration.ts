@@ -1,8 +1,8 @@
 import {
   SCRIPT_CJK_CHARS_PER_MINUTE,
   SCRIPT_WORDS_PER_MINUTE,
-} from '@reelmakeeasy/common/story-mode/long-video-attribution'
-import { EXPANDED_STORY_MODE_LIMITS } from '@reelmakeeasy/common/story-mode/user-limits'
+} from '@storytake/common/story-mode/long-video-attribution'
+import { EXPANDED_STORY_MODE_LIMITS } from '@storytake/common/story-mode/user-limits'
 
 import { countWords } from '../word-budget'
 

@@ -1,4 +1,4 @@
-import { assertGenerationReady, currentGenerationProvider } from '@reelmakeeasy/llm/registry'
+import { assertGenerationReady, currentGenerationProvider } from '@storytake/llm/registry'
 
 import { hasElevenLabsKey } from '../elevenlabs/key'
 import { localSttSupports } from '../tts/local-tts'

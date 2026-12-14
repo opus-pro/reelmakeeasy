@@ -128,7 +128,7 @@ const VALID_PROVIDER_CODES: ReadonlySet<string> = new Set(PROVIDER_CODE_LIST)
  * `providerCode`. Returns undefined when the error doesn't match the shape.
  *
  * This handles cross-package boundaries where `instanceof ProviderError` fails
- * because another package and `@reelmakeeasy/common` each define their own class.
+ * because another package and `@storytake/common` each define their own class.
  */
 export function asProviderErrorShape(error: unknown): ProviderErrorShape | undefined {
   if (!(error instanceof Error)) {

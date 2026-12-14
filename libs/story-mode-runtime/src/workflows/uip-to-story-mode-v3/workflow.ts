@@ -20,10 +20,10 @@
  * chain is reused verbatim from V2.
  */
 
-import { resolveLongTakeGenerationPromptRoute } from '@reelmakeeasy/common/long-take/prompt-route-generation'
-import type { AspectRatio } from '@reelmakeeasy/common/media/types'
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-context'
-import { workflowInfo } from '@reelmakeeasy/workflow-engine/workflow'
+import { resolveLongTakeGenerationPromptRoute } from '@storytake/common/long-take/prompt-route-generation'
+import type { AspectRatio } from '@storytake/common/media/types'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-context'
+import { workflowInfo } from '@storytake/workflow-engine/workflow'
 
 import type { LongTakePromptRoute } from '../../long-take-prompt-router'
 import { createWorkflowLogger } from '../../utilities/workflow-logger'

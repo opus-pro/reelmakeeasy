@@ -1,4 +1,4 @@
-import { KvModule } from '@reelmakeeasy/common/kv'
+import { KvModule } from '@storytake/common/kv'
 import { Module } from '@nestjs/common'
 
 import { ScheduledJobRegistryService } from './scheduled-job-registry.service'

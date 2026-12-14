@@ -1,5 +1,5 @@
-import { withWorkflowRevival } from '@reelmakeeasy/common/workflow/workflow-revival'
-import { WorkflowNotFoundError } from '@reelmakeeasy/workflow-engine/common'
+import { withWorkflowRevival } from '@storytake/common/workflow/workflow-revival'
+import { WorkflowNotFoundError } from '@storytake/workflow-engine/common'
 
 describe('withWorkflowRevival', () => {
   it('returns the result without restarting when the operation succeeds', async () => {

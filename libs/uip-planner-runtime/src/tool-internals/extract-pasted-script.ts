@@ -14,8 +14,8 @@
 
 import { randomUUID } from 'node:crypto'
 
-import { completion } from '@reelmakeeasy/common/llm/completion'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { completion } from '@storytake/common/llm/completion'
+import { createSubLogger } from '@storytake/common/logger'
 import { z } from 'zod'
 
 import { PLANNER_TOOL_MODELS_LIGHT } from '../model-config'

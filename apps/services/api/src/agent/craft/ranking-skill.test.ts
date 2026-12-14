@@ -5,7 +5,7 @@ import { AGENT_TOOLS } from '../tools/agent-tools'
 
 import { RANKING_SKILL_NAME, renderRankingSkill } from './ranking-skill'
 
-const CHECKED_IN = path.resolve(__dirname, '../../../../../../skills/reelmakeeasy-ranking/SKILL.md')
+const CHECKED_IN = path.resolve(__dirname, '../../../../../../skills/storytake-ranking/SKILL.md')
 
 describe('renderRankingSkill', () => {
   const skill = renderRankingSkill()

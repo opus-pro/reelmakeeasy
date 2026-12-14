@@ -1,4 +1,4 @@
-import type { ModelRegistryFile } from '@reelmakeeasy/llm/registry'
+import type { ModelRegistryFile } from '@storytake/llm/registry'
 
 import { beatLoopClipModels, noBeatLoopModelMessage } from './providers'
 

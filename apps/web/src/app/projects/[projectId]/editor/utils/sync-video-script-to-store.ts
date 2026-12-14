@@ -4,7 +4,7 @@ import {
   MediaTrack,
   TemplateAssetTrack,
   VideoScript,
-} from '@reelmakeeasy/common/types/video-script'
+} from '@storytake/common/types/video-script'
 import { Setter } from 'jotai'
 
 import { TemplateTrackDel } from '@/app/projects/[projectId]/editor/instances/template/track'

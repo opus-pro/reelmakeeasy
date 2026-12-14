@@ -62,19 +62,19 @@ describe('animation looks', () => {
     const avatar = animationLook('avatar')!
     const pixel = renderLookCard(avatar, animationLook('8bit'))
     expect(pixel).toMatch(/^# Look: Avatar explainer, in Pixel art/)
-    expect(pixel).toContain('reelmakeeasy-animation-avatar')
-    expect(pixel).toContain('reelmakeeasy-animation-8bit')
+    expect(pixel).toContain('storytake-animation-avatar')
+    expect(pixel).toContain('storytake-animation-8bit')
     expect(pixel).toContain('PixelTalkingHead')
     // 2D and 3D hosts bring their own sets: the avatar skill alone.
     const flat = renderLookCard(avatar, animationLook('2d'))
     expect(flat).toMatch(/^# Look: Avatar explainer, in 2D/)
-    expect(flat).not.toContain('reelmakeeasy-animation-2d')
+    expect(flat).not.toContain('storytake-animation-2d')
     expect(ANIMATION_STYLES.map((l) => l.id)).toEqual(['2d', '3d', '8bit'])
   })
 
   it('names its skill and palette on the look card', () => {
     const card = renderLookCard(animationLook('8bit')!)
-    expect(card).toContain('reelmakeeasy-animation-8bit')
+    expect(card).toContain('storytake-animation-8bit')
     for (const colour of animationLook('8bit')!.palette) expect(card).toContain(colour)
   })
 })

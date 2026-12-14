@@ -1,13 +1,13 @@
-import { Logger } from '@reelmakeeasy/common/logger'
+import { Logger } from '@storytake/common/logger'
 import type {
   GenerationResolution,
   ImageSizeTier,
   VideoResolution,
-} from '@reelmakeeasy/common/media/types'
+} from '@storytake/common/media/types'
 import {
   isValidImageSizeTier,
   isValidVideoResolution,
-} from '@reelmakeeasy/common/model-config/story-mode-generation-resolution-config.zod'
+} from '@storytake/common/model-config/story-mode-generation-resolution-config.zod'
 
 const logger = new Logger('story-mode:long-take-generation-resolution')
 

@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 
-import { presetPackUri, presetPath } from '@reelmakeeasy/common/storage/presets'
+import { presetPackUri, presetPath } from '@storytake/common/storage/presets'
 
 const STYLES_FILE = 'story-mode/styles.json'
 

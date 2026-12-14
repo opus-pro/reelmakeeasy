@@ -6,7 +6,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { Context as ActivityContext } from '@reelmakeeasy/workflow-engine/activity'
+import { Context as ActivityContext } from '@storytake/workflow-engine/activity'
 
 import { isAgentV2 } from '../../constant/agent-v2'
 import { logger } from '../../logger'

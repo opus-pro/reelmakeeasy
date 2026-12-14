@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { keyIsUnder, parseStoreUri, storeUri, toSavedAddress } from '@reelmakeeasy/common/storage/address'
-import { dataDir, filePath, fileStore } from '@reelmakeeasy/common/storage/file-store'
+import { keyIsUnder, parseStoreUri, storeUri, toSavedAddress } from '@storytake/common/storage/address'
+import { dataDir, filePath, fileStore } from '@storytake/common/storage/file-store'
 import {
   type LibrarySound,
   type LibrarySoundPatch,

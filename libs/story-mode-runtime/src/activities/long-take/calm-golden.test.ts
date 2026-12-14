@@ -3,16 +3,16 @@ import { createHash } from 'node:crypto'
 import {
   hailuoGenerationSeconds,
   retimeMaxSpeedFor,
-} from '@reelmakeeasy/common/long-take/camera-craft'
-import { buildLongTakeBeatSheetExpertPrompt } from '@reelmakeeasy/common/long-take/prompts/long-take-beat-sheet-expert-prompt'
-import { buildLongTakeVisualScriptPrompt } from '@reelmakeeasy/common/long-take/prompts/long-take-visual-script-prompt'
+} from '@storytake/common/long-take/camera-craft'
+import { buildLongTakeBeatSheetExpertPrompt } from '@storytake/common/long-take/prompts/long-take-beat-sheet-expert-prompt'
+import { buildLongTakeVisualScriptPrompt } from '@storytake/common/long-take/prompts/long-take-visual-script-prompt'
 import {
   buildLongTakeWorldBibleEnrichedExpertPrompt,
   buildLongTakeWorldBibleExpertPrompt,
-} from '@reelmakeeasy/common/long-take/prompts/long-take-world-bible-expert-prompt'
-import { RETIME_MAX_SPEED_MULTIPLIER } from '@reelmakeeasy/common/utils/retime-constants'
-import { videoModelCapabilities } from '@reelmakeeasy/common/video-models/registry'
-import { snapDuration } from '@reelmakeeasy/llm/registry'
+} from '@storytake/common/long-take/prompts/long-take-world-bible-expert-prompt'
+import { RETIME_MAX_SPEED_MULTIPLIER } from '@storytake/common/utils/retime-constants'
+import { videoModelCapabilities } from '@storytake/common/video-models/registry'
+import { snapDuration } from '@storytake/llm/registry'
 
 import { buildLongTakeKeyframePromptsFromVisualScriptPrompt } from '../prompts/long-take-keyframe-prompts-from-visual-script-prompt'
 

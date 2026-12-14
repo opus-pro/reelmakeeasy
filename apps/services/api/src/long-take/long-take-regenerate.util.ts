@@ -9,21 +9,21 @@
 // workflow start; the slim LongTakeRegenerateWorkflow copies
 // the source artifacts and re-runs only transitions + render, unchanged.
 
-import type { InputJsonValue } from '@reelmakeeasy/api-db'
-import { readCaptionStyleSettings } from '@reelmakeeasy/common/adapters/caption/caption-style'
-import { STORY_LOADER_PATHS } from '@reelmakeeasy/common/agent-v2/paths'
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import { sanitizeCameraStyle } from '@reelmakeeasy/common/long-take/camera-craft'
-import { sanitizeGenerationResolution } from '@reelmakeeasy/common/model-config/story-mode-generation-resolution-config.zod'
-import type { UserInfo } from '@reelmakeeasy/common/types/user'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { deleteStoredFile } from '@reelmakeeasy/common/storage/stored-files'
+import type { InputJsonValue } from '@storytake/api-db'
+import { readCaptionStyleSettings } from '@storytake/common/adapters/caption/caption-style'
+import { STORY_LOADER_PATHS } from '@storytake/common/agent-v2/paths'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import { sanitizeCameraStyle } from '@storytake/common/long-take/camera-craft'
+import { sanitizeGenerationResolution } from '@storytake/common/model-config/story-mode-generation-resolution-config.zod'
+import type { UserInfo } from '@storytake/common/types/user'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { deleteStoredFile } from '@storytake/common/storage/stored-files'
 import {
   getDefaultVideoModelId,
   validateVideoModelId,
-} from '@reelmakeeasy/common/veo3/video-model-selection'
-import { createClient } from '@reelmakeeasy/common/workflow/client'
-import { getWorkflowId } from '@reelmakeeasy/common/workflow/workflow-id'
+} from '@storytake/common/veo3/video-model-selection'
+import { createClient } from '@storytake/common/workflow/client'
+import { getWorkflowId } from '@storytake/common/workflow/workflow-id'
 import { BadRequestException, ForbiddenException, UnauthorizedException } from '@nestjs/common'
 import type { CaptionStyleSettings } from '@shared/types/api/caption-style'
 import type { ProjectForBackend, ProjectStage } from '@shared/types/api/project'

@@ -1,10 +1,10 @@
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { STORY_MODE_ADMISSION_TIER } from '@reelmakeeasy/common/long-take/queue-admission'
-import { parseModelSelectorAnalyticsTier } from '@reelmakeeasy/common/model-config/model-selector-analytics-tier'
-import { sanitizeGenerationResolution } from '@reelmakeeasy/common/model-config/story-mode-generation-resolution-config.zod'
-import { runWithContext } from '@reelmakeeasy/common/utils/req-ctx'
-import { resolveTaskQueueForClient } from '@reelmakeeasy/common/workflow/task-queue'
-import { getWorkflowId } from '@reelmakeeasy/common/workflow/workflow-id'
+import { createSubLogger } from '@storytake/common/logger'
+import { STORY_MODE_ADMISSION_TIER } from '@storytake/common/long-take/queue-admission'
+import { parseModelSelectorAnalyticsTier } from '@storytake/common/model-config/model-selector-analytics-tier'
+import { sanitizeGenerationResolution } from '@storytake/common/model-config/story-mode-generation-resolution-config.zod'
+import { runWithContext } from '@storytake/common/utils/req-ctx'
+import { resolveTaskQueueForClient } from '@storytake/common/workflow/task-queue'
+import { getWorkflowId } from '@storytake/common/workflow/workflow-id'
 import {
   brandStagedAssetsToUploads,
   dedupeUploadedAssets,
@@ -12,8 +12,8 @@ import {
   resolvePromptRouteForSession,
   type Spec,
   type UploadedAsset,
-} from '@reelmakeeasy/uip-planner-runtime'
-import type { Client } from '@reelmakeeasy/workflow-engine/client'
+} from '@storytake/uip-planner-runtime'
+import type { Client } from '@storytake/workflow-engine/client'
 import { BadRequestException, NotFoundException } from '@nestjs/common'
 
 import type { PrismaService } from '../prisma/prisma.service'
@@ -57,8 +57,8 @@ import {
   pronunciationDictOption,
 } from './uip-pronunciation-instructions'
 import type { UipSessionState } from './uip-timeline-types'
-import { fileStore } from '@reelmakeeasy/common/storage/file-store'
-import { isStoreUri, storeUri } from '@reelmakeeasy/common/storage/stored-files'
+import { fileStore } from '@storytake/common/storage/file-store'
+import { isStoreUri, storeUri } from '@storytake/common/storage/stored-files'
 
 const logger = createSubLogger('uip-service')
 

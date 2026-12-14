@@ -16,7 +16,7 @@ import {
 } from './common'
 import type { BeatGrid } from './music-pacing'
 import { createLongTakeStorage } from './storage'
-import { isStoreUri } from '@reelmakeeasy/common/storage/stored-files'
+import { isStoreUri } from '@storytake/common/storage/stored-files'
 
 // The librosa beat-grid CLI lives in python/music_pacing/beat_grid.py. The dedicated analysis
 // worker image (follow-up PR) sets these env vars to the bundled interpreter + package dir;

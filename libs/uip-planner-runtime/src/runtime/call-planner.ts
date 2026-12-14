@@ -6,10 +6,10 @@
  * call-planner.test.ts sibling.
  */
 
-import { completion, completionWithMeta } from '@reelmakeeasy/common/llm/completion'
-import type { Model } from '@reelmakeeasy/common/llm/models'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import type { Content } from '@reelmakeeasy/llm'
+import { completion, completionWithMeta } from '@storytake/common/llm/completion'
+import type { Model } from '@storytake/common/llm/models'
+import { createSubLogger } from '@storytake/common/logger'
+import type { Content } from '@storytake/llm'
 
 import {
   buildContextPayload,

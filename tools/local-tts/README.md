@@ -1,6 +1,6 @@
 # Local voices
 
-Kokoro and Qwen3-TTS running on your own machine, so those voices cost nothing. `pnpm reelmakeeasy setup` installs this and `pnpm reelmakeeasy start` (or `pnpm dev`) starts it (the `[tts]` lines). Without it, the same voices run on fal and are billed there. The same server can also time captions with Whisper and a forced aligner (see [Speech to text](#speech-to-text)).
+Kokoro and Qwen3-TTS running on your own machine, so those voices cost nothing. `pnpm storytake setup` installs this and `pnpm storytake start` (or `pnpm dev`) starts it (the `[tts]` lines). Without it, the same voices run on fal and are billed there. The same server can also time captions with Whisper and a forced aligner (see [Speech to text](#speech-to-text)).
 
 ## What runs where
 
@@ -21,7 +21,7 @@ Qwen3 also needs enough memory, so setup and the server both check before using 
 | Apple Silicon | 24 GB RAM | 36 GB RAM |
 | NVIDIA (Windows, Linux) | 8 GB GPU memory and 32 GB RAM | — |
 
-Below the minimum, setup installs Kokoro only (~0.4 GB), and the server never loads Qwen3 even if it was installed earlier, so Qwen voices use fal. Between the minimum and the recommended RAM, the server keeps one Qwen3 model loaded at a time. `pnpm reelmakeeasy doctor` shows the detected memory and the decision.
+Below the minimum, setup installs Kokoro only (~0.4 GB), and the server never loads Qwen3 even if it was installed earlier, so Qwen voices use fal. Between the minimum and the recommended RAM, the server keeps one Qwen3 model loaded at a time. `pnpm storytake doctor` shows the detected memory and the decision.
 
 ### Memory
 
@@ -95,23 +95,23 @@ Licences: Whisper and its MLX and CTranslate2 conversions are MIT, the Qwen3 ali
 
 ## Where the models come from
 
-Every voice model is on Hugging Face under **Apache-2.0**, and the speech-to-text models under MIT or Apache-2.0. None is gated or private, so they download anonymously: **no Hugging Face account and no token**. Setup sets `HF_HOME=.reelmakeeasy/models/huggingface`, which puts every download in one place. `pnpm reelmakeeasy start` (or `pnpm dev`) then runs the server with `HF_HUB_OFFLINE=1`, so it never touches the network. Behind a firewall, point `HF_ENDPOINT` at a mirror.
+Every voice model is on Hugging Face under **Apache-2.0**, and the speech-to-text models under MIT or Apache-2.0. None is gated or private, so they download anonymously: **no Hugging Face account and no token**. Setup sets `HF_HOME=.storytake/models/huggingface`, which puts every download in one place. `pnpm storytake start` (or `pnpm dev`) then runs the server with `HF_HUB_OFFLINE=1`, so it never touches the network. Behind a firewall, point `HF_ENDPOINT` at a mirror.
 
-Apache-2.0 would also allow ReelMakeEasy to re-host the weights, for example alongside the preset pack. That isn't needed, because Hugging Face serves them anonymously and faster than a release asset. The other pieces come from PyPI, plus spaCy's English model (MIT, from GitHub releases), which Kokoro uses for pronunciation.
+Apache-2.0 would also allow Storytake to re-host the weights, for example alongside the preset pack. That isn't needed, because Hugging Face serves them anonymously and faster than a release asset. The other pieces come from PyPI, plus spaCy's English model (MIT, from GitHub releases), which Kokoro uses for pronunciation.
 
 ## Voice cloning
 
-Qwen3-TTS clones a voice from reference speech plus the text spoken in it. Upstream quotes 3 seconds, but ReelMakeEasy asks for **at least 10 seconds**, since that's where the likeness holds. It accepts up to 5 minutes and trims anything longer. The API transcribes the sample itself, so recording can stop at any point in the script. When no transcript is available, it clones from the audio alone, at lower quality.
+Qwen3-TTS clones a voice from reference speech plus the text spoken in it. Upstream quotes 3 seconds, but Storytake asks for **at least 10 seconds**, since that's where the likeness holds. It accepts up to 5 minutes and trims anything longer. The API transcribes the sample itself, so recording can stop at any point in the script. When no transcript is available, it clones from the audio alone, at lower quality.
 
-ReelMakeEasy is English-only for now (see AGENTS.md), so clones and designed voices speak English. A sample recorded in another language still clones; the voice then speaks English with that speaker's timbre.
+Storytake is English-only for now (see AGENTS.md), so clones and designed voices speak English. A sample recorded in another language still clones; the voice then speaks English with that speaker's timbre.
 
 A saved Qwen voice is stored as `voice-clones/<user>/qwen3/<id>.wav` (24 kHz mono) plus its transcript. Local synthesis reads those directly. If a job ever falls back to fal, the API makes a fal speaker embedding from the same audio (`<id>.safetensors`) and keeps it.
 
 ## Running it by hand
 
 ```bash
-.reelmakeeasy/local-tts/venv/bin/python tools/local-tts/local_tts.py detect
-.reelmakeeasy/local-tts/venv/bin/python tools/local-tts/local_tts.py serve --port 5019
+.storytake/local-tts/venv/bin/python tools/local-tts/local_tts.py detect
+.storytake/local-tts/venv/bin/python tools/local-tts/local_tts.py serve --port 5019
 curl -s localhost:5019/health
 curl -s localhost:5019/v1/speech -H 'content-type: application/json' \
   -d '{"engine":"kokoro","text":"Hello there","voice":"af_heart"}' -o hello.wav
@@ -122,4 +122,4 @@ curl -s localhost:5019/v1/align -H 'content-type: application/json' \
 
 `local_tts.py selftest` runs the unit tests (fake models, nothing loaded) and checks that this backend's speech-to-text libraries import. Outside the venv, `python -m unittest discover -s tools/local-tts` needs only numpy.
 
-To use a server on another machine (say, a GPU box), set `LOCAL_TTS_URL` in `.env`. `pnpm reelmakeeasy start` (or `pnpm dev`) then uses it instead of starting one.
+To use a server on another machine (say, a GPU box), set `LOCAL_TTS_URL` in `.env`. `pnpm storytake start` (or `pnpm dev`) then uses it instead of starting one.

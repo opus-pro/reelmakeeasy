@@ -7,7 +7,7 @@ import {
   generationNotReadyMessage,
   generationProviderReady,
   resetGenerationProviderForTesting,
-} from '@reelmakeeasy/llm/registry'
+} from '@storytake/llm/registry'
 import { BadRequestException, ConflictException } from '@nestjs/common'
 import type { AgentStatusResponse, HarnessStatus } from '@shared/types/api/agent'
 import type { SetupKeys, SetupStatus } from '@shared/types/api/setup'

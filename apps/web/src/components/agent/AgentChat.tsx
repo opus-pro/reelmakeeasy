@@ -1,10 +1,10 @@
 'use client'
 
 import {
-  REELMAKEEASY_MESSAGE_PREFIX,
+  STORYTAKE_MESSAGE_PREFIX,
   type Transcript,
   type TranscriptEntry,
-} from '@reelmakeeasy/common/codex-agent/agent-transcript'
+} from '@storytake/common/codex-agent/agent-transcript'
 import {
   type AgentAnswers,
   type AgentMode,
@@ -241,7 +241,7 @@ function TranscriptRow({
   setupAnimation: AgentSessionState['setupAnimation']
   /** Sends a Motion Reel's setup card. */
   setupMotionReel: AgentSessionState['setupMotionReel']
-  /** Set on ReelMakeEasy's "Your video is being made" message: the video it follows. */
+  /** Set on Storytake's "Your video is being made" message: the video it follows. */
   startedProjectId?: string
   /** Question ids whose answer the server accepted, before `question_answered` arrives. */
   submittedIds: ReadonlySet<string>
@@ -456,10 +456,10 @@ export function AgentChat({
   const lastEntry = transcript.entries[transcript.entries.length - 1]
   // The question wait needs no line of its own: the card is the prompt.
   const waitingOnCard = !!activity && openQuestions.some((q) => q.id === activity.id)
-  // A Codex message streaming in already shows Codex is busy. A ReelMakeEasy note (e.g. "Let's
+  // A Codex message streaming in already shows Codex is busy. A Storytake note (e.g. "Let's
   // find you an idea") doesn't: the work it announces is still to come, so the line stays.
   const codexTalking =
-    lastEntry?.kind === 'assistant' && !lastEntry.id.startsWith(REELMAKEEASY_MESSAGE_PREFIX)
+    lastEntry?.kind === 'assistant' && !lastEntry.id.startsWith(STORYTAKE_MESSAGE_PREFIX)
   const showWorkingIndicator =
     transcript.working && (activity !== null || !codexTalking) && !waitingOnCard
   // A Motion Reel's to-do list is in its Tasks panel, beside the chat.
@@ -481,7 +481,7 @@ export function AgentChat({
     if (focusComposerAt && !inputDisabled) composerRef.current?.focus()
   }, [focusComposerAt, inputDisabled])
   const text = inputDisabled ? '' : input.trim()
-  // A chat can be messaged while ReelMakeEasy's own card is open (Free chat, editing): text that
+  // A chat can be messaged while Storytake's own card is open (Free chat, editing): text that
   // names none of its options goes to the agent instead (`composerCard`).
   const { answer: typedAnswer, cardOrMessage } = composerCard(
     openQuestion,

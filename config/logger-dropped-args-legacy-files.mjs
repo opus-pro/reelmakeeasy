@@ -32,7 +32,7 @@ export const loggerDroppedArgsLegacyConfig = {
     'libs/story-mode-runtime/src/workflows/long-take/bgm-remux-workflow.ts',
     'libs/story-mode-runtime/src/workflows/story-mode-3-playground/workflow.ts',
   ],
-  name: 'reelmakeeasy/logger-dropped-args-legacy',
+  name: 'storytake/logger-dropped-args-legacy',
   rules: {
     '@nx/workspace-logger-no-dropped-args': 'off',
   },

@@ -7,10 +7,10 @@ export function getSwaggerEnabled(): boolean {
 
 export function setupSwagger(app: INestApplication) {
   const config = new DocumentBuilder()
-    .setTitle('ReelMakeEasy API')
-    .setDescription('API Specification for ReelMakeEasy')
+    .setTitle('Storytake API')
+    .setDescription('API Specification for Storytake')
     .setVersion('beta')
-    .addTag('reelmakeeasy')
+    .addTag('storytake')
     .build()
   const documentFactory = () => SwaggerModule.createDocument(app, config)
   SwaggerModule.setup('openapi', app, documentFactory, {

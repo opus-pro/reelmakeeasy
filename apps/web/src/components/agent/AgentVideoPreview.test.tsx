@@ -1,4 +1,4 @@
-import type { VideoScript } from '@reelmakeeasy/common/types/video-script'
+import type { VideoScript } from '@storytake/common/types/video-script'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 
 import type { AgentEngineCanvasProps, EngineUnavailableReason } from './AgentEngineCanvas'

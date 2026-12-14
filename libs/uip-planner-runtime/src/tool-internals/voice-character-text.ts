@@ -24,7 +24,7 @@
  * skip injection in that case (preserving current behavior).
  */
 
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
 import type { VoiceProfile } from '@shared/types/api/voice-profile'
 
 /**

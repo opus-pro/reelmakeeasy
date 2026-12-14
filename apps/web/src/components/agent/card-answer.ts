@@ -1,4 +1,4 @@
-import { splitRecommended } from '@reelmakeeasy/common/codex-agent/agent-storyboard'
+import { splitRecommended } from '@storytake/common/codex-agent/agent-storyboard'
 import type { AgentQuestion } from '@shared/types/api/agent'
 
 /** Lower case, single spaces, without end punctuation: how a typed option is compared. */
@@ -14,7 +14,7 @@ const normalized = (text: string) =>
  * answer the card at all (the text then goes to the agent as a message).
  * - Text naming an option (any case, without end punctuation or " (Recommended)") answers
  *   with that option's label.
- * - A card ReelMakeEasy asked with fixed options (no "Other", like "Make this loop?"), in a chat
+ * - A card Storytake asked with fixed options (no "Other", like "Make this loop?"), in a chat
  *   the user can message (`chat`), takes only an option: other text is for the agent, and the
  *   card stays open, so a question to the agent never answers the card by accident.
  * - Otherwise the text is the answer, as typed (the agent's own questions, whose turn waits
@@ -41,7 +41,7 @@ export function typedCardAnswer(
 /**
  * The composer and the open card it can answer (`single`: the one question of the newest open
  * card, null when there is none or it isn't one the composer answers): what the text answers
- * (`typedCardAnswer`; null sends it as a message), and whether the card is one of ReelMakeEasy's
+ * (`typedCardAnswer`; null sends it as a message), and whether the card is one of Storytake's
  * fixed ones in a chat (`cardOrMessage`), where typing can also message the agent.
  */
 export function composerCard(

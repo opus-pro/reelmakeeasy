@@ -31,13 +31,13 @@ import type {
   SessionControlCommand,
   Spec,
   UndoScope,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 // Deep import: resolveUndoCountByScope is NOT in the barrel (only the
 // side-effecting executeUndoLastInternal is). It is a pure function over
 // session.spec_history / transcript, so reusing it on the activity side keeps
 // the UNDO scope semantics (LAST_CHANGE / LAST_USER_TURN / COUNT) identical to
 // V1. Same deep-import posture as session-state.ts.
-import { resolveUndoCountByScope } from '@reelmakeeasy/uip-planner-runtime/runtime/session-runtime'
+import { resolveUndoCountByScope } from '@storytake/uip-planner-runtime/runtime/session-runtime'
 
 import type { AgentEvent, ArtifactSlot } from '../../workflows/uip-v2/types'
 

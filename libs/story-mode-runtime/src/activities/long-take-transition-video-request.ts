@@ -1,6 +1,6 @@
-import { Logger } from '@reelmakeeasy/common/logger'
-import type { GenVideoOutput } from '@reelmakeeasy/common/veo3/gen-video'
-import { resolveModel } from '@reelmakeeasy/llm/registry'
+import { Logger } from '@storytake/common/logger'
+import type { GenVideoOutput } from '@storytake/common/veo3/gen-video'
+import { resolveModel } from '@storytake/llm/registry'
 
 import {
   isValidTransitionVideoModel,

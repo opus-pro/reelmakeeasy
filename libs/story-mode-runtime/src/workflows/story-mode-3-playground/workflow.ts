@@ -13,7 +13,7 @@
  * slashed id would get treated as a real projectId by Mongo lookups, tracking
  * and accounting, so the isolation is a real (hidden) project instead.
  */
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-context'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-context'
 
 import { createWorkflowLogger } from '../../utilities/workflow-logger'
 import {

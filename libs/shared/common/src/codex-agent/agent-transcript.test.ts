@@ -341,7 +341,7 @@ describe('reduceTranscript', () => {
     expect(t.working).toBe(false)
   })
 
-  it("keeps a card ReelMakeEasy asked open when the agent's turn ends, expiring the agent's own", () => {
+  it("keeps a card Storytake asked open when the agent's turn ends, expiring the agent's own", () => {
     // make_beat_loop returns at once: its "Make it?" card arrives mid-turn and the turn ends
     // right after, while the server still waits for the answer.
     const t = run([
@@ -403,9 +403,9 @@ describe('reduceTranscript', () => {
   })
 
   it.each(['Codex stopped (exit 1)', 'Claude Code could not start: spawn ENOENT'])(
-    'keeps a server card open when the agent stops (%s): ReelMakeEasy still takes its answer',
+    'keeps a server card open when the agent stops (%s): Storytake still takes its answer',
     (reason) => {
-      // Only Stop, a deleted chat, a shutdown or a restart end ReelMakeEasy's cards, and each of
+      // Only Stop, a deleted chat, a shutdown or a restart end Storytake's cards, and each of
       // them sends question_expired: the agent's process ending is not one of them.
       const t = run([
         { id: 1, questionId: 'q1', questions, type: 'question' },
@@ -420,11 +420,11 @@ describe('reduceTranscript', () => {
     },
   )
 
-  it('expires a server card on a stop when ReelMakeEasy says so (question_expired)', () => {
+  it('expires a server card on a stop when Storytake says so (question_expired)', () => {
     const t = run([
       { id: 1, questionId: 'autonomous-loop-1', questions, server: true, type: 'question' },
       { id: 2, questionId: 'autonomous-loop-1', type: 'question_expired' },
-      { id: 3, reason: 'ReelMakeEasy restarted', status: 'stopped', type: 'session' },
+      { id: 3, reason: 'Storytake restarted', status: 'stopped', type: 'session' },
     ])
     expect(t.entries[0]).toEqual({
       id: 'autonomous-loop-1',

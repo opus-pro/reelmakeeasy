@@ -2,21 +2,21 @@ import { readFile, unlink } from 'node:fs/promises'
 import path, { join } from 'node:path'
 
 import { SUB_FOLDER, SUMMARY_NAME } from '@agent-lib/agents/common/constant'
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import { createStorage } from '@reelmakeeasy/common/agent-v2/storage/storage'
-import { projectPathResolver } from '@reelmakeeasy/common/agent-v2/util/project-path-resolver'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import { createStorage } from '@storytake/common/agent-v2/storage/storage'
+import { projectPathResolver } from '@storytake/common/agent-v2/util/project-path-resolver'
 import {
   INPAINT_REFERENCE_SCOPE,
   sanitizeReferenceOwnerId,
-} from '@reelmakeeasy/common/inpaint/reference-path'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+} from '@storytake/common/inpaint/reference-path'
+import { Logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   downloadStoredFileWithRetry,
   generateUploadSignedUrl,
   storeUri,
-} from '@reelmakeeasy/common/storage/stored-files'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+} from '@storytake/common/storage/stored-files'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import {
   BadRequestException,
   Body,
@@ -301,7 +301,7 @@ export class MediaController {
   @Get('attachments/:projectId')
   async getUserUploadedAssets(
     @Param('projectId') projectId: string,
-    @Headers('x-reelmakeeasy-shared-id') headerShareId?: string,
+    @Headers('x-storytake-shared-id') headerShareId?: string,
     @Query('shareId') shareId?: string,
   ) {
     if (!projectId?.trim()) {
@@ -320,7 +320,7 @@ export class MediaController {
    * user), or the request carries its share id. Denial is 404 rather than 403,
    * so the route does not reveal whether a project id exists.
    *
-   * The share id travels in the `X-REELMAKEEASY-SHARED-ID` header, which `useApi.ts`
+   * The share id travels in the `X-STORYTAKE-SHARED-ID` header, which `useApi.ts`
    * sends on every call, as the project reads in `projects.controller.ts` take
    * it. The `shareId` query param is a fallback for non-browser callers; the
    * header wins.
@@ -330,7 +330,7 @@ export class MediaController {
     @Param('projectId') projectId: string,
     @Query('fileName') filePath: string,
     @Res() res: Response,
-    @Headers('x-reelmakeeasy-shared-id') headerShareId?: string,
+    @Headers('x-storytake-shared-id') headerShareId?: string,
     @Query('shareId') shareId?: string,
   ) {
     if (!(await this.projectAccess.canVisitProject(projectId, headerShareId ?? shareId))) {

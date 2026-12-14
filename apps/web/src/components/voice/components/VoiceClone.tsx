@@ -1,6 +1,6 @@
 'use client'
 
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import { useRive } from '@rive-app/react-canvas'
 import { cn } from '@shared/ui'
 import { memo, useEffect, useMemo, useRef, useState } from 'react'

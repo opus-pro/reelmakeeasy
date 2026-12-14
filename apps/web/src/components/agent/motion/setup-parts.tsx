@@ -4,7 +4,7 @@ import {
   VIDEO_DEFAULT_DETAIL,
   VIDEO_DETAIL_LABEL,
   VIDEO_DETAILS,
-} from '@reelmakeeasy/common/motion-reel/video-detail'
+} from '@storytake/common/motion-reel/video-detail'
 import type { AgentMotionOptions, AgentMotionSetup, VideoDetail } from '@shared/types/api/agent'
 import { Button, cn } from '@shared/ui'
 import { useAtomValue } from 'jotai'

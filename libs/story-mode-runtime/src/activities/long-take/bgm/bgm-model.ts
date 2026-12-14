@@ -1,4 +1,4 @@
-import { resolveRole } from '@reelmakeeasy/llm/registry'
+import { resolveRole } from '@storytake/llm/registry'
 
 /** A registry key for the `music` role (`lyria2` by default), or a legacy Lyria 3 id on older projects. */
 export type BgmModel = string

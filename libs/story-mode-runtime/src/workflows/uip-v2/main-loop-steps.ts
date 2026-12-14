@@ -8,13 +8,13 @@
  * returns a directive the caller acts on.
  *
  * Imports stay light: only workflow-safe modules (folds,
- * `@reelmakeeasy/workflow-engine/workflow`, local types) -- never
- * `@reelmakeeasy/uip-planner-runtime` as a value import.
+ * `@storytake/workflow-engine/workflow`, local types) -- never
+ * `@storytake/uip-planner-runtime` as a value import.
  */
 
-import type { CancellableToolName } from '@reelmakeeasy/common/workflow/uip-v2-signal-names'
-import { TOOL_CANCELLED_PAUSED_MESSAGE } from '@reelmakeeasy/common/uip-runtime-messages'
-import { getExternalWorkflowHandle } from '@reelmakeeasy/workflow-engine/workflow'
+import type { CancellableToolName } from '@storytake/common/workflow/uip-v2-signal-names'
+import { TOOL_CANCELLED_PAUSED_MESSAGE } from '@storytake/common/uip-runtime-messages'
+import { getExternalWorkflowHandle } from '@storytake/workflow-engine/workflow'
 
 import { appendEvent, nextMessageId } from './event-log'
 import {

@@ -2,9 +2,9 @@ import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
 
 import { removeAudioPausesInPlace } from '@agent-lib/agents/story-loader/voice-tools/utils/audio-pause-removal.util'
-import { logger } from '@reelmakeeasy/common/logger'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { storeUri, uploadToStore } from '@reelmakeeasy/common/storage/stored-files'
+import { logger } from '@storytake/common/logger'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { storeUri, uploadToStore } from '@storytake/common/storage/stored-files'
 import { BadRequestException } from '@nestjs/common'
 
 import { AUDIO_VALIDATION, validateUploadedFile } from '../common/validation/file-validation'

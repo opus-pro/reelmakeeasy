@@ -5,8 +5,8 @@ import type {
   RenderPlan,
   Seg,
   VideoSeg,
-} from '@reelmakeeasy/common/types/render-plan-struct'
-import { SegType, TrackType } from '@reelmakeeasy/common/types/render-plan-struct'
+} from '@storytake/common/types/render-plan-struct'
+import { SegType, TrackType } from '@storytake/common/types/render-plan-struct'
 
 import { isVideoUri, uriPath } from '@/util/media'
 

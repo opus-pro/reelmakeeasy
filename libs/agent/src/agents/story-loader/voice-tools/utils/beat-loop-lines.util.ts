@@ -14,14 +14,14 @@ import * as fs from 'node:fs'
 import * as os from 'node:os'
 import * as path from 'node:path'
 
-import { logger } from '@reelmakeeasy/common/logger'
-import { fitBeatLoopLine } from '@reelmakeeasy/common/long-take/beat-loop-craft'
-import { probeMediaDurationSec } from '@reelmakeeasy/common/long-take/bgm-mix'
-import { dataDir } from '@reelmakeeasy/common/storage/file-store'
-import { defaultLoopVoiceId } from '@reelmakeeasy/common/tts/default-voice'
-import { localTtsSupports } from '@reelmakeeasy/common/tts/local-tts'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
-import { detectSilences, speechSpans } from '@reelmakeeasy/common/utils/silence'
+import { logger } from '@storytake/common/logger'
+import { fitBeatLoopLine } from '@storytake/common/long-take/beat-loop-craft'
+import { probeMediaDurationSec } from '@storytake/common/long-take/bgm-mix'
+import { dataDir } from '@storytake/common/storage/file-store'
+import { defaultLoopVoiceId } from '@storytake/common/tts/default-voice'
+import { localTtsSupports } from '@storytake/common/tts/local-tts'
+import { ensureError } from '@storytake/common/utils/error-handler'
+import { detectSilences, speechSpans } from '@storytake/common/utils/silence'
 
 import {
   generateTTSAudio,

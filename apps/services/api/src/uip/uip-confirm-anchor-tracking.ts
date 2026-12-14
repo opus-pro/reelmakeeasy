@@ -3,7 +3,7 @@
  *
  * The anchor-manifest / user-upload-index / user-asset-catalog /
  * generated-anchor-category builders are re-exported from
- * @reelmakeeasy/uip-planner-runtime (story-mode-handoff), the single implementation
+ * @storytake/uip-planner-runtime (story-mode-handoff), the single implementation
  * shared with the worker fast path.
  */
 
@@ -14,7 +14,7 @@ export {
   countGeneratedAnchorsByCategoryForTracking,
   type GeneratedAnchorCountsForTracking,
   type UserAssetCatalogItemForTracking,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 // Mirrors classic's `countAssetMentionsInPrompt(userPrompt)` but sums across
 // UIP's multi-turn chat instead of a single prompt.

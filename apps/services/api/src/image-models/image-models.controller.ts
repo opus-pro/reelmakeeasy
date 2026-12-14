@@ -1,6 +1,6 @@
-import { getDefaultImageModelId } from '@reelmakeeasy/common/llm/image-model-selection'
-import { logger } from '@reelmakeeasy/common/logger'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
+import { getDefaultImageModelId } from '@storytake/common/llm/image-model-selection'
+import { logger } from '@storytake/common/logger'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
 import { Controller, Get, Query } from '@nestjs/common'
 
 import { PrismaService } from '../prisma/prisma.service'

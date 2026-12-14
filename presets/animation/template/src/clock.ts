@@ -2,7 +2,7 @@ import spec from '../public/animation.json'
 import lines from '../public/voice/lines.json'
 
 /**
- * The animation's clock. ReelMakeEasy writes `public/animation.json` from the setup (size, frame
+ * The animation's clock. Storytake writes `public/animation.json` from the setup (size, frame
  * rate, length, the music and voice files) and `public/voice/lines.json` from animation_voice:
  * every line's start and end, its words with their times, and its loudness per frame, in seconds
  * from the first frame. Time scenes to the lines (`lineStart(i)`, `wordAt(i, w)`), never to

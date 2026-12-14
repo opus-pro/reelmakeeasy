@@ -2,9 +2,9 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { JobContext } from '@reelmakeeasy/common/job-context'
-import { type ChatTransport, LLM_NOT_SET_UP_MESSAGE, LlmNotSetUpError } from '@reelmakeeasy/llm'
-import { activityStorage, workflowStorage } from '@reelmakeeasy/workflow-engine/engine'
+import { JobContext } from '@storytake/common/job-context'
+import { type ChatTransport, LLM_NOT_SET_UP_MESSAGE, LlmNotSetUpError } from '@storytake/llm'
+import { activityStorage, workflowStorage } from '@storytake/workflow-engine/engine'
 import type { LlmProvider } from '@shared/types/api/setup'
 
 import {

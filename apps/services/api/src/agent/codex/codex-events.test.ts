@@ -21,7 +21,7 @@ describe('mapCodexNotification', () => {
     const started = item('item/started', {
       arguments: { slot: 'k1' },
       id: 't1',
-      server: 'reelmakeeasy',
+      server: 'storytake',
       status: 'inProgress',
       tool: 'upload_keyframe',
       type: 'mcpToolCall',
@@ -35,7 +35,7 @@ describe('mapCodexNotification', () => {
     })
     const failed = item('item/completed', {
       id: 't1',
-      server: 'reelmakeeasy',
+      server: 'storytake',
       status: 'failed',
       tool: 'upload_keyframe',
       type: 'mcpToolCall',

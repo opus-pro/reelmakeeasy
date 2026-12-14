@@ -1,7 +1,7 @@
 // Test fixture (composer-harmony.test.ts): the launch-reel score the owner APPROVED (score v3/v4), kept as it was
 // written, with its cue sheet (cues.json). Must PASS with no issue: F# dorian, F#m9 - B9 - Amaj7 - G#m7, the 1.4 bell
 // hook doubled by a supersaw, the F# 6/9 Picardy ending.
-// ReelMakeEasy launch reel, score v3: liquid drum & bass at 176 BPM (felt 88), 22 bars = 30.0 s, on the same cue sheet.
+// Storytake launch reel, score v3: liquid drum & bass at 176 BPM (felt 88), 22 bars = 30.0 s, on the same cue sheet.
 // The harmony and sound palette of the owner's liked garage track: F# dorian, F#m9 - B9 - Amaj7 - G#m7, off-beat minor-9
 // stabs, electric piano, a soft FM bell hook, a supersaw doubling in the drops, swung hats, rim ghosts, a shaker, a saw bass
 // over a sine sub. Every pitched note belongs to the chord sounding at that moment (its 7th and 9th included), so nothing

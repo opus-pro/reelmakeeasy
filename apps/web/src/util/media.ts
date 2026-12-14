@@ -1,5 +1,5 @@
-import { AspectRatio } from '@reelmakeeasy/common/media/types'
-import { storeUriToUrl } from '@reelmakeeasy/common/storage/address'
+import { AspectRatio } from '@storytake/common/media/types'
+import { storeUriToUrl } from '@storytake/common/storage/address'
 
 export type AudioMetadata = {
   duration: number

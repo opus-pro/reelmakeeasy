@@ -1,4 +1,4 @@
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { Logger } from '@storytake/common/utils/logger'
 import type { LongTakeAudioScriptPreviewResponse } from '@shared/types/api/long-take'
 import { Attachment } from '@shared/types/assets/attachment'
 import { toast } from '@shared/ui'
@@ -14,7 +14,7 @@ import {
   STORY_MODE_AUDIO_TRANSCRIPT_MISSING_ERROR_MESSAGE,
   STORY_MODE_AUDIO_TRANSCRIPT_TIMEOUT_ERROR_MESSAGE,
 } from './omni-chat-box-helpers'
-import { isStoreUri } from '@reelmakeeasy/common/storage/address'
+import { isStoreUri } from '@storytake/common/storage/address'
 
 const nsLogger = Logger.get('omni-chat-box')
 

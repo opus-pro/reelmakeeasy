@@ -1,4 +1,4 @@
-import { rankingTimeline } from '@reelmakeeasy/common/ranking/ranking-project'
+import { rankingTimeline } from '@storytake/common/ranking/ranking-project'
 import type { RankingItem, RankingProject } from '@shared/types/api/ranking'
 
 import {

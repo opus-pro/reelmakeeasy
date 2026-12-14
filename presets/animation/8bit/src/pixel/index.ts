@@ -1,6 +1,6 @@
 /**
  * The 8-bit look's library: a pixel stage (a low-res three.js scene, dithered and scaled up with
- * hard edges), a pixel-font HUD and an x-ray lens. ReelMakeEasy owns it and refreshes it on every
+ * hard edges), a pixel-font HUD and an x-ray lens. Storytake owns it and refreshes it on every
  * setup: use it, never edit it; put your own episode in `src/scenes/`.
  *
  * - `PixelStage` (Stage.tsx): `<PixelStage build={build} />`; `build(E)` makes the scene once and

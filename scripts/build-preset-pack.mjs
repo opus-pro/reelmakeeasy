@@ -7,7 +7,7 @@
  *   node scripts/build-preset-pack.mjs --version=v002 [--src=<dir>[,<dir>…]]
  *
  * --src folders are searched in order; the default is the installed current
- * pack, then .reelmakeeasy/presets-src (where new or original files go).
+ * pack, then .storytake/presets-src (where new or original files go).
  *
  * Reads each asset from --src (paths as written in the catalogs), standardizes it
  * and stores it under a stable name:
@@ -24,9 +24,9 @@
  *   LICENSES/*                             from presets/LICENSES (licences and
  *                                          provenance of the bundled media)
  * and writes:
- *   .reelmakeeasy/pack-build/<version>/            the unpacked pack (use it as
+ *   .storytake/pack-build/<version>/            the unpacked pack (use it as
  *                                                 --src for the next build)
- *   .reelmakeeasy/pack-build/<asset>.tar.gz         the archive to upload
+ *   .storytake/pack-build/<asset>.tar.gz         the archive to upload
  *   presets/story-mode/{styles,demos}.json        asset paths renamed
  *   presets/pack.json                             version, release, sha256
  *
@@ -45,7 +45,7 @@ const PRESETS = path.join(ROOT, 'presets')
 const CATALOG = path.join(PRESETS, 'story-mode/styles.json')
 const DEMOS = path.join(PRESETS, 'story-mode/demos.json')
 const PACK_FILE = path.join(PRESETS, 'pack.json')
-const REPO = 'opus-pro/reelmakeeasy'
+const REPO = 'opus-pro/storytake'
 const THUMB_MAX_HEIGHT = 960
 const VIDEO_MAX_HEIGHT = 888
 const DEMO_VIDEO_MAX_HEIGHT = 1280
@@ -81,12 +81,12 @@ if (!version || !/^v\d{3}$/.test(version)) {
   process.exit(1)
 }
 const currentPack = JSON.parse(fs.readFileSync(PACK_FILE, 'utf8')).version
-const srcDirs = (flag('src') ?? `.reelmakeeasy/presets/${currentPack},.reelmakeeasy/presets-src`)
+const srcDirs = (flag('src') ?? `.storytake/presets/${currentPack},.storytake/presets-src`)
   .split(',')
   .map((dir) => path.resolve(ROOT, dir))
-const buildRoot = path.join(ROOT, '.reelmakeeasy/pack-build')
+const buildRoot = path.join(ROOT, '.storytake/pack-build')
 const out = path.join(buildRoot, version)
-const asset = `reelmakeeasy-presets-${version}.tar.gz`
+const asset = `storytake-presets-${version}.tar.gz`
 
 const slug = (id) =>
   id

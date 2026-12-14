@@ -1,6 +1,6 @@
-import { wrapActivitiesWithContext } from '@reelmakeeasy/common/agent-v2/util/activity-context-wrapper'
-import { getEnvAsNumber } from '@reelmakeeasy/common/utils/env.util'
-import { serveWorkers } from '@reelmakeeasy/common/workflow/worker'
+import { wrapActivitiesWithContext } from '@storytake/common/agent-v2/util/activity-context-wrapper'
+import { getEnvAsNumber } from '@storytake/common/utils/env.util'
+import { serveWorkers } from '@storytake/common/workflow/worker'
 import { RENDER_TASK_QUEUE } from '@shared/render-services/render/base.service'
 import { wrapSingleActivity } from '@shared/render-services/runtime/worker'
 

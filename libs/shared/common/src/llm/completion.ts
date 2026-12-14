@@ -1,5 +1,5 @@
-import { LLM } from '@reelmakeeasy/llm'
-import { modelRegistry } from '@reelmakeeasy/llm/registry'
+import { LLM } from '@storytake/llm'
+import { modelRegistry } from '@storytake/llm/registry'
 import { z } from 'zod'
 import zodToJsonSchema from 'zod-to-json-schema'
 
@@ -167,7 +167,7 @@ export function initLLM(opts: { biz?: string; serviceName: string }) {
     logger: llmLogger,
     resolveUri: async (uri) => (isPresetUri(uri) ? presetFilePath(uri) : filePath(uri)),
   })
-  // Load reelmakeeasy.models.json now so a bad config fails at boot, not mid-run.
+  // Load storytake.models.json now so a bad config fails at boot, not mid-run.
   modelRegistry()
   logger.info(`[llm] initialized for ${opts.serviceName}`)
 }

@@ -1,12 +1,12 @@
-import { type Prisma } from '@reelmakeeasy/api-db'
-import { ProjectStore } from '@reelmakeeasy/common/agent-v2/storage/project-store'
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { type Prisma } from '@storytake/api-db'
+import { ProjectStore } from '@storytake/common/agent-v2/storage/project-store'
+import { createSubLogger } from '@storytake/common/logger'
 import {
   type BrandBank,
   BrandBankSchema,
   StagedAssetRefSchema,
   type WebsiteScrapeEvidence,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 
 import type { PrismaService } from '../prisma/prisma.service'
 

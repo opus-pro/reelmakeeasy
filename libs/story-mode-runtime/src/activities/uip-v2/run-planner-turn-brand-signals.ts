@@ -11,24 +11,24 @@
 
 import { randomUUID } from 'node:crypto'
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 import type {
   BrandBankEditSignalPayload,
   BrandBriefSubmitSignalPayload,
   ConfirmBrandReviewSignalPayload,
   UserMessageSignalPayload,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import {
   applyPatch,
   type Patch,
   type SessionState,
   type UploadedAsset,
-} from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
 import {
   activateBootstrapScript,
   isActiveReviewGateToken,
-} from '@reelmakeeasy/uip-planner-runtime/runtime/runtime-phase'
-import { isStoreUri, storeUri } from '@reelmakeeasy/common/storage/stored-files'
+} from '@storytake/uip-planner-runtime/runtime/runtime-phase'
+import { isStoreUri, storeUri } from '@storytake/common/storage/stored-files'
 
 const logger = createSubLogger('uip-planner-turn-activity')
 

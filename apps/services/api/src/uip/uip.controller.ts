@@ -10,11 +10,11 @@
 
 import { randomUUID } from 'node:crypto'
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
-import { parseModelSelectorAnalyticsTier } from '@reelmakeeasy/common/model-config/model-selector-analytics-tier'
-import { SSEFactory } from '@reelmakeeasy/common/sse/factory'
-import { getReqContext } from '@reelmakeeasy/common/utils/req-ctx'
-import { ACTIVE_MODAL_KIND_VALUES } from '@reelmakeeasy/uip-planner-runtime'
+import { createSubLogger } from '@storytake/common/logger'
+import { parseModelSelectorAnalyticsTier } from '@storytake/common/model-config/model-selector-analytics-tier'
+import { SSEFactory } from '@storytake/common/sse/factory'
+import { getReqContext } from '@storytake/common/utils/req-ctx'
+import { ACTIVE_MODAL_KIND_VALUES } from '@storytake/uip-planner-runtime'
 import type { MessageEvent } from '@nestjs/common'
 import {
   BadRequestException,

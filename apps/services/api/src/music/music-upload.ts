@@ -3,7 +3,7 @@ import { stat } from 'node:fs/promises'
 import path from 'node:path'
 import { promisify } from 'node:util'
 
-import { downloadStoredFile } from '@reelmakeeasy/common/storage/stored-files'
+import { downloadStoredFile } from '@storytake/common/storage/stored-files'
 import { BadRequestException } from '@nestjs/common'
 
 const run = promisify(execFile)

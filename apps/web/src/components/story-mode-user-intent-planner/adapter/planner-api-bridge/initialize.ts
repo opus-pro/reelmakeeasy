@@ -1,5 +1,5 @@
-import { CoalescingQueue } from '@reelmakeeasy/common/utils/coalescing-queue'
-import { Logger } from '@reelmakeeasy/common/utils/logger'
+import { CoalescingQueue } from '@storytake/common/utils/coalescing-queue'
+import { Logger } from '@storytake/common/utils/logger'
 
 import type { CreateSSEConnection, FetchApiDomain } from '@/hooks/useApi'
 

@@ -1,8 +1,8 @@
 /**
- * The model registry file format (`reelmakeeasy.models.json`).
+ * The model registry file format (`storytake.models.json`).
  *
  * Browser-safe: zod only, no node imports. The JSON Schema in
- * `schemas/reelmakeeasy.models.schema.json` is generated from `modelRegistrySchema`.
+ * `schemas/storytake.models.schema.json` is generated from `modelRegistrySchema`.
  */
 import { z } from 'zod'
 

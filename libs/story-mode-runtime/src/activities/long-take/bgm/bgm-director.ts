@@ -1,4 +1,4 @@
-import { completion, type ModelChain } from '@reelmakeeasy/common/llm'
+import { completion, type ModelChain } from '@storytake/common/llm'
 import { z } from 'zod'
 
 // Structured-output models for the director. Mirrors the visual-script

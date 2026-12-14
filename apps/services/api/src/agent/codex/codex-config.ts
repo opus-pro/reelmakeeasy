@@ -11,7 +11,7 @@ export function codexHome(env: NodeJS.ProcessEnv = process.env): string {
 export const NO_SHELL_ARGS = ['--disable', 'shell_tool', '--disable', 'unified_exec']
 
 /**
- * `codex app-server` argv for a ReelMakeEasy session. It runs with an isolated
+ * `codex app-server` argv for a Storytake session. It runs with an isolated
  * CODEX_HOME (see codex-home.ts), so no user MCP servers need disabling;
  * plugins and apps are still switched off. `request_user_input` lets Codex ask
  * the user multiple-choice questions, and detailed reasoning summaries give the
@@ -37,7 +37,7 @@ export function buildAppServerArgs(opts: { shell?: boolean; webSearch?: boolean 
   ]
 }
 
-/** ReelMakeEasy's own secrets: never handed to Codex, whatever else the env holds. */
+/** Storytake's own secrets: never handed to Codex, whatever else the env holds. */
 export const APP_SECRET_ENV = [
   'DATABASE_URL',
   'ELEVENLABS_API_KEY',
@@ -47,7 +47,7 @@ export const APP_SECRET_ENV = [
   'LLM_API_KEY',
 ]
 
-/** One of ReelMakeEasy's own secrets. */
+/** One of Storytake's own secrets. */
 export function isAppSecret(name: string): boolean {
   return APP_SECRET_ENV.includes(name)
 }
@@ -55,7 +55,7 @@ export function isAppSecret(name: string): boolean {
 const CODEX_CREDENTIAL_ENV = ['CODEX_API_KEY', 'OPENAI_API_KEY']
 
 /**
- * The environment for a `codex app-server` child: ReelMakeEasy's secrets
+ * The environment for a `codex app-server` child: Storytake's secrets
  * (Gemini/fal/ElevenLabs/LLM keys, the database URL) and any other
  * `*_API_KEY` are removed, so Codex - and every command it runs - never sees
  * them. Codex's own keys (`OPENAI_API_KEY`, `CODEX_API_KEY`) stay; so does

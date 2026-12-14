@@ -14,7 +14,7 @@ import {
   withLongTakeContext,
 } from './common'
 import { createLongTakeStorage, LONG_TAKE_VOCAL_GENDER_VALIDATION_PATH } from './storage'
-import { isStoreUri } from '@reelmakeeasy/common/storage/stored-files'
+import { isStoreUri } from '@storytake/common/storage/stored-files'
 
 // The YAMNet music-detector CLI lives in python/music_pacing/music_detector.py - the same python
 // tree as the beat-grid CLI, so it reuses MUSIC_PACING_PYTHON / MUSIC_PACING_PYTHON_DIR. The

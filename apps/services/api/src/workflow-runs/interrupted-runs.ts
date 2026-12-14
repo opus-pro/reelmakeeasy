@@ -1,6 +1,6 @@
-import { logger } from '@reelmakeeasy/common/logger'
+import { logger } from '@storytake/common/logger'
 import { PROJECT_STAGE } from '@shared/types/enums/project'
-import type { JournalEntry } from '@reelmakeeasy/workflow-engine/worker'
+import type { JournalEntry } from '@storytake/workflow-engine/worker'
 
 import type { PrismaService } from '../prisma/prisma.service'
 

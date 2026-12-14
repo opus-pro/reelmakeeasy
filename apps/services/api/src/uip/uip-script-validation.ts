@@ -1,5 +1,5 @@
-import { EXPANDED_STORY_MODE_LIMITS } from '@reelmakeeasy/common/story-mode/user-limits'
-import { countWords } from '@reelmakeeasy/common/utils/text'
+import { EXPANDED_STORY_MODE_LIMITS } from '@storytake/common/story-mode/user-limits'
+import { countWords } from '@storytake/common/utils/text'
 import { BadRequestException } from '@nestjs/common'
 
 import type { UipSessionState } from './uip-timeline-types'

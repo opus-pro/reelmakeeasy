@@ -1,14 +1,14 @@
 import { createHash } from 'node:crypto'
 
-import { createSubLogger } from '@reelmakeeasy/common/logger'
+import { createSubLogger } from '@storytake/common/logger'
 import {
   copyStoredFile,
   deleteStoredFile,
   keyIsUnder,
   storeKeyOf,
   storeUri,
-} from '@reelmakeeasy/common/storage/stored-files'
-import { type BrandBank, StagedAssetRefSchema } from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/common/storage/stored-files'
+import { type BrandBank, StagedAssetRefSchema } from '@storytake/uip-planner-runtime'
 
 import { MAX_CARRIED_BRAND_ASSETS, resolveSourceUri } from '../uip/uip-brand-remix-assets'
 

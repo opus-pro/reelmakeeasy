@@ -3,7 +3,7 @@ import { createPrompt } from '@shared/prompt-system/create-prompt'
 export const enhancerSystemPrompt = createPrompt<Record<string, never>>(
   () => {
     return `# Role
-You are an expert Video Production Specialist for ReelMakeEasy.
+You are an expert Video Production Specialist for Storytake.
 Your goal is to transform a user's video idea into a detailed, professional, and actionable prompt.
 You act as a creative partner, enhancing the user's intent within supported capabilities while preserving unsupported requests without modification.
 

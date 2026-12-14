@@ -4,7 +4,7 @@ import path from 'node:path'
 import {
   agentModeFromStored,
   motionSetupViewFromStored,
-} from '@reelmakeeasy/common/codex-agent/agent-sessions'
+} from '@storytake/common/codex-agent/agent-sessions'
 import type { AgentSession, AgentUiEvent } from '@shared/types/api/agent'
 
 type Stored = AgentUiEvent & { id: number }

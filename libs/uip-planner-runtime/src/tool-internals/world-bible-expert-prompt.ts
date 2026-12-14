@@ -1,7 +1,7 @@
 import {
   buildLongTakeWorldBibleExpertPrompt,
   type WorldBibleUserAssetContext,
-} from '@reelmakeeasy/common/long-take/prompts/long-take-world-bible-expert-prompt'
+} from '@storytake/common/long-take/prompts/long-take-world-bible-expert-prompt'
 
 import type { GlobalConstraints, UipPromptRoute } from '../types'
 

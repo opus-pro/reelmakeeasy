@@ -1,6 +1,6 @@
-import type { Content } from '@reelmakeeasy/common/llm'
-import { buildStyleReferenceContents } from '@reelmakeeasy/common/long-take/style-reference'
-import type { LongTakeHumanPresence } from '@reelmakeeasy/common/long-take/types'
+import type { Content } from '@storytake/common/llm'
+import { buildStyleReferenceContents } from '@storytake/common/long-take/style-reference'
+import type { LongTakeHumanPresence } from '@storytake/common/long-take/types'
 
 import type { LongTakePromptRoute } from '../../long-take-prompt-router'
 

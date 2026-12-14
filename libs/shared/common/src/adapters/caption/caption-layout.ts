@@ -6,7 +6,7 @@
  * apps/services/render/scripts/caption-calibration.ts).
  *
  * The engine has no source in this repo. Each rule below cites the disassembled function it was
- * recovered from (`.reelmakeeasy/presets/<v>/editor/AVEditorEngine.wasm.gz`, name section). The
+ * recovered from (`.storytake/presets/<v>/editor/AVEditorEngine.wasm.gz`, name section). The
  * engine's text drawer is node-canvas's Context2d code (same shadow blur, same
  * `setTextPath`), so a node-canvas `measureText` reproduces its measurements.
  *

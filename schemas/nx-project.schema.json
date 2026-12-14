@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "./nx-project.schema.json",
-  "title": "ReelMakeEasy Nx project.json",
+  "title": "Storytake Nx project.json",
   "description": "Nx project configuration plus workspace tag rules (scope:* and type:* only). See nx-project.md.",
   "allOf": [
     {

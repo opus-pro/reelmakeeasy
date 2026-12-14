@@ -1,5 +1,5 @@
 // Client-side file URL utilities (browser-safe, no server dependencies)
-import { PUBLIC_CDN_BASE_URL } from '@reelmakeeasy/common/storage/public-assets'
+import { PUBLIC_CDN_BASE_URL } from '@storytake/common/storage/public-assets'
 
 export function encodeCdnUrlName(cdnUrl: string): string {
   // encode the file name in the cdn url

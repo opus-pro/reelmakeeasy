@@ -55,7 +55,7 @@ describe('engineCostTitle', () => {
       'Kokoro runs on your computer. No per-use cost.',
     )
     expect(engineCostTitle('qwen3', { free: false, runsOn: 'fal' })).toBe(
-      'Qwen runs on fal, billed per character. Run `pnpm reelmakeeasy setup` to make it free on this computer.',
+      'Qwen runs on fal, billed per character. Run `pnpm storytake setup` to make it free on this computer.',
     )
   })
 
@@ -134,7 +134,7 @@ describe('voiceUnavailableReason', () => {
     generationProvider: 'google' as const,
     qwen3Clone,
   })
-  const LOCAL = 'Needs the free local voices: run pnpm reelmakeeasy setup'
+  const LOCAL = 'Needs the free local voices: run pnpm storytake setup'
 
   it('on Gemini, greys out MiniMax clones, which run on fal', () => {
     const report = onGemini({ available: true })

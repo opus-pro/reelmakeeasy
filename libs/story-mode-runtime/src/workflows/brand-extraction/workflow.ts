@@ -9,13 +9,13 @@
 // Errors are caught, mapped to a `BrandExtractionFailureReason`, and signalled via
 // the failed signal so the workflow itself always returns `{ outcome }` cleanly.
 
-import { setWorkflowScopedContext } from '@reelmakeeasy/common/workflow-runtime/workflow-context'
-import type { AssetDescriptionItem } from '@reelmakeeasy/uip-planner-runtime'
+import { setWorkflowScopedContext } from '@storytake/common/workflow-runtime/workflow-context'
+import type { AssetDescriptionItem } from '@storytake/uip-planner-runtime'
 import {
   getExternalWorkflowHandle,
   log as workflowLog,
   workflowInfo,
-} from '@reelmakeeasy/workflow-engine/workflow'
+} from '@storytake/workflow-engine/workflow'
 
 import {
   crawlBrandSiteActivity,

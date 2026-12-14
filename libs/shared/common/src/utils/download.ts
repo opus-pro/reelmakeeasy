@@ -245,7 +245,7 @@ async function fetchWithRetry(
 
       const response = await fetch(url, {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; ReelMakeEasy/1.0)',
+          'User-Agent': 'Mozilla/5.0 (compatible; Storytake/1.0)',
           ...headers,
         },
         signal: AbortSignal.timeout(timeout),

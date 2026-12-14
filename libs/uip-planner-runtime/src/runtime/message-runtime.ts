@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 
-import { isStoreUri } from '@reelmakeeasy/common/storage/address'
-import { projectRootKey, storedFileUrl } from '@reelmakeeasy/common/storage/stored-files'
+import { isStoreUri } from '@storytake/common/storage/address'
+import { projectRootKey, storedFileUrl } from '@storytake/common/storage/stored-files'
 
 import { createPlannerStorage } from '../persistence'
 import { computeChangedShotFields, renderPlanMd, ShotChangeMap } from '../renderer'

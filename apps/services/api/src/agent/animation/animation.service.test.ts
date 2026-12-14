@@ -4,7 +4,7 @@ import path from 'node:path'
 
 import type { AgentAnimationSetupView, AgentSession } from '@shared/types/api/agent'
 
-import { presetPath } from '@reelmakeeasy/common/storage/presets'
+import { presetPath } from '@storytake/common/storage/presets'
 
 import { readComposedMusic } from '../motion-reel/motion-composer'
 import { composeMusic } from '../motion-reel/motion-music'
@@ -59,7 +59,7 @@ jest.mock('../motion-reel/motion-composer', () => ({
   ...jest.requireActual('../motion-reel/motion-composer'),
   readComposedMusic: jest.fn(() => 'There is no reel/music/music.mjs: write it.'),
 }))
-jest.mock('@reelmakeeasy/common/storage/stored-files', () => ({
+jest.mock('@storytake/common/storage/stored-files', () => ({
   uploadToStore: jest.fn(async () => undefined),
 }))
 jest.mock('./animation-setup', () => ({
@@ -197,7 +197,7 @@ describe('AnimationService, the setup card', () => {
       musicTitle: null,
       subject: 'Why honey never spoils',
     })
-    expect(started[0]?.prompt).toContain('reelmakeeasy-animation-2d')
+    expect(started[0]?.prompt).toContain('storytake-animation-2d')
     expect(messages).toContain('Remotion is ready.')
     const brief = fs.readFileSync(path.join(workspace, 'animation', 'brief.md'), 'utf8')
     expect(brief).toContain('- **Detail:** Extra high')
@@ -578,7 +578,7 @@ describe('AnimationService, an Advanced chat', () => {
     })
     expect(result.success).toBe(true)
     expect(result.text).toMatch(/^`animation\/` is ready: 3D, about 45 s, no music\./)
-    expect(result.text).toMatch(/reelmakeeasy-animation-3d/)
+    expect(result.text).toMatch(/storytake-animation-3d/)
     expect(updated.at(-1)).toMatchObject({ lookId: '3d', lookLabel: '3D' })
     expect(messages).toContain('Remotion is ready.')
     const again = await service.callTool('s1', 'animation_setup', {

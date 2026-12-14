@@ -1,10 +1,10 @@
-import type { SubstepStatus } from '@reelmakeeasy/common/utils/tool-step-timing'
+import type { SubstepStatus } from '@storytake/common/utils/tool-step-timing'
 import type {
   SessionState,
   SubstepState,
   ToolCallStateEntry,
-} from '@reelmakeeasy/uip-planner-runtime'
-import { ALWAYS_SUBSTEPS, describeSubstep } from '@reelmakeeasy/uip-planner-runtime'
+} from '@storytake/uip-planner-runtime'
+import { ALWAYS_SUBSTEPS, describeSubstep } from '@storytake/uip-planner-runtime'
 
 import type { AgentEvent } from '../../workflows/uip-v2/types'
 

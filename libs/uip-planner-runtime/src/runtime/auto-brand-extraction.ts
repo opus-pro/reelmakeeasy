@@ -1,4 +1,4 @@
-import { filesBaseUrl } from '@reelmakeeasy/common/storage/address'
+import { filesBaseUrl } from '@storytake/common/storage/address'
 
 import { applyPatch } from '../patch-apply/patch-apply'
 import type { Message, SessionState } from '../types'

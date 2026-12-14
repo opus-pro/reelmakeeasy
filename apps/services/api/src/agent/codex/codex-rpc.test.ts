@@ -121,7 +121,7 @@ describe('CodexRpcClient', () => {
   })
 
   it('rejects pending requests and reports exit exactly once when the binary cannot be spawned', async () => {
-    const client = CodexRpcClient.spawn('/nonexistent/codex-bin-reelmakeeasy-test', [])
+    const client = CodexRpcClient.spawn('/nonexistent/codex-bin-storytake-test', [])
     let exitCount = 0
     client.onExit(() => {
       exitCount += 1
@@ -191,7 +191,7 @@ describe('CodexRpcClient', () => {
     it('refuses them with -32601 when no handler is registered', async () => {
       const { client, reply } = spawnAsking()
       await expect(reply()).resolves.toEqual({
-        error: { code: -32601, message: 'Not supported by ReelMakeEasy' },
+        error: { code: -32601, message: 'Not supported by Storytake' },
         id: 'r1',
       })
       client.close()
@@ -232,7 +232,7 @@ describe('CodexRpcClient', () => {
         throw new Error('bad handler')
       })
       await expect(reply()).resolves.toEqual({
-        error: { code: -32601, message: 'Not supported by ReelMakeEasy' },
+        error: { code: -32601, message: 'Not supported by Storytake' },
         id: 'r1',
       })
       await expect(client.request('ping', {})).resolves.toEqual({ pong: true })
@@ -240,7 +240,7 @@ describe('CodexRpcClient', () => {
     })
   })
 
-  it("does not pass ReelMakeEasy's secrets to the child environment", async () => {
+  it("does not pass Storytake's secrets to the child environment", async () => {
     const saved = { ...process.env }
     Object.assign(process.env, { FAL_KEY: 'f', GEMINI_API_KEY: 'g', SOME_OTHER_API_KEY: 'x' })
     try {

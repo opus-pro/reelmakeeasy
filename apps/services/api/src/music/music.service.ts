@@ -3,20 +3,20 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-import { logger } from '@reelmakeeasy/common/logger'
+import { logger } from '@storytake/common/logger'
 import {
   MUSIC_TRACK_NAME_MAX_LENGTH,
   type MusicCatalog,
   type MusicTrackRef,
-} from '@reelmakeeasy/common/long-take/music-craft'
-import { libraryTrackUrl, readMusicLibrary } from '@reelmakeeasy/common/long-take/music-library'
-import { musicTrackUri } from '@reelmakeeasy/common/long-take/music-tracks'
+} from '@storytake/common/long-take/music-craft'
+import { libraryTrackUrl, readMusicLibrary } from '@storytake/common/long-take/music-library'
+import { musicTrackUri } from '@storytake/common/long-take/music-tracks'
 import {
   deleteStoredFile,
   keyIsUnder,
   storeKeyOf,
   uploadToStore,
-} from '@reelmakeeasy/common/storage/stored-files'
+} from '@storytake/common/storage/stored-files'
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common'
 import type {
   MusicLibraryTrackDto,

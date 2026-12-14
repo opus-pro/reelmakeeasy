@@ -26,9 +26,9 @@ import {
   Sse,
   UseGuards,
 } from '@nestjs/common'
-import { Logger } from '@reelmakeeasy/common/logger'
-import { isVideoSpeed, VIDEO_SPEED } from '@reelmakeeasy/common/motion-reel/video-speed'
-import { ensureError } from '@reelmakeeasy/common/utils/error-handler'
+import { Logger } from '@storytake/common/logger'
+import { isVideoSpeed, VIDEO_SPEED } from '@storytake/common/motion-reel/video-speed'
+import { ensureError } from '@storytake/common/utils/error-handler'
 import {
   AGENT_HARNESSES,
   type AgentAnimationOptions,
@@ -516,7 +516,7 @@ export class AgentController {
   /** "Pick up where you left off": carries on an Easy flow a restart cut off, from its first
    *  unanswered card. Answers at once (the flow goes on in the background, shown by its
    *  events); 409, with a plain reason, when there is nothing to pick up or it already runs;
-   *  503 while ReelMakeEasy shuts down. */
+   *  503 while Storytake shuts down. */
   @Post('sessions/:id/resume')
   resume(@Param('id') id: string): { ok: true } {
     checkSessionId(id)

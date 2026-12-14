@@ -1,6 +1,6 @@
 'use client'
 
-import { countWords, estimateDuration } from '@reelmakeeasy/common/utils/text'
+import { countWords, estimateDuration } from '@storytake/common/utils/text'
 import { useAtomValue } from 'jotai'
 import type { ReactNode } from 'react'
 import { useMemo } from 'react'

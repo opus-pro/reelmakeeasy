@@ -4,8 +4,8 @@
  * answers with a 24 kHz mono WAV; raw 16-bit PCM (older models) is wrapped
  * here. Returned as MP3, the format the voiceover pipeline stores and stitches.
  */
-import { inlineParts, runGoogle } from '@reelmakeeasy/llm'
-import { assertGenerationReady, type ResolvedModel, resolveRole } from '@reelmakeeasy/llm/registry'
+import { inlineParts, runGoogle } from '@storytake/llm'
+import { assertGenerationReady, type ResolvedModel, resolveRole } from '@storytake/llm/registry'
 
 import { logger } from '../logger'
 
@@ -69,7 +69,7 @@ function geminiTtsModel(): ResolvedModel & { model: string } {
   const model = resolveRole('tts.gemini')
   if (model?.provider !== 'google' || !model.model)
     throw new Error(
-      'roles["tts.gemini"] in reelmakeeasy.models.json must point at a Gemini TTS model (gemini-tts)',
+      'roles["tts.gemini"] in storytake.models.json must point at a Gemini TTS model (gemini-tts)',
     )
   return model as ResolvedModel & { model: string }
 }

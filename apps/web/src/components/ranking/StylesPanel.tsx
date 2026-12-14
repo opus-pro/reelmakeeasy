@@ -1,6 +1,6 @@
 'use client'
 
-import { missingTemplateSounds } from '@reelmakeeasy/common/ranking/ranking-template'
+import { missingTemplateSounds } from '@storytake/common/ranking/ranking-template'
 import type { RankingTemplate, RankingTemplateSound } from '@shared/types/api/ranking'
 import type { LibrarySound } from '@shared/types/api/sound-library'
 import { Button } from '@shared/ui'

@@ -1,9 +1,9 @@
 import { mkdtemp, rm } from 'node:fs/promises'
 import os from 'node:os'
 
-import { getStoryModeUserLimits } from '@reelmakeeasy/common/story-mode/user-limits'
-import { UserInfo } from '@reelmakeeasy/common/types/user'
-import { isStoreUri, keyIsUnder, parseStoreUri } from '@reelmakeeasy/common/storage/stored-files'
+import { getStoryModeUserLimits } from '@storytake/common/story-mode/user-limits'
+import { UserInfo } from '@storytake/common/types/user'
+import { isStoreUri, keyIsUnder, parseStoreUri } from '@storytake/common/storage/stored-files'
 import { BadRequestException } from '@nestjs/common'
 
 import { getAudioDurationSecondsFromStore } from '../util/audio-duration'

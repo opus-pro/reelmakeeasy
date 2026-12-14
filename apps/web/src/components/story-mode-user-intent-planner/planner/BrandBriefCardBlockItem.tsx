@@ -1,6 +1,6 @@
 'use client'
 
-import { storeUriToUrl } from '@reelmakeeasy/common/storage/address'
+import { storeUriToUrl } from '@storytake/common/storage/address'
 import { toast } from '@shared/ui'
 import {
   OutdatedCollapsedHeader,

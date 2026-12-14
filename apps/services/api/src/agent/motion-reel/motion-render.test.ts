@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import type { ReelJson } from '@reelmakeeasy/common/motion-reel/reel-config'
+import type { ReelJson } from '@storytake/common/motion-reel/reel-config'
 
 import { beatAt, beatTime, frameOfBeat, gridReport, pulseRefusal } from './motion-render'
 
@@ -73,7 +73,7 @@ describe('pulseRefusal (no pulse on every kick, snare or note)', () => {
       'Drop.tsx',
       'const p = usePulse([bar(8)])\nconst q = usePulse(eventsBetween(melody(0.8), a, b))\n',
     )
-    // The kit documents the rejected call; it is ReelMakeEasy's file, not the agent's.
+    // The kit documents the rejected call; it is Storytake's file, not the agent's.
     fs.writeFileSync(path.join(dir, 'src', 'kit.tsx'), '// never `usePulse(kicks())`\n')
     expect(pulseRefusal(dir)).toBeNull()
     expect(pulseRefusal(path.join(dir, 'missing'))).toBeNull()

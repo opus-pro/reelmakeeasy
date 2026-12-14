@@ -1,6 +1,6 @@
-import type { PushedChunk } from '@reelmakeeasy/common/agent-v2/util/push-chunks'
-import { SSEBus } from '@reelmakeeasy/common/sse/sse'
-import { serveStoredUrls, toSavedAddresses } from '@reelmakeeasy/common/storage/address'
+import type { PushedChunk } from '@storytake/common/agent-v2/util/push-chunks'
+import { SSEBus } from '@storytake/common/sse/sse'
+import { serveStoredUrls, toSavedAddresses } from '@storytake/common/storage/address'
 import type { CallHandler, ExecutionContext, MessageEvent } from '@nestjs/common'
 import { firstValueFrom, of, take, toArray } from 'rxjs'
 

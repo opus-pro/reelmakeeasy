@@ -1,12 +1,12 @@
 import { NotFoundException } from '@nestjs/common'
 
 const deleteStoredFile = jest.fn(async (_uri: string) => undefined)
-jest.mock('@reelmakeeasy/common/storage/stored-files', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/storage/stored-files'),
+jest.mock('@storytake/common/storage/stored-files', () => ({
+  ...jest.requireActual('@storytake/common/storage/stored-files'),
   deleteStoredFile: (uri: string) => deleteStoredFile(uri),
 }))
-jest.mock('@reelmakeeasy/common/long-take/music-library', () => ({
-  ...jest.requireActual('@reelmakeeasy/common/long-take/music-library'),
+jest.mock('@storytake/common/long-take/music-library', () => ({
+  ...jest.requireActual('@storytake/common/long-take/music-library'),
   libraryTrackUrl: (v: { file: string }) => `http://localhost:5017/api/presets/${v.file}`,
   readMusicLibrary: () => ({
     tracks: [

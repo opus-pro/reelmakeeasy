@@ -1,10 +1,10 @@
-import { pushChunks } from '@reelmakeeasy/common/agent-v2/util/push-chunks'
-import { getKvStore } from '@reelmakeeasy/common/kv'
+import { pushChunks } from '@storytake/common/agent-v2/util/push-chunks'
+import { getKvStore } from '@storytake/common/kv'
 import {
   deleteLongTakeAdmissionPayload,
   releaseLongTakeAdmissionActiveSlot,
-} from '@reelmakeeasy/common/long-take/queue-admission'
-import { Context } from '@reelmakeeasy/workflow-engine/activity'
+} from '@storytake/common/long-take/queue-admission'
+import { Context } from '@storytake/workflow-engine/activity'
 
 import type {
   LongTakeSlotParams,

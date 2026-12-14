@@ -1,12 +1,12 @@
 'use client'
 
-import { captionLayoutRatio } from '@reelmakeeasy/common/adapters/caption/caption-look'
+import { captionLayoutRatio } from '@storytake/common/adapters/caption/caption-look'
 import {
   CAPTION_POSITION_RANGE,
   CAPTION_SIZE_RANGE,
   captionSlotPositions,
   readableInk,
-} from '@reelmakeeasy/common/adapters/caption/caption-style'
+} from '@storytake/common/adapters/caption/caption-style'
 import * as SliderPrimitive from '@radix-ui/react-slider'
 import type { CaptionPresetId, CaptionStyleSettings } from '@shared/types/api/caption-style'
 import { cn, Input } from '@shared/ui'
